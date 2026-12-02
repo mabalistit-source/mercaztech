@@ -53,10 +53,12 @@ body { margin: 0; background-color: #f3f6fa; min-height: 100vh;
 .hero .brand figcaption span { display: block; font-size: 12px; color: #2E9BD6; font-weight: 600; }
 .hero .ht { min-width: 0; }
 .hero .kicker { font-family: var(--font-anthropic-sans); font-size: 14px; font-weight: 600; letter-spacing: .02em; color: #2E9BD6; margin: 0 0 4px; }
-.hero h1 { font-family: var(--font-anthropic-sans); font-weight: 800; font-size: clamp(28px, 5vw, 46px); line-height: 1.1; margin: 0; color: #17325c; }
-.hero h1 .yr { background: linear-gradient(90deg, #E8622F, #F0AE22); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mt .hero h1 { font-family: var(--font-anthropic-sans); font-weight: 800; font-size: clamp(34px, 7vw, 64px); line-height: 1.05; margin: 0; color: #0f2a52; letter-spacing: -.01em; }
+.mt .hero h1 .ed { position: relative; z-index: 0; white-space: nowrap; text-shadow: 0 2px 0 rgba(15,42,82,.08); }
+.mt .hero h1 .ed::after { content: ""; position: absolute; z-index: -1; inset-inline: -4px; bottom: .06em; height: .34em; border-radius: 6px; background: linear-gradient(90deg, rgba(46,155,214,.35), rgba(125,180,58,.35)); }
+.mt .hero h1 .yr { background: linear-gradient(90deg, #E8622F, #F0AE22); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero .hsub { font-family: var(--font-anthropic-sans); color: #5a6b85; margin: 8px 0 0; font-size: 15px; }
-@media (max-width: 520px) { .hero { padding: 14px 14px 20px; gap: 10px; } .hero img { height: 40px; } .hero .brand { padding-inline-end: 10px; } .hero .brand figcaption b { font-size: 11px; } .hero .brand figcaption span { font-size: 10px; } .hero .kicker { font-size: 12px; } .hero .hsub { font-size: 13px; } }
+@media (max-width: 520px) { .hero { padding: 14px 14px 20px; gap: 10px; } .mt .hero h1 { font-size: 28px; } .mt .hero h1 .ed { white-space: normal; } .hero img { height: 40px; } .hero .brand { padding-inline-end: 10px; } .hero .brand figcaption b { font-size: 11px; } .hero .brand figcaption span { font-size: 10px; } .hero .kicker { font-size: 12px; } .hero .hsub { font-size: 13px; } }
 .page { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
 .dash-select { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background-color: var(--color-panel);
   border: 1px solid var(--color-border-line); border-radius: 8px; padding: 6px 10px; }
@@ -189,7 +191,7 @@ window.__DATA = {"activities": [{"id": "A001", "track": "ביוטכנולוגי�
       <figcaption><b>המרכז הטכנולוגי אשדוד</b><span>הבית לקידום תלמידי המחר</span></figcaption>
     </figure>
     <div class="ht">
-      <h1>העשייה החינוכית <span class="yr">2026</span></h1>
+      <h1><span class="ed">העשייה החינוכית</span> <span class="yr">2026</span></h1>
       <p class="hsub">שנת הפעילות 2026: תשפ"ו (ינואר–אוגוסט) ותשפ"ז (ספטמבר–דצמבר) · ארבע מגמות</p>
     </div>
   </header>
