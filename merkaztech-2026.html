@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>העשייה החינוכית 2026 · המרכז הטכנולוגי אשדוד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Frank+Ruhl+Libre:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root {
+  --color-fg: #1f1e1c; --color-fg-muted: #6b6862; --color-bg: #faf9f6; --color-panel: #ffffff; --color-border-line: #e4e1da;
+  --color-ok: #2e7d32; --color-warn: #b26a00; --color-bad: #c62828;
+  --font-anthropic-sans: "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-anthropic-serif: "Frank Ruhl Libre", Georgia, serif;
+  --cds-font-size-caption: 13px; --cds-font-size-body: 15px; --cds-font-size-heading: 17px; --cds-font-size-title: 28px;
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 24px; --cds-gap-xl: 32px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 16px; --cds-pad-xl: 24px;
+  --cds-radius: 10px;
+  --cds-chart-grid: #ebe8e1; --cds-chart-axis: #cfcac0; --cds-text-secondary: #6b6862;
+  --cds-surface-popover: #ffffff; --cds-border: #e4e1da; --cds-shadow-popover: 0 4px 16px rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fg: #eceae5; --color-fg-muted: #a5a199; --color-bg: #1c1b19; --color-panel: #262522; --color-border-line: #3a3834;
+    --cds-chart-grid: #33312d; --cds-chart-axis: #4a4741; --cds-text-secondary: #a5a199;
+    --cds-surface-popover: #2c2b28; --cds-border: #3a3834;
+  }
+}
+body { margin: 0; background: var(--color-bg); }
+.page { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+.dash-select { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background-color: var(--color-panel);
+  border: 1px solid var(--color-border-line); border-radius: 8px; padding: 6px 10px; }
+.dash-skeleton:empty { display: inline-block; min-width: 2em; min-height: 1em; background: var(--cds-chart-grid); border-radius: 4px; }
+.foot { margin-top: 32px; color: var(--color-fg-muted); font-size: 12px; font-family: var(--font-anthropic-sans); }
+</style>
+<script>
+window.__DATA = {"activities": [{"id": "A001", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף א' אשקלון", "city": "אשקלון", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 22, "sessions": 3, "hours": 18, "kind": "פרויקט יישומי", "topic": "תיקון נזקי קרינה בדנ\"א עם האנזים פוטוליאז – השלמה", "start": "2026-06-16", "end": "2026-06-18", "ongoing": false, "dates": "2026-06-16;2026-06-17;2026-06-18"}, {"id": "A002", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף ע\"ש יצחק רבין חורה", "city": "חורה", "grade": "י\"א", "gradeGroup": "תיכון", "students": 23, "sessions": 3, "hours": 18, "kind": "פרויקט יישומי", "topic": "תיקון נזקי קרינה בדנ\"א עם האנזים פוטוליאז", "start": "2026-03-05", "end": "2026-05-06", "ongoing": false, "dates": "2026-03-05;2026-05-05;2026-05-06"}, {"id": "A003", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף ט' אשדוד", "city": "אשדוד", "grade": "י\"א", "gradeGroup": "תיכון", "students": 23, "sessions": 3, "hours": 18, "kind": "פרויקט יישומי", "topic": "תיקון נזקי קרינה בדנ\"א עם האנזים פוטוליאז", "start": "2026-05-04", "end": "2026-06-02", "ongoing": false, "dates": "2026-05-04;2026-06-01;2026-06-02"}, {"id": "A004", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף ה' אשדוד", "city": "אשדוד", "grade": "י\"א", "gradeGroup": "תיכון", "students": 12, "sessions": 2, "hours": 18, "kind": "פרויקט יישומי", "topic": "תיקון נזקי קרינה בדנ\"א עם האנזים פוטוליאז", "start": "2026-05-26", "end": "2026-06-09", "ongoing": false, "dates": "2026-05-26;2026-06-09"}, {"id": "A005", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף ז' אשדוד", "city": "אשדוד", "grade": "י\"א", "gradeGroup": "תיכון", "students": 21, "sessions": 2, "hours": 18, "kind": "פרויקט יישומי", "topic": "תיקון נזקי קרינה בדנ\"א עם האנזים פוטוליאז", "start": "2026-04-27", "end": "2026-05-27", "ongoing": false, "dates": "2026-04-27;2026-05-27"}, {"id": "A006", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף ח' אשדוד", "city": "אשדוד", "grade": "י\"א", "gradeGroup": "תיכון", "students": 12, "sessions": 3, "hours": 18, "kind": "פרויקט יישומי", "topic": "תיקון נזקי קרינה בדנ\"א עם האנזים פוטוליאז", "start": "2026-05-20", "end": "2026-06-04", "ongoing": false, "dates": "2026-05-20;2026-06-03;2026-06-04"}, {"id": "A007", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף א' אשקלון", "city": "אשקלון", "grade": "י\"א", "gradeGroup": "תיכון", "students": 14, "sessions": 3, "hours": 18, "kind": "פרויקט יישומי", "topic": "תיקון נזקי קרינה בדנ\"א עם האנזים פוטוליאז", "start": "2026-06-16", "end": "2026-06-18", "ongoing": false, "dates": "2026-06-16;2026-06-17;2026-06-18"}, {"id": "A008", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "אלחכמה לקיה", "city": "לקיה", "grade": "י\"א", "gradeGroup": "תיכון", "students": 28, "sessions": 3, "hours": 18, "kind": "פרויקט יישומי", "topic": "תיקון נזקי קרינה בדנ\"א עם האנזים פוטוליאז", "start": "2026-04-23", "end": "2026-04-30", "ongoing": false, "dates": "2026-04-23;2026-04-29;2026-04-30"}, {"id": "A009", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "ישיבת אור עציון מרכז שפיר", "city": "מ.א. שפיר", "grade": "י\"א", "gradeGroup": "תיכון", "students": 8, "sessions": 3, "hours": 18, "kind": "פרויקט יישומי", "topic": "תיקון נזקי קרינה בדנ\"א עם האנזים פוטוליאז", "start": "2026-06-07", "end": "2026-06-11", "ongoing": false, "dates": "2026-06-07;2026-06-10;2026-06-11"}, {"id": "A010", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף ע\"ש יצחק רבין חורה", "city": "חורה", "grade": "י\"א", "gradeGroup": "תיכון", "students": 23, "sessions": 3, "hours": 18, "kind": "פרויקט יישומי", "topic": "תיקון נזקי קרינה בדנ\"א עם האנזים פוטוליאז", "start": "2026-05-03", "end": "2026-05-06", "ongoing": false, "dates": "2026-05-03;2026-05-05;2026-05-06"}, {"id": "A011", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף ט' ראשון לציון", "city": "ראשון לציון", "grade": "י\"א", "gradeGroup": "תיכון", "students": 10, "sessions": 3, "hours": 18, "kind": "פרויקט יישומי", "topic": "תיקון נזקי קרינה בדנ\"א עם האנזים פוטוליאז", "start": "2026-05-24", "end": "2026-06-15", "ongoing": false, "dates": "2026-05-24;2026-06-14;2026-06-15"}, {"id": "A012", "track": "ביוטכנולוגיה", "year": "תשפ\"ז", "part": "לימודי התנסות (65%)", "school": "מקיף ז' אשדוד", "city": "אשדוד", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 23, "sessions": 1, "hours": 4, "kind": "מעבדת ביוטכנולוגיה", "topic": "מעבדת קריספר", "start": "2026-12-25", "end": "2026-12-25", "ongoing": false, "dates": "2026-12-25"}, {"id": "A013", "track": "ביוטכנולוגיה", "year": "תשפ\"ז", "part": "לימודי התנסות (65%)", "school": "מקיף א' אשקלון", "city": "אשקלון", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 14, "sessions": 1, "hours": 4, "kind": "מעבדת ביוטכנולוגיה", "topic": "מעבדת קריספר", "start": "2026-12-30", "end": "2026-12-30", "ongoing": false, "dates": "2026-12-30"}, {"id": "A014", "track": "ביוטכנולוגיה", "year": "תשפ\"ז", "part": "לימודי התנסות (65%)", "school": "מקיף ט' אשדוד", "city": "אשדוד", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 23, "sessions": 1, "hours": 4, "kind": "מעבדת ביוטכנולוגיה", "topic": "מעבדת קריספר", "start": "2026-12-31", "end": "2026-12-31", "ongoing": false, "dates": "2026-12-31"}, {"id": "A015", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "בי\"ס אריאל", "city": "", "grade": "ה'–ו'", "gradeGroup": "יסודי", "students": 15, "sessions": 1, "hours": 1.5, "kind": "מעבדת העשרה", "topic": "נשימה תאית בשמרים + צביעת תאי אפיתל לחי", "start": "2026-01-18", "end": "2026-01-18", "ongoing": false, "dates": "2026-01-18"}, {"id": "A016", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "בי\"ס שפיר", "city": "", "grade": "ה'–ו'", "gradeGroup": "יסודי", "students": 32, "sessions": 1, "hours": 3, "kind": "מעבדת העשרה", "topic": "הפקת דנ\"א מבננות", "start": "2026-04-19", "end": "2026-04-19", "ongoing": false, "dates": "2026-04-19"}, {"id": "A017", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "בי\"ס רתמים", "city": "", "grade": "ה'–ו'", "gradeGroup": "יסודי", "students": 32, "sessions": 1, "hours": 1.5, "kind": "מעבדת העשרה", "topic": "הפקת דנ\"א מבננות", "start": "2026-04-19", "end": "2026-04-19", "ongoing": false, "dates": "2026-04-19"}, {"id": "A018", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "מ.א. שפיר", "city": "", "grade": "ה'–ו'", "gradeGroup": "יסודי", "students": 32, "sessions": 1, "hours": 3, "kind": "מעבדת העשרה", "topic": "נשימה תאית בשמרים + צביעת תאי שמר", "start": "2026-04-26", "end": "2026-04-26", "ongoing": false, "dates": "2026-04-26"}, {"id": "A019", "track": "ביוטכנולוגיה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "מ.א. שפיר", "city": "", "grade": "ה'–ו'", "gradeGroup": "יסודי", "students": 21, "sessions": 1, "hours": 3, "kind": "מעבדת העשרה", "topic": "ניתוח הפרח", "start": "2026-05-10", "end": "2026-05-10", "ongoing": false, "dates": "2026-05-10"}, {"id": "A020", "track": "ביוטכנולוגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס היובל", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "יסודי", "students": 15, "sessions": 5, "hours": 7.5, "kind": "מעבדת העשרה", "topic": "ביופלסטיק מחלב", "start": "2026-10-04", "end": "2026-12-27", "ongoing": false, "dates": "2026-10-04;2026-10-11;2026-11-15;2026-11-22;2026-12-27"}, {"id": "A021", "track": "ביוטכנולוגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס יד שבתאי", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "יסודי", "students": 15, "sessions": 3, "hours": 4.5, "kind": "מעבדת העשרה", "topic": "ביופלסטיק מחלב", "start": "2026-10-11", "end": "2026-12-27", "ongoing": false, "dates": "2026-10-11;2026-11-29;2026-12-27"}, {"id": "A022", "track": "ביוטכנולוגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס יד שבתאי", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "יסודי", "students": 15, "sessions": 2, "hours": 3, "kind": "מעבדת העשרה", "topic": "הפקת דנ\"א מתותים", "start": "2026-10-04", "end": "2026-12-13", "ongoing": false, "dates": "2026-10-04;2026-12-13"}, {"id": "A023", "track": "ביוטכנולוגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס היובל", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "יסודי", "students": 15, "sessions": 2, "hours": 3, "kind": "מעבדת העשרה", "topic": "הפקת דנ\"א מתותים", "start": "2026-10-25", "end": "2026-12-13", "ongoing": false, "dates": "2026-10-25;2026-12-13"}, {"id": "A024", "track": "ביוטכנולוגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "גוונים (חנ\"מ)", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "חינוך מיוחד", "students": 15, "sessions": 1, "hours": 1.5, "kind": "מעבדת העשרה", "topic": "הפקת דנ\"א מתותים", "start": "2026-11-30", "end": "2026-11-30", "ongoing": false, "dates": "2026-11-30"}, {"id": "A025", "track": "ביוטכנולוגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "גוונים (חנ\"מ)", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "חינוך מיוחד", "students": 15, "sessions": 2, "hours": 3, "kind": "מעבדת העשרה", "topic": "ביופלסטיק מחלב", "start": "2026-12-21", "end": "2026-12-28", "ongoing": false, "dates": "2026-12-21;2026-12-28"}, {"id": "A026", "track": "ביוטכנולוגיה", "year": "תשפ\"ז", "part": "פיתוח מקצועי", "school": "השתלמות לבורנטים – משרד החינוך", "city": "", "grade": "—", "gradeGroup": "צוותי חינוך", "students": 41, "sessions": 2, "hours": 12, "kind": "השתלמות", "topic": "מעבדת קריספר", "start": "2026-12-15", "end": "2026-12-22", "ongoing": false, "dates": "2026-12-15;2026-12-22"}, {"id": "A027", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "מקיף א' אשדוד – מכטרוניקה", "city": "אשדוד", "grade": "י\"ג", "gradeGroup": "הנדסאים (י\"ג–י\"ד)", "students": 7, "sessions": 40, "hours": 160, "kind": "מעבדות", "topic": "בהתאם לתכנית הלימודים", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A028", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "מקיף א' אשדוד – מכטרוניקה", "city": "אשדוד", "grade": "י\"ד", "gradeGroup": "הנדסאים (י\"ג–י\"ד)", "students": 7, "sessions": 40, "hours": 80, "kind": "פרויקט גמר", "topic": "בהתאם לתכנית הלימודים", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A029", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "בי\"ס רתמים", "city": "", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 18, "sessions": 10, "hours": 15, "kind": "עידוד מגמה", "topic": "תלת ממד, חותך ויניל, תכנות וינצ'י, פישרטכניק, חיתוך לייזר, כלי Office", "start": "2026-01-04", "end": "2026-05-24", "ongoing": false, "dates": "2026-01-04;2026-01-11;2026-01-18;2026-01-25;2026-02-15;2026-02-22;2026-04-12;2026-05-03;2026-05-10;2026-05-24"}, {"id": "A030", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "בי\"ס אריאל", "city": "", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 15, "sessions": 4, "hours": 6, "kind": "עידוד מגמה", "topic": "חיתוך לייזר, כלי Office, תלת ממד, מיומנויות פרזנטציה", "start": "2026-01-04", "end": "2026-05-07", "ongoing": false, "dates": "2026-01-04;2026-01-11;2026-02-08;2026-05-07"}, {"id": "A031", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "בי\"ס אמירים", "city": "", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 20, "sessions": 5, "hours": 7.5, "kind": "עידוד מגמה", "topic": "תלת ממד, חותך ויניל, תכנות וינצ'י, פישרטכניק, חיתוך לייזר", "start": "2026-01-05", "end": "2026-02-02", "ongoing": false, "dates": "2026-01-05;2026-01-12;2026-01-19;2026-01-26;2026-02-02"}, {"id": "A032", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "מ.א. שפיר", "city": "מ.א. שפיר", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 17, "sessions": 9, "hours": 13.5, "kind": "עידוד מגמה", "topic": "תכנות וינצ'י, תלת ממד, חיתוך לייזר, חותך ויניל", "start": "2026-02-15", "end": "2026-05-17", "ongoing": false, "dates": "2026-02-15;2026-02-22;2026-04-19;2026-05-10;2026-05-17"}, {"id": "A033", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "אמית טכנולוגי", "city": "", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 12, "sessions": 7, "hours": 14, "kind": "מעבדות", "topic": "בהתאם לסילבוס", "start": "2026-02-09", "end": "2026-06-11", "ongoing": true, "dates": ""}, {"id": "A034", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "טייבה", "city": "טייבה", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 17, "sessions": 1, "hours": 4, "kind": "עידוד מגמה", "topic": "מיתוג אישי בחיתוך לייזר", "start": "2026-04-28", "end": "2026-04-28", "ongoing": false, "dates": "2026-04-28"}, {"id": "A035", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "מקיף י\"א אשדוד", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 72, "sessions": 1, "hours": 4, "kind": "עידוד מגמה", "topic": "חשיפת התלמידים למגמה", "start": "2026-04-23", "end": "2026-04-23", "ongoing": false, "dates": "2026-04-23"}, {"id": "A036", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "SCE – תלמידי המגמה מתיכוני העיר", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "תיכון", "students": 30, "sessions": 1, "hours": 2.5, "kind": "בחינת פרויקטים", "topic": "תלמידי המגמה בחנו פרויקטים של סטודנטים", "start": "2026-05-27", "end": "2026-05-27", "ongoing": false, "dates": "2026-05-27"}, {"id": "A037", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "נבחרת עירונית FLL", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 11, "sessions": 20, "hours": 40, "kind": "נבחרת רובוטיקה", "topic": "תכנון ובניית רובוט", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A038", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "נבחרת עירונית FTC", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 13, "sessions": 20, "hours": 40, "kind": "נבחרת רובוטיקה", "topic": "תכנון ובניית רובוט", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A039", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "מקיף א' אשדוד – מכטרוניקה", "city": "אשדוד", "grade": "י\"ד", "gradeGroup": "הנדסאים (י\"ג–י\"ד)", "students": 7, "sessions": 51, "hours": 102, "kind": "פרויקט גמר", "topic": "בהתאם לתכנית הלימודים", "start": "2026-09-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A040", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "מקיף א' אשדוד – מכטרוניקה", "city": "אשדוד", "grade": "י\"ג", "gradeGroup": "הנדסאים (י\"ג–י\"ד)", "students": 14, "sessions": 34, "hours": 51, "kind": "מעבדות", "topic": "בהתאם לתכנית הלימודים", "start": "2026-09-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A041", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "נבחרת עירונית FLL", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 5, "sessions": 17, "hours": 51, "kind": "נבחרת רובוטיקה", "topic": "תכנון ובניית רובוט", "start": "2026-09-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A042", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "נבחרת עירונית FTC", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 15, "sessions": 51, "hours": 170, "kind": "נבחרת רובוטיקה", "topic": "תכנון ובניית רובוט", "start": "2026-09-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A043", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס יד שבתאי", "city": "אשדוד", "grade": "ו'", "gradeGroup": "יסודי", "students": 15, "sessions": 12, "hours": 18, "kind": "עידוד מגמה", "topic": "תכנות וינצ'י, פישרטכניק", "start": "2026-10-04", "end": "2026-12-13", "ongoing": false, "dates": "2026-10-04;2026-10-11;2026-10-18;2026-10-25;2026-11-01;2026-11-08;2026-11-15;2026-11-22;2026-11-29;2026-12-13"}, {"id": "A044", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס היובל", "city": "אשדוד", "grade": "ה'–ו'", "gradeGroup": "יסודי", "students": 15, "sessions": 9, "hours": 22.5, "kind": "עידוד מגמה", "topic": "תכנות וינצ'י, פישרטכניק, חיתוך לייזר", "start": "2026-10-18", "end": "2026-12-27", "ongoing": false, "dates": "2026-10-18;2026-11-01;2026-11-08;2026-11-15;2026-11-22;2026-11-29;2026-12-13;2026-12-20;2026-12-27"}, {"id": "A045", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "גלים", "city": "", "grade": "17 ומעלה", "gradeGroup": "לא צוין", "students": 15, "sessions": 6, "hours": 9, "kind": "עידוד מגמה", "topic": "בניית רכב פישרטכניק", "start": "2026-10-19", "end": "2026-12-28", "ongoing": false, "dates": "2026-10-19;2026-11-02;2026-11-16;2026-11-30;2026-12-14;2026-12-28"}, {"id": "A046", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "גוונים (חנ\"מ)", "city": "אשדוד", "grade": "17 ומעלה", "gradeGroup": "חינוך מיוחד", "students": 15, "sessions": 5, "hours": 7.5, "kind": "עידוד מגמה", "topic": "פישרטכניק, חיתוך לייזר, חיפושית ורחפנים", "start": "2026-10-26", "end": "2026-12-14", "ongoing": false, "dates": "2026-10-26;2026-11-09;2026-11-16;2026-11-23;2026-12-14"}, {"id": "A047", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס אופק", "city": "", "grade": "ה'", "gradeGroup": "יסודי", "students": 15, "sessions": 5, "hours": 7.5, "kind": "עידוד מגמה", "topic": "טכנוקופטר – כלי תחבורה עם מיקרוביט", "start": "2026-11-10", "end": "2026-12-22", "ongoing": false, "dates": "2026-11-10;2026-11-17;2026-11-24;2026-12-15;2026-12-22"}, {"id": "A048", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "רונסון אשקלון", "city": "אשקלון", "grade": "ז'", "gradeGroup": "חטיבת ביניים", "students": 15, "sessions": 1, "hours": 3, "kind": "עידוד מגמה", "topic": "חוויה במייקרס", "start": "2026-11-16", "end": "2026-11-16", "ongoing": false, "dates": "2026-11-16"}, {"id": "A049", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "מקיף י' אשדוד", "city": "אשדוד", "grade": "ז'", "gradeGroup": "חטיבת ביניים", "students": 15, "sessions": 1, "hours": 1.5, "kind": "עידוד מגמה", "topic": "חשיפת התלמידים למגמה", "start": "2026-12-29", "end": "2026-12-29", "ongoing": false, "dates": "2026-12-29"}, {"id": "A050", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "יוענה ז'בוטינסקי", "city": "באר יעקב", "grade": "י\"א", "gradeGroup": "תיכון", "students": 23, "sessions": 1, "hours": 3, "kind": "עידוד מגמה", "topic": "תכנות וינצ'י", "start": "2026-12-01", "end": "2026-12-01", "ongoing": false, "dates": "2026-12-01"}, {"id": "A051", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "יוענה ז'בוטינסקי", "city": "באר יעקב", "grade": "י'", "gradeGroup": "תיכון", "students": 24, "sessions": 1, "hours": 3, "kind": "עידוד מגמה", "topic": "תכנות וינצ'י", "start": "2026-12-15", "end": "2026-12-15", "ongoing": false, "dates": "2026-12-15"}, {"id": "A052", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "מקיף י\"א אשדוד", "city": "אשדוד", "grade": "ז'", "gradeGroup": "חטיבת ביניים", "students": 15, "sessions": 1, "hours": 1.5, "kind": "עידוד מגמה", "topic": "מייקרסלאב – עבודה במייקרס", "start": "2026-12-15", "end": "2026-12-15", "ongoing": false, "dates": "2026-12-15"}, {"id": "A053", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "מקיף י\"א אשדוד", "city": "אשדוד", "grade": "ז'", "gradeGroup": "חטיבת ביניים", "students": 15, "sessions": 1, "hours": 1.5, "kind": "עידוד מגמה", "topic": "חיפושית – בניית לגו", "start": "2026-12-22", "end": "2026-12-22", "ongoing": false, "dates": "2026-12-22"}, {"id": "A054", "track": "הנדסת מכונות ורובוטיקה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "מ.א. שפיר", "city": "מ.א. שפיר", "grade": "ה'–ו'", "gradeGroup": "יסודי", "students": 15, "sessions": 2, "hours": 3, "kind": "עידוד מגמה", "topic": "פישרטכניק – בנייה ותכנות", "start": "2026-12-13", "end": "2026-12-27", "ongoing": false, "dates": "2026-12-13;2026-12-27"}, {"id": "A055", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף ד' אשדוד", "city": "אשדוד", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 18, "sessions": null, "hours": 176, "kind": "שבועי (9 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A056", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף ח' אשדוד", "city": "אשדוד", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 20, "sessions": null, "hours": 44, "kind": "דו-שבועי (4 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A057", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף ח' אשדוד", "city": "אשדוד", "grade": "י\"א", "gradeGroup": "תיכון", "students": 18, "sessions": null, "hours": 44, "kind": "דו-שבועי (4 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A058", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף א' אשדוד", "city": "אשדוד", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 7, "sessions": null, "hours": 132, "kind": "שבועי (6 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A059", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "לימודי התנסות (65%)", "school": "מקיף ד' אשדוד", "city": "אשדוד", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 25, "sessions": null, "hours": 280, "kind": "שבועי (8 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-09-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A060", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "לימודי התנסות (65%)", "school": "מקיף ד' אשדוד", "city": "אשדוד", "grade": "י\"א", "gradeGroup": "תיכון", "students": 24, "sessions": null, "hours": 280, "kind": "שבועי (8 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-09-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A061", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "לימודי התנסות (65%)", "school": "מקיף ח' אשדוד", "city": "אשדוד", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 20, "sessions": null, "hours": 280, "kind": "שבועי (8 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-09-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A062", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "לימודי התנסות (65%)", "school": "אורמת יבנה", "city": "יבנה", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 10, "sessions": null, "hours": 3, "kind": "חודשי", "topic": "מערכת Smart Grid", "start": "2026-11-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A063", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "לימודי התנסות (65%)", "school": "יוענה ז'בוטינסקי", "city": "באר יעקב", "grade": "י\"א", "gradeGroup": "תיכון", "students": 23, "sessions": 1, "hours": 1.5, "kind": "חד-פעמי", "topic": "מערכת Smart Grid", "start": "2026-12-01", "end": "2026-12-01", "ongoing": false, "dates": "2026-12-01"}, {"id": "A064", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "לימודי התנסות (65%)", "school": "יוענה ז'בוטינסקי", "city": "באר יעקב", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 24, "sessions": 1, "hours": 1.5, "kind": "חד-פעמי", "topic": "מערכת Smart Grid", "start": "2026-12-15", "end": "2026-12-15", "ongoing": false, "dates": "2026-12-15"}, {"id": "A065", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "כיתת י\"ד 1 – מגמת חשמל", "city": "אשדוד", "grade": "י\"ד", "gradeGroup": "הנדסאים (י\"ג–י\"ד)", "students": 25, "sessions": null, "hours": 154, "kind": "פרונטלי/מעבדה (7 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A066", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "כיתת י\"ד 2 – מגמת חשמל", "city": "אשדוד", "grade": "י\"ד", "gradeGroup": "הנדסאים (י\"ג–י\"ד)", "students": 25, "sessions": null, "hours": 176, "kind": "פרונטלי/מעבדה (8 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A067", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "כיתת י\"ג – מגמת חשמל", "city": "אשדוד", "grade": "י\"ג", "gradeGroup": "הנדסאים (י\"ג–י\"ד)", "students": 24, "sessions": null, "hours": 506, "kind": "פרונטלי/מעבדה (23 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A068", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ו", "part": "פעילויות רשות (35%)", "school": "תכנית ניצנים", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 12, "sessions": null, "hours": 66, "kind": "פרונטלי/מעבדה (3 ש\"ש)", "topic": "שילוב פריפריה ביחידות טכנולוגיות של צה\"ל", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A069", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "גוונים (חנ\"מ)", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "חינוך מיוחד", "students": 15, "sessions": 4, "hours": 6, "kind": "עידוד מגמה", "topic": "תכנית מהנדסי המחר – מגמת חשמל", "start": "2026-10-05", "end": "2026-11-02", "ongoing": false, "dates": "2026-10-05;2026-10-12;2026-10-19;2026-11-02"}, {"id": "A070", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס היובל", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "יסודי", "students": 15, "sessions": 3, "hours": 4.5, "kind": "עידוד מגמה", "topic": "אני חשמלאי – עידוד מגמת חשמל", "start": "2026-10-25", "end": "2026-12-13", "ongoing": false, "dates": "2026-10-25;2026-11-22;2026-12-13"}, {"id": "A071", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס השחר – קבוצה 1", "city": "", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 15, "sessions": 4, "hours": 6, "kind": "עידוד מגמה", "topic": "תכנית מהנדסי המחר – מגמת חשמל", "start": "2026-11-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A072", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס השחר – קבוצה 2", "city": "", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 15, "sessions": 4, "hours": 6, "kind": "עידוד מגמה", "topic": "תכנית מהנדסי המחר – מגמת חשמל", "start": "2026-11-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A073", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס השחר – קבוצה 3", "city": "", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 15, "sessions": 4, "hours": 6, "kind": "עידוד מגמה", "topic": "תכנית מהנדסי המחר – מגמת חשמל", "start": "2026-11-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A074", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס השחר – קבוצה 4", "city": "", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 15, "sessions": 4, "hours": 6, "kind": "עידוד מגמה", "topic": "תכנית מהנדסי המחר – מגמת חשמל", "start": "2026-11-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A075", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס יד שבתאי – קבוצה 1", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "יסודי", "students": 15, "sessions": 4, "hours": 6, "kind": "עידוד מגמה", "topic": "תכנית מהנדסי המחר – מגמת חשמל", "start": "2026-10-01", "end": "2026-11-30", "ongoing": true, "dates": ""}, {"id": "A076", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "בי\"ס יד שבתאי – קבוצה 2", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "יסודי", "students": 15, "sessions": 4, "hours": 6, "kind": "עידוד מגמה", "topic": "תכנית מהנדסי המחר – מגמת חשמל", "start": "2026-10-01", "end": "2026-11-30", "ongoing": true, "dates": ""}, {"id": "A077", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "מקיף ד' אשדוד", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "תיכון", "students": 25, "sessions": 5, "hours": 19.5, "kind": "מיני שבוע למידה", "topic": "נתיבי איילון, Smart Grid, הרצאות מומחים, ביקור באלתא", "start": "2026-10-26", "end": "2026-10-29", "ongoing": false, "dates": "2026-10-26;2026-10-28;2026-10-29"}, {"id": "A078", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "מקיף ח' אשדוד", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "תיכון", "students": 25, "sessions": 5, "hours": 19.5, "kind": "מיני שבוע למידה", "topic": "נתיבי איילון, Smart Grid, הרצאות מומחים, ביקור באלתא", "start": "2026-10-26", "end": "2026-10-29", "ongoing": false, "dates": "2026-10-26;2026-10-28;2026-10-29"}, {"id": "A079", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "אורמת יבנה", "city": "יבנה", "grade": "לא צוין", "gradeGroup": "תיכון", "students": 25, "sessions": 5, "hours": 19.5, "kind": "מיני שבוע למידה", "topic": "נתיבי איילון, Smart Grid, הרצאות מומחים, ביקור באלתא", "start": "2026-10-26", "end": "2026-10-29", "ongoing": false, "dates": "2026-10-26;2026-10-28;2026-10-29"}, {"id": "A080", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "רונסון אשקלון – קבוצה 1", "city": "אשקלון", "grade": "לא צוין", "gradeGroup": "חטיבת ביניים", "students": 15, "sessions": 1, "hours": 1.5, "kind": "עידוד מגמה", "topic": "אנרגיה מתחדשת", "start": "2026-10-11", "end": "2026-10-11", "ongoing": false, "dates": "2026-10-11"}, {"id": "A081", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "רונסון אשקלון – קבוצה 2", "city": "אשקלון", "grade": "לא צוין", "gradeGroup": "חטיבת ביניים", "students": 15, "sessions": 1, "hours": 1.5, "kind": "עידוד מגמה", "topic": "אנרגיה מתחדשת", "start": "2026-10-11", "end": "2026-10-11", "ongoing": false, "dates": "2026-10-11"}, {"id": "A082", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "אמית טכנולוגי", "city": "", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 12, "sessions": null, "hours": 36, "kind": "שיעור (פעמיים בשבוע)", "topic": "מגמת תקשוב", "start": "2026-11-01", "end": "2026-12-31", "ongoing": true, "dates": ""}, {"id": "A083", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "מקיף י\"א אשדוד", "city": "אשדוד", "grade": "לא צוין", "gradeGroup": "לא צוין", "students": 15, "sessions": 1, "hours": 1.5, "kind": "עידוד מגמה", "topic": "תכנית מהנדסי המחר – מגמת חשמל", "start": "2026-12-29", "end": "2026-12-29", "ongoing": false, "dates": "2026-12-29"}, {"id": "A084", "track": "הנדסת חשמל, בקרה ואנרגיה", "year": "תשפ\"ז", "part": "פעילויות רשות (35%)", "school": "מ.א. שפיר", "city": "מ.א. שפיר", "grade": "לא צוין", "gradeGroup": "יסודי", "students": 15, "sessions": 2, "hours": 3, "kind": "עידוד מגמה", "topic": "תכנית מהנדסי המחר – מגמת חשמל", "start": "2026-12-13", "end": "2026-12-29", "ongoing": false, "dates": "2026-12-13;2026-12-29"}, {"id": "A085", "track": "מערכות תקשורת", "year": "תשפ\"ו", "part": "לימודי התנסות (65%)", "school": "מקיף א' אשדוד", "city": "אשדוד", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 7, "sessions": null, "hours": 132, "kind": "דו-שבועי (3 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-01-01", "end": "2026-06-30", "ongoing": true, "dates": ""}, {"id": "A086", "track": "מערכות תקשורת", "year": "תשפ\"ז", "part": "לימודי התנסות (65%)", "school": "מקיף א' אשדוד", "city": "אשדוד", "grade": "י\"ב", "gradeGroup": "תיכון", "students": 10, "sessions": null, "hours": 78, "kind": "דו-שבועי (3 ש\"ש)", "topic": "בהתאם לתכנית הלימודים", "start": "2026-09-01", "end": "2026-12-31", "ongoing": true, "dates": ""}], "reported": [{"track": "ביוטכנולוגיה", "h65": 210, "h35": 34.5, "hPrep": 650, "hDev": 300, "schoolTeachers": 10, "code": "1610", "total": 1194.5}, {"track": "הנדסת מכונות ורובוטיקה", "h65": 1069, "h35": 841.5, "hPrep": 0, "hDev": 0, "schoolTeachers": 9, "code": "3220, 1092", "total": 1910.5}, {"track": "הנדסת חשמל, בקרה ואנרגיה", "h65": 1242, "h35": 1057, "hPrep": 0, "hDev": 0, "schoolTeachers": 16, "code": "3310, 3391", "total": 2299}, {"track": "מערכות תקשורת", "h65": 210, "h35": 0, "hPrep": 0, "hDev": 0, "schoolTeachers": 1, "code": "1140", "total": 210}], "staff": [{"track": "ביוטכנולוגיה", "role": "מרכזת המגמה", "name": "ד\"ר לנה משניק", "education": "Ph.D מדעי החיים", "seniority": "12 שנים", "status": "כיום"}, {"track": "ביוטכנולוגיה", "role": "ממלאת מקום מרכזת", "name": "ד\"ר אנה קניאזר", "education": "Ph.D מדעי הבריאות", "seniority": "8 שנים", "status": "כיום"}, {"track": "ביוטכנולוגיה", "role": "לבורנט", "name": "מקס אוברצ'וק", "education": "B.Sc מדעי החיים", "seniority": "שנתיים", "status": "כיום"}, {"track": "ביוטכנולוגיה", "role": "לבורנטית (2024–2026)", "name": "אווה ועקנין", "education": "B.Sc הנדסה פרמצבטית ומזון", "seniority": "4 שנים", "status": "לשעבר"}, {"track": "ביוטכנולוגיה", "role": "לבורנטית (פברואר–ספטמבר 2026)", "name": "נעמי הילה בורז'ואה", "education": "B.Sc מדעי החיים", "seniority": "עד 30.9.2026", "status": "לשעבר"}, {"track": "הנדסת מכונות ורובוטיקה", "role": "מרכז המגמה", "name": "בר יצחקי", "education": "B.Sc", "seniority": "5 שנים", "status": "כיום"}, {"track": "הנדסת מכונות ורובוטיקה", "role": "מדריכה במגמה", "name": "מיטל קרין", "education": "סטודנטית ל-B.Sc", "seniority": "שנה", "status": "כיום"}, {"track": "הנדסת חשמל, בקרה ואנרגיה · מערכות תקשורת", "role": "מרכזת המגמה", "name": "אולגה ללוש", "education": "M.Sc הנדסת חשמל", "seniority": "13 שנים", "status": "כיום"}, {"track": "הנדסת חשמל, בקרה ואנרגיה · מערכות תקשורת", "role": "טכנאי", "name": "שמעון סטשבסקי", "education": "M.Sc הנדסת חשמל – אוטומציה", "seniority": "27 שנים", "status": "כיום"}], "milestones": [{"date": "2026-01-01", "track": "כללי", "title": "פתיחת שנת הפעילות – תשפ\"ו (ינואר–אוגוסט)", "kind": "שנה"}, {"date": "2026-05-27", "track": "הנדסת מכונות ורובוטיקה", "title": "תלמידי המגמה בוחנים פרויקטים של סטודנטים ב-SCE", "kind": "אירוע"}, {"date": "2026-07-15", "track": "כללי", "title": "שותפות בקייטנת SMARTSCHOOL (יולי)", "kind": "אירוע"}, {"date": "2026-09-01", "track": "כללי", "title": "פתיחת שנת הלימודים – תשפ\"ז (ספטמבר–דצמבר)", "kind": "שנה"}, {"date": "2026-09-01", "track": "הנדסת מכונות ורובוטיקה", "title": "פתיחת מגמת מכונות – מקיף י\"א ואורט ימי", "kind": "פתיחה"}, {"date": "2026-09-01", "track": "מערכות תקשורת", "title": "תשפ\"ז – שנת ביסוס והכשרה למורי מערכות תקשורת (NVIDIA Jetson)", "kind": "פתיחה"}, {"date": "2026-10-26", "track": "הנדסת חשמל, בקרה ואנרגיה", "title": "מיני שבוע למידה: נתיבי איילון, Smart Grid, אלתא (26–29.10)", "kind": "אירוע"}, {"date": "2026-11-01", "track": "הנדסת חשמל, בקרה ואנרגיה", "title": "כיתה ויום פעילות נוספים לתכנית ניצנים", "kind": "פתיחה"}, {"date": "2026-11-24", "track": "הנדסת מכונות ורובוטיקה", "title": "יום עיון לרכזי מגמת מכטרוניקה", "kind": "אירוע"}, {"date": "2026-12-15", "track": "ביוטכנולוגיה", "title": "השתלמות לבורנטים: מעבדת קריספר (15.12, 22.12)", "kind": "אירוע"}, {"date": "2026-12-20", "track": "כללי", "title": "הגשת תכנית העבודה לאישור אגף STEM", "kind": "אירוע"}, {"date": "2026-12-25", "track": "ביוטכנולוגיה", "title": "מעבדות קריספר לתלמידי י\"ב (25–31.12)", "kind": "אירוע"}], "partners": [{"name": "דלפיס", "field": "עמותה לשמירה על יונקים ימיים"}, {"name": "יחידת החדשנות – בי\"ח אסותא", "field": "רפואה וחדשנות"}, {"name": "מכללת עמל הישגים", "field": "אקדמיה, אשדוד"}, {"name": "חיל הטנ\"א", "field": "טכנולוגיה ואחזקה"}, {"name": "אדמה", "field": "פתרונות לחקלאות"}, {"name": "מינהל החינוך עיריית שדרות", "field": "רשות מקומית"}, {"name": "CRG", "field": "פתרונות אלקטרוניקה"}, {"name": "NewYes", "field": "מחברות חכמות"}, {"name": "מכללת סמי שמעון (SCE)", "field": "מגמת מכונות"}]};
+(function () {
+  const colors = ['#2f6fde', '#e8833a', '#3f9b5a', '#a64d79', '#1b9aaa', '#d1495b', '#8a6d2b', '#5e60ce'];
+  const calcs = {}, draws = [];
+  let ready = false;
+  const run = (name) => {
+    for (const [n, fn] of draws) {
+      if (n !== name) continue;
+      document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => {
+        try {
+          if (typeof fn === 'function') fn(el);
+          else { if (!el.__made) { el.replaceChildren(); el.__made = { v: fn.mount ? fn.mount(el) : undefined }; } if (fn.update) fn.update(el, el.__made.v); }
+        } catch (e) { console.error(n, e); }
+      });
+    }
+  };
+  window.dash = {
+    colors,
+    data(id) {
+      if (id in window.__DATA) return { status: 'ok', data: window.__DATA[id] };
+      if (id in calcs) return { status: 'ok', data: calcs[id] };
+      return { status: 'missing', data: [] };
+    },
+    calc(id, spec) { calcs[id] = spec.fn(...spec.inputs.map((i) => window.dash.data(i).data)); },
+    loader() {},
+    draw(name, fn) { if (fn === undefined) { run(name); return; } draws.push([name, fn]); if (ready) run(name); },
+    onData(fn) { fn(); }, params() { return {}; }, setParams() {}, resetParams() {}, setLink() {}, refresh() {}
+  };
+  window.__dashStart = () => {
+    ready = true;
+    const all = () => [...new Set(draws.map((d) => d[0]))].forEach(run);
+    all();
+    let w = window.innerWidth, t;
+    window.addEventListener('resize', () => { if (window.innerWidth === w) return; w = window.innerWidth; clearTimeout(t); t = setTimeout(all, 150); });
+  };
+})();
+</script>
+</head>
+<body>
+<div class="page">
+<style>
+.mt { direction: rtl; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.mt h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.mt h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.mt .sub { color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.mt .lead { font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-lg); max-width: 60em; }
+.mt .lead b { font-variant-numeric: tabular-nums; }
+.mt .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-lg); }
+.mt .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.mt .kpi .lbl { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.mt .kpi .val { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.2; margin-top: var(--cds-gap-xs); }
+.mt .kpi .note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: var(--cds-gap-xs); }
+.mt section { margin-bottom: var(--cds-gap-lg); }
+.mt .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-lg); }
+.mt .chart { position: relative; min-height: 220px; }
+.mt .chart.tl { min-height: 380px; }
+.mt .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); }
+.mt .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mt .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.mt .sw.k0 { background: var(--mt-c0); } .mt .sw.k1 { background: var(--mt-c1); } .mt .sw.k2 { background: var(--mt-c2); } .mt .sw.k3 { background: var(--mt-c3); }
+.mt .sw.t0 { background: var(--mt-t0); } .mt .sw.t1 { background: var(--mt-t1); } .mt .sw.t2 { background: var(--mt-t2); } .mt .sw.t3 { background: var(--mt-t3); }
+.mt .sw.ms { background: var(--color-fg); transform: rotate(45deg); width: 8px; height: 8px; }
+.mt svg { direction: ltr; }
+.mt svg text { font-family: var(--font-anthropic-sans); }
+.mt .axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.mt .axis path, .mt .axis line { stroke: var(--cds-chart-axis); }
+.mt .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); max-width: 260px; z-index: 5; direction: rtl; }
+.mt .tip .t { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+.mt .tip .s { color: var(--cds-text-secondary); }
+.mt .ms-list { list-style: none; padding: 0; margin: var(--cds-gap-md) 0 0; display: grid; gap: var(--cds-gap-xs); }
+.mt .ms-list li { display: grid; grid-template-columns: 5.5em 1fr; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+.mt .ms-list .dt { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.mt .ms-list .tr { color: var(--color-fg-muted); }
+.mt .staff { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--cds-gap-md); }
+.mt .staff.former .person { opacity: 0.7; }
+.mt .pies { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); min-height: 200px; position: relative; }
+.mt .pie { text-align: center; min-width: 0; }
+.mt .pie .pt { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+.mt .pie .py { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.mt .pie .pl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.mt .pie.all { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); }
+.mt .person .role { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.mt .person .nm { font-weight: var(--cds-font-weight-medium); margin: 2px 0; }
+.mt .person .ed { font-size: var(--cds-font-size-caption); }
+.mt .person .trk { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+.mt .partners { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); padding: 0; margin: 0; list-style: none; }
+.mt .partners li { border: 1px solid var(--color-border-line); border-radius: 999px; padding: 4px 12px; font-size: var(--cds-font-size-caption); }
+.mt .partners .f { color: var(--color-fg-muted); }
+.mt .filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-sm); }
+.mt .tblwrap { overflow-x: auto; max-height: 560px; overflow-y: auto; }
+.mt table.acts { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+.mt table.acts th, .mt table.acts td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.mt table.acts th { position: sticky; top: 0; background: var(--color-panel); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+.mt table.acts td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mt .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.mt details { margin-top: var(--cds-gap-lg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.mt details summary { cursor: pointer; }
+.mt details li { margin-bottom: 4px; }
+.mt .err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="mt" dir="rtl" lang="he" data-read>
+  <h1 id="title">העשייה החינוכית 2026 · המרכז הטכנולוגי אשדוד</h1>
+  <p class="sub">שנת הפעילות 2026: תשפ"ו (ינואר–אוגוסט) ותשפ"ז (ספטמבר–דצמבר) · ארבע מגמות</p>
+  <p class="lead" id="lead">בשנת 2026 תוכננו במרכז <b data-draw="lead-hours" data-source="kpi_hours" class="dash-skeleton"></b> שעות פעילות, ובהן <b data-draw="lead-parts" data-source="kpi_participations" class="dash-skeleton"></b> השתתפויות של תלמידים מ־<b data-draw="lead-schools" data-source="kpi_schools" class="dash-skeleton"></b> בתי ספר ומסגרות.</p>
+
+  <div class="kpis" id="kpis">
+    <div class="card kpi" id="kpi-hours"><div class="lbl">סה"כ שעות פעילות</div><div class="val dash-skeleton" data-draw="kpi-hours" data-source="kpi_hours"></div><div class="note">כולל שעות הכנה ופיתוח בביוטכנולוגיה</div></div>
+    <div class="card kpi" id="kpi-parts"><div class="lbl">השתתפויות תלמידים</div><div class="val dash-skeleton" data-draw="kpi-parts" data-source="kpi_participations"></div><div class="note">סכום המשתתפים בכל הפעילויות</div></div>
+    <div class="card kpi" id="kpi-schools"><div class="lbl">בתי ספר ומסגרות</div><div class="val dash-skeleton" data-draw="kpi-schools" data-source="kpi_schools"></div><div class="note">כולל נבחרות ותכניות עירוניות</div></div>
+    <div class="card kpi" id="kpi-acts"><div class="lbl">פעילויות וקבוצות</div><div class="val dash-skeleton" data-draw="kpi-acts" data-source="kpi_activities"></div><div class="note">שורות בתכניות העבודה</div></div>
+  </div>
+
+  <section class="card" id="hours-by-track">
+    <h2>שעות לפי מגמה ורכיב</h2>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw k0"></i>לימודי התנסות (65%)</span>
+      <span><i class="sw k1"></i>פעילויות רשות (35%)</span>
+      <span><i class="sw k2"></i>שעות הכנה</span>
+      <span><i class="sw k3"></i>שעות פיתוח</span>
+    </div>
+    <div class="chart" data-draw="hours-chart" data-source="reported"></div>
+  </section>
+
+  <section class="card" id="split-65-35">
+    <h2>65% מול 35% לפי מגמה ושנת לימודים</h2>
+    <p class="muted">65% – לימודי התנסות של תלמידי המגמות. 35% – פעילויות רשות: עידוד מגמה, סדנאות, סיורים וכיתות נוספות. שעות ההכנה והפיתוח לא נכללות כאן.</p>
+    <div class="kpis" id="split-years">
+      <div class="card kpi" id="split-y6"><div class="lbl">תשפ"ו (ינואר–אוגוסט) · שעות 65%</div><div class="val dash-skeleton" data-draw="sy6-65" data-source="part_split" data-field="h65" data-where="key=כל המגמות|תשפ&quot;ו"></div><div class="note">מתוך <span data-draw="sy6-tot" data-source="part_split" data-field="total" data-where="key=כל המגמות|תשפ&quot;ו"></span> שעות · <span data-draw="sy6-sh" data-source="part_split" data-field="share65" data-where="key=כל המגמות|תשפ&quot;ו"></span>%</div></div>
+      <div class="card kpi" id="split-y6b"><div class="lbl">תשפ"ו · שעות 35%</div><div class="val dash-skeleton" data-draw="sy6-35" data-source="part_split" data-field="h35" data-where="key=כל המגמות|תשפ&quot;ו"></div><div class="note"><span data-draw="sy6-sh35" data-source="part_split" data-field="share35" data-where="key=כל המגמות|תשפ&quot;ו"></span>% מהשעות בשנה</div></div>
+      <div class="card kpi" id="split-y7"><div class="lbl">תשפ"ז (ספטמבר–דצמבר) · שעות 65%</div><div class="val dash-skeleton" data-draw="sy7-65" data-source="part_split" data-field="h65" data-where="key=כל המגמות|תשפ&quot;ז"></div><div class="note">מתוך <span data-draw="sy7-tot" data-source="part_split" data-field="total" data-where="key=כל המגמות|תשפ&quot;ז"></span> שעות · <span data-draw="sy7-sh" data-source="part_split" data-field="share65" data-where="key=כל המגמות|תשפ&quot;ז"></span>%</div></div>
+      <div class="card kpi" id="split-y7b"><div class="lbl">תשפ"ז · שעות 35%</div><div class="val dash-skeleton" data-draw="sy7-35" data-source="part_split" data-field="h35" data-where="key=כל המגמות|תשפ&quot;ז"></div><div class="note"><span data-draw="sy7-sh35" data-source="part_split" data-field="share35" data-where="key=כל המגמות|תשפ&quot;ז"></span>% מהשעות בשנה</div></div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw k0"></i>לימודי התנסות (65%)</span>
+      <span><i class="sw k1"></i>פעילויות רשות (35%)</span>
+    </div>
+    <h2 id="split-pies-h" style="margin-top: var(--cds-gap-md)">חלוקה באחוזים – עוגה לכל מגמה ושנה</h2>
+    <p class="muted">כל עוגה מראה את היחס בתוך המגמה באותה שנה; מספר השעות הכולל כתוב במרכז.</p>
+    <div class="pies" data-draw="split-pies" data-source="part_split"></div>
+    <h2 id="split-bars-h" style="margin-top: var(--cds-gap-lg)">היקף השעות בפועל</h2>
+    <p class="muted">העמודות מראות גם כמה שעות יש בכל מגמה, שבעוגות לא נראה.</p>
+    <div class="chart" style="min-height: 420px" data-draw="split-chart" data-source="part_split"></div>
+    <div class="tblwrap" style="margin-top: var(--cds-gap-md)">
+      <table class="acts" data-source="part_split" data-row-key="key">
+        <thead><tr>
+          <th data-field="track">מגמה</th>
+          <th data-field="year">שנה</th>
+          <th data-field="h65">שעות 65%</th>
+          <th data-field="share65">% 65</th>
+          <th data-field="h35">שעות 35%</th>
+          <th data-field="share35">% 35</th>
+          <th data-field="total">סה"כ</th>
+          <th data-field="acts">פעילויות</th>
+          <th data-field="students">השתתפויות</th>
+        </tr></thead>
+        <tbody data-draw="split-rows"></tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top: var(--cds-gap-sm)">"לא מפורט לפי שנה": שעות שמופיעות בטבלת הסיכום של המגמה אבל לא מפורטות לפי פעילות, ולכן אי אפשר לשייך אותן לשנה. במכונות אלה כל 1,069 שעות ה־65%. "כל המגמות" כולל רק שעות ששויכו לשנה.</p>
+  </section>
+
+  <section class="card" id="timeline">
+    <h2>ציר הזמן של 2026</h2>
+    <p class="muted">פסים: פעילות שוטפת לאורך תקופה · נקודות: מפגשים בתאריך · יהלומים: אבני דרך. הצביעו על פריט כדי לראות פרטים.</p>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw t0"></i>ביוטכנולוגיה</span>
+      <span><i class="sw t1"></i>הנדסת מכונות ורובוטיקה</span>
+      <span><i class="sw t2"></i>הנדסת חשמל, בקרה ואנרגיה</span>
+      <span><i class="sw t3"></i>מערכות תקשורת</span>
+      <span><i class="sw ms"></i>אבן דרך</span>
+    </div>
+    <div class="chart tl" data-draw="timeline-chart" data-source="activities milestones"></div>
+    <h2 id="milestones-h" style="margin-top: var(--cds-gap-md)">אבני דרך</h2>
+    <ol class="ms-list" data-draw="milestone-list" data-source="milestones"></ol>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="by-grade">
+      <h2>השתתפויות לפי שכבת גיל</h2>
+      <div class="chart" data-draw="grade-chart" data-source="by_grade"></div>
+    </section>
+    <section class="card" id="by-school">
+      <h2>15 בתי הספר והמסגרות המובילים בהשתתפויות</h2>
+      <p class="muted">הרשימה המלאה בטבלת הפעילויות למטה.</p>
+      <div class="chart" data-draw="school-chart" data-source="by_school"></div>
+    </section>
+  </div>
+
+  <section id="staff-sec">
+    <h2>ראשי המגמות, טכנאים ולבורנטים – בתפקיד כיום</h2>
+    <div class="staff" data-draw="staff-cards" data-source="staff"></div>
+    <h2 id="staff-former-h" style="margin-top: var(--cds-gap-lg)">היו בתפקיד בתשפ"ו ואינם בצוות בתשפ"ז</h2>
+    <div class="staff former" data-draw="staff-former" data-source="staff"></div>
+  </section>
+
+  <section class="card" id="partners-sec">
+    <h2>גופים ושותפים שנפגשנו איתם</h2>
+    <ul class="partners" data-draw="partners-list" data-source="partners"></ul>
+  </section>
+
+  <section class="card" id="activities-sec">
+    <h2>כל הפעילויות</h2>
+    <div class="filters">
+      <select class="dash-select" data-draw="f-track" aria-label="סינון לפי מגמה" data-source="activities"></select>
+      <select class="dash-select" data-draw="f-year" aria-label="סינון לפי שנת לימודים" data-source="activities"></select>
+      <span class="muted" data-draw="f-count"></span>
+    </div>
+    <div class="tblwrap">
+      <table class="acts" data-source="activities" data-row-key="id">
+        <thead><tr>
+          <th data-field="track">מגמה</th>
+          <th data-field="year">שנה</th>
+          <th data-field="school">בית ספר / מסגרת</th>
+          <th data-field="grade">שכבה</th>
+          <th data-field="students">תלמידים</th>
+          <th data-field="sessions">מפגשים</th>
+          <th data-field="hours">שעות</th>
+          <th data-field="kind">סוג</th>
+          <th data-field="topic">נושא</th>
+        </tr></thead>
+        <tbody data-draw="act-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="notes">
+    <summary>הערות על הנתונים</summary>
+    <ul>
+      <li>הנתונים מארבע תכניות העבודה לשנת 2026 (ביוטכנולוגיה, הנדסת מכונות, הנדסת חשמל, מערכות תקשורת). שמות מורים ופרטי קשר לא נכללו.</li>
+      <li>שעות לפי מגמה לקוחות מטבלאות הסיכום שבתכניות. 650 שעות הכנה ו־300 שעות פיתוח בביוטכנולוגיה נוספו לפי בקשה ואינן מופיעות בתכנית.</li>
+      <li>בהנדסת מכונות פירוט הפעילויות תואם את 841.5 שעות הרשות (35%); 1,069 שעות ההתנסות (65%) אינן מפורטות לפי בית ספר. בחשמל, סכום הפעילויות המפורטות ברכיב ה־35% נמוך ב־6.5 שעות מטבלת הסיכום. בטבלת הסיכום של חשמל רשום סה"כ 2,305, אך 1,242 + 1,057 = 2,299; בדשבורד מוצג סכום הרכיבים.</li>
+      <li>"השתתפויות" סופרות תלמיד בכל פעילות שבה השתתף, ולכן תלמיד שהשתתף בכמה פעילויות נספר יותר מפעם אחת. השתלמות הלבורנטים (41 משתתפים) אינה נספרת בתלמידים.</li>
+      <li>שכבת גיל שלא צוינה בשורה הושלמה רק כשתכנית אחרת מציינת אותה לאותו בית ספר (למשל היובל ויד שבתאי – יסודי); אחרת היא "לא צוין".</li>
+      <li>שבוע הלמידה בחשמל מופיע בטבלת הפעילויות ב־26–29.10; בסעיף הכללי נכתב 26–29.11. בציר הזמן נעשה שימוש בתאריכי הטבלה.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+// shared helpers
+(function () {
+  const TRACKS = ["ביוטכנולוגיה", "הנדסת מכונות ורובוטיקה", "הנדסת חשמל, בקרה ואנרגיה", "מערכות תקשורת"];
+  const col = (i) => dash.colors[i % dash.colors.length];
+  const root = document.querySelector('.mt');
+  if (root) {
+    for (let i = 0; i < 4; i++) {
+      root.style.setProperty('--mt-c' + i, col(i));
+      root.style.setProperty('--mt-t' + i, col(i + 4));
+    }
+  }
+  window.MT = {
+    TRACKS,
+    trackColor: (t) => { const i = TRACKS.indexOf(t); return col((i < 0 ? 0 : i) + 4); },
+    segColor: (i) => col(i),
+    fmt: (v) => (v == null || isNaN(v)) ? '—' : d3.format(',.1~f')(v),
+    num: (v) => (v == null || v === '' ? null : +v),
+    baseSchool: (s) => String(s || '').replace(/\s*–\s*(קבוצה \d+|מכטרוניקה)$/, ''),
+    tip(el) {
+      const t = document.createElement('div');
+      t.className = 'tip'; t.hidden = true; el.appendChild(t);
+      return {
+        show(ev, title, lines) {
+          t.replaceChildren();
+          const a = document.createElement('div'); a.className = 't'; a.textContent = title; t.appendChild(a);
+          for (const l of lines) { const b = document.createElement('div'); b.className = 's'; b.textContent = l; t.appendChild(b); }
+          t.hidden = false;
+          const r = el.getBoundingClientRect();
+          let x = ev.clientX - r.left, y = ev.clientY - r.top;
+          const w = t.offsetWidth, h = t.offsetHeight;
+          x = Math.min(Math.max(4, x - w / 2), r.width - w - 4);
+          y = y - h - 12; if (y < 0) y = ev.clientY - r.top + 16;
+          t.style.left = x + 'px'; t.style.top = y + 'px';
+        },
+        hide() { t.hidden = true; }
+      };
+    },
+    status(id, el) {
+      const d = dash.data(id);
+      if (d.status === 'ok') { el.classList.remove('dash-skeleton'); return d; }
+      if (d.status === 'loading') { el.replaceChildren(); el.classList.add('dash-skeleton'); return null; }
+      el.classList.remove('dash-skeleton');
+      if (d.status === 'error' || d.status === 'missing') {
+        const p = document.createElement('div'); p.className = 'err'; p.textContent = 'טעינת הנתונים לחלק זה נכשלה.';
+        el.replaceChildren(p);
+      } else el.replaceChildren();
+      return null;
+    }
+  };
+})();
+</script>
+
+<script>
+// computed values
+dash.calc('kpi_hours', {
+  inputs: ['reported'], title: 'סה"כ שעות פעילות',
+  description: 'סכום שעות ההתנסות (65%), הרשות (35%), ההכנה והפיתוח של כל המגמות.',
+  fn: (reported) => reported.reduce((s, r) => s + (+r.h65 || 0) + (+r.h35 || 0) + (+r.hPrep || 0) + (+r.hDev || 0), 0)
+});
+dash.calc('kpi_participations', {
+  inputs: ['activities'], title: 'השתתפויות תלמידים',
+  description: 'סכום המשתתפים בכל הפעילויות, ללא השתלמויות צוות.',
+  fn: (activities) => activities.filter((a) => a.gradeGroup !== 'צוותי חינוך').reduce((s, a) => s + (+a.students || 0), 0)
+});
+dash.calc('kpi_schools', {
+  inputs: ['activities'], title: 'בתי ספר ומסגרות',
+  description: 'מספר בתי הספר והמסגרות השונים, כשקבוצות ומגמות של אותו בית ספר נספרות פעם אחת.',
+  fn: (activities) => new Set(activities.filter((a) => a.gradeGroup !== 'צוותי חינוך')
+    .map((a) => String(a.school).replace(/\s*–\s*(קבוצה \d+|מכטרוניקה)$/, ''))).size
+});
+dash.calc('kpi_activities', {
+  inputs: ['activities'], title: 'פעילויות וקבוצות', description: 'מספר השורות בתכניות העבודה.',
+  fn: (activities) => activities.length
+});
+dash.calc('by_grade', {
+  inputs: ['activities'], title: 'השתתפויות לפי שכבת גיל',
+  description: 'סכום המשתתפים והשעות לפי קבוצת שכבת גיל, ללא השתלמויות צוות.',
+  fn: (activities) => {
+    const order = ['יסודי', 'חטיבת ביניים', 'תיכון', 'הנדסאים (י"ג–י"ד)', 'חינוך מיוחד', 'לא צוין'];
+    const m = new Map(order.map((g) => [g, { gradeGroup: g, students: 0, hours: 0, activities: 0 }]));
+    for (const a of activities) {
+      if (a.gradeGroup === 'צוותי חינוך') continue;
+      const r = m.get(a.gradeGroup) || m.get('לא צוין');
+      r.students += +a.students || 0; r.hours += +a.hours || 0; r.activities += 1;
+    }
+    return [...m.values()].filter((r) => r.activities > 0);
+  }
+});
+dash.calc('by_school', {
+  inputs: ['activities'], title: 'השתתפויות לפי בית ספר',
+  description: 'סכום המשתתפים והשעות לפי בית ספר או מסגרת, כשקבוצות של אותו בית ספר מאוחדות.',
+  fn: (activities) => {
+    const m = new Map();
+    for (const a of activities) {
+      if (a.gradeGroup === 'צוותי חינוך') continue;
+      const s = String(a.school).replace(/\s*–\s*(קבוצה \d+|מכטרוניקה)$/, '');
+      if (!m.has(s)) m.set(s, { school: s, students: 0, hours: 0, tracks: new Set() });
+      const r = m.get(s); r.students += +a.students || 0; r.hours += +a.hours || 0; r.tracks.add(a.track);
+    }
+    return [...m.values()].map((r) => ({ school: r.school, students: r.students, hours: r.hours, tracks: [...r.tracks].join(' · ') }))
+      .sort((a, b) => b.students - a.students);
+  }
+});
+</script>
+
+<script>
+// 65% / 35% split by track and school year
+dash.calc('part_split', {
+  inputs: ['activities', 'reported'], title: '65% ו־35% לפי מגמה ושנה',
+  description: 'שעות ההתנסות (65%) והרשות (35%) לפי מגמה ושנת לימודים, מתוך הפעילויות המפורטות. שעות בטבלת הסיכום שאינן מפורטות לפי פעילות מוצגות כ"לא מפורט לפי שנה".',
+  fn: (activities, reported) => {
+    const P65 = 'לימודי התנסות (65%)', P35 = 'פעילויות רשות (35%)', NA = 'לא מפורט לפי שנה';
+    const years = ['תשפ"ו', 'תשפ"ז'];
+    const pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : null;
+    const out = [];
+    for (const rep of reported) {
+      const t = rep.track;
+      const rows = years.map((y) => ({ key: t + '|' + y, track: t, year: y, h65: 0, h35: 0, acts: 0, students: 0 }));
+      for (const a of activities) {
+        if (a.track !== t || (a.part !== P65 && a.part !== P35)) continue;
+        const r = rows.find((x) => x.year === a.year); if (!r) continue;
+        if (a.part === P65) r.h65 += +a.hours || 0; else r.h35 += +a.hours || 0;
+        r.acts += 1; r.students += +a.students || 0;
+      }
+      const gap65 = (+rep.h65 || 0) - rows.reduce((s, r) => s + r.h65, 0);
+      const gap35 = (+rep.h35 || 0) - rows.reduce((s, r) => s + r.h35, 0);
+      if (gap65 > 0.01 || gap35 > 0.01) rows.push({ key: t + '|' + NA, track: t, year: NA, h65: Math.max(0, gap65), h35: Math.max(0, gap35), acts: 0, students: 0 });
+      for (const r of rows) { r.total = r.h65 + r.h35; r.share65 = pct(r.h65, r.total); r.share35 = pct(r.h35, r.total); out.push(r); }
+    }
+    for (const y of years) {
+      const rs = out.filter((r) => r.year === y);
+      const h65 = rs.reduce((s, r) => s + r.h65, 0), h35 = rs.reduce((s, r) => s + r.h35, 0);
+      out.push({ key: 'כל המגמות|' + y, track: 'כל המגמות', year: y, h65, h35, total: h65 + h35, share65: pct(h65, h65 + h35), share35: pct(h35, h65 + h35),
+        acts: rs.reduce((s, r) => s + r.acts, 0), students: rs.reduce((s, r) => s + r.students, 0) });
+    }
+    return out;
+  }
+});
+for (const [name, y, f] of [['sy6-65', 'תשפ"ו', 'h65'], ['sy6-35', 'תשפ"ו', 'h35'], ['sy6-tot', 'תשפ"ו', 'total'], ['sy6-sh', 'תשפ"ו', 'share65'], ['sy6-sh35', 'תשפ"ו', 'share35'],
+  ['sy7-65', 'תשפ"ז', 'h65'], ['sy7-35', 'תשפ"ז', 'h35'], ['sy7-tot', 'תשפ"ז', 'total'], ['sy7-sh', 'תשפ"ז', 'share65'], ['sy7-sh35', 'תשפ"ז', 'share35']]) {
+  dash.draw(name, (el) => {
+    const d = dash.data('part_split');
+    if (d.status === 'loading') { el.textContent = ''; el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const r = d.status === 'ok' ? d.data.find((x) => x.key === 'כל המגמות|' + y) : null;
+    el.textContent = r ? MT.fmt(r[f]) : '—';
+  });
+}
+dash.draw('split-pies', (el) => {
+  const d = MT.status('part_split', el); if (!d) return;
+  const order = ['כל המגמות', ...MT.TRACKS], years = ['תשפ"ו', 'תשפ"ז'];
+  const cards = [];
+  for (const t of order) for (const y of years) {
+    const r = d.data.find((x) => x.track === t && x.year === y);
+    if (!r || !r.total) continue;
+    const card = document.createElement('div'); card.className = 'pie' + (t === 'כל המגמות' ? ' all' : '');
+    const tt = document.createElement('div'); tt.className = 'pt'; tt.textContent = t;
+    const yy = document.createElement('div'); yy.className = 'py'; yy.textContent = y;
+    const S = 120, R = S / 2 - 2;
+    const svg = d3.create('svg').attr('width', S).attr('height', S).attr('viewBox', `${-S / 2} ${-S / 2} ${S} ${S}`).attr('role', 'img')
+      .attr('aria-label', `${t} ${y}: 65% ${r.share65 ?? 0} אחוז, 35% ${r.share35 ?? 0} אחוז`);
+    const parts = [{ v: r.h65, k: 0 }, { v: r.h35, k: 1 }].filter((p) => p.v > 0);
+    const arcs = d3.pie().sort(null).value((p) => p.v)(parts);
+    svg.selectAll('path').data(arcs).join('path').attr('d', d3.arc().innerRadius(R * 0.58).outerRadius(R).padAngle(parts.length > 1 ? 0.02 : 0))
+      .style('fill', (a) => MT.segColor(a.data.k));
+    svg.append('text').attr('text-anchor', 'middle').attr('y', -2).style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-body)')
+      .style('font-variant-numeric', 'tabular-nums').text(MT.fmt(r.total));
+    svg.append('text').attr('text-anchor', 'middle').attr('y', 14).style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('שעות');
+    const line = (lbl, h, sh) => { const e = document.createElement('div'); e.className = 'pl'; e.textContent = `${lbl}: ${MT.fmt(h)} שעות (${sh == null ? 0 : MT.fmt(sh)}%)`; return e; };
+    card.append(tt, yy, svg.node(), line('התנסות 65%', r.h65, r.share65), line('רשות 35%', r.h35, r.share35));
+    cards.push(card);
+  }
+  el.replaceChildren(...cards);
+});
+dash.draw('split-chart', (el) => {
+  const d = MT.status('part_split', el); if (!d) return;
+  el.replaceChildren();
+  const order = [...MT.TRACKS, 'כל המגמות'];
+  const groups = order.map((t) => ({ t, rows: d.data.filter((r) => r.track === t) })).filter((g) => g.rows.length);
+  const W = el.clientWidth || 600, rowH = 26, barH = 16, headH = 22, gapG = 14, yearW = 72;
+  const H = groups.reduce((s, g) => s + headH + g.rows.length * rowH + gapG, 0);
+  const max = d3.max(d.data, (r) => r.total) || 1;
+  const x = d3.scaleLinear().domain([0, max]).range([0, Math.max(40, W - yearW - 70)]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'שעות 65% ו־35% לכל מגמה בתשפ"ו ובתשפ"ז');
+  const tip = MT.tip(el);
+  const right = W - yearW;
+  let y = 0;
+  for (const g of groups) {
+    svg.append('text').attr('x', W).attr('y', y + 14).attr('text-anchor', 'start').attr('direction', 'rtl')
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 'var(--cds-font-weight-medium)').text(g.t);
+    y += headH;
+    for (const r of g.rows) {
+      svg.append('text').attr('x', W - 8).attr('y', y + barH - 3).attr('text-anchor', 'start').attr('direction', 'rtl')
+        .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(r.year === 'לא מפורט לפי שנה' ? 'ללא שנה' : r.year);
+      const segs = [[r.h65, 0, '65%', r.share65], [r.h35, 1, '35%', r.share35]];
+      let acc = 0;
+      for (const [v, k, nm, sh] of segs) {
+        if (!v) continue;
+        const w = Math.max(1, x(v));
+        svg.append('rect').attr('x', right - x(acc) - w).attr('y', y).attr('width', w).attr('height', barH).attr('rx', 2)
+          .style('fill', MT.segColor(k))
+          .on('pointermove', (ev) => tip.show(ev, `${g.t} · ${r.year}`, [`${nm}: ${MT.fmt(v)} שעות (${MT.fmt(sh)}%)`, `סה"כ ${MT.fmt(r.total)} שעות`]))
+          .on('pointerleave', () => tip.hide());
+        if (w > 64) svg.append('text').attr('x', right - x(acc) - w / 2).attr('y', y + barH - 4).attr('text-anchor', 'middle')
+          .style('fill', 'var(--color-bg)').style('font-size', 'var(--cds-font-size-caption)').style('pointer-events', 'none')
+          .text(`${MT.fmt(sh)}%`);
+        acc += v;
+      }
+      svg.append('text').attr('x', right - x(acc) - 6).attr('y', y + barH - 3).attr('text-anchor', 'end')
+        .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-variant-numeric', 'tabular-nums')
+        .text(MT.fmt(r.total));
+      y += rowH;
+    }
+    y += gapG;
+  }
+});
+dash.draw('split-rows', (tb) => {
+  const d = dash.data('part_split');
+  if (d.status !== 'ok') { tb.replaceChildren(); return; }
+  const order = [...MT.TRACKS, 'כל המגמות'];
+  const rows = [...d.data].sort((a, b) => order.indexOf(a.track) - order.indexOf(b.track));
+  tb.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.key;
+    if (r.track === 'כל המגמות') tr.style.fontWeight = 'var(--cds-font-weight-medium)';
+    const cells = [r.track, r.year, MT.fmt(r.h65), r.share65 == null ? '—' : MT.fmt(r.share65) + '%', MT.fmt(r.h35), r.share35 == null ? '—' : MT.fmt(r.share35) + '%', MT.fmt(r.total), MT.fmt(r.acts), MT.fmt(r.students)];
+    cells.forEach((v, k) => { const td = document.createElement('td'); td.textContent = v; if (k >= 2) td.className = 'n'; tr.appendChild(td); });
+    return tr;
+  }));
+});
+</script>
+
+<script>
+// headline numbers
+for (const [name, id] of [['lead-hours', 'kpi_hours'], ['kpi-hours', 'kpi_hours'], ['lead-parts', 'kpi_participations'], ['kpi-parts', 'kpi_participations'], ['lead-schools', 'kpi_schools'], ['kpi-schools', 'kpi_schools'], ['kpi-acts', 'kpi_activities']]) {
+  dash.draw(name, (el) => {
+    const d = dash.data(id);
+    if (d.status === 'loading') { el.textContent = ''; el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    el.textContent = d.status === 'ok' ? MT.fmt(d.data) : '—';
+  });
+}
+</script>
+
+<script>
+// hours by track: horizontal stacked bars
+dash.draw('hours-chart', (el) => {
+  const d = MT.status('reported', el); if (!d) return;
+  const rows = d.data.map((r) => ({ track: r.track, parts: [+r.h65 || 0, +r.h35 || 0, +r.hPrep || 0, +r.hDev || 0] }));
+  const names = ['לימודי התנסות (65%)', 'פעילויות רשות (35%)', 'שעות הכנה', 'שעות פיתוח'];
+  el.replaceChildren();
+  const W = el.clientWidth || 600, barH = 22, rowH = 58, top = 4;
+  const H = top + rows.length * rowH;
+  const max = d3.max(rows, (r) => d3.sum(r.parts)) || 1;
+  const valW = 64;
+  const x = d3.scaleLinear().domain([0, max]).range([0, Math.max(40, W - valW)]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'שעות פעילות לפי מגמה, מחולקות להתנסות, רשות, הכנה ופיתוח');
+  const tip = MT.tip(el);
+  rows.forEach((r, i) => {
+    const y = top + i * rowH;
+    svg.append('text').attr('x', W).attr('y', y + 13).attr('text-anchor', 'start').attr('direction', 'rtl')
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(r.track);
+    let acc = 0;
+    r.parts.forEach((v, k) => {
+      if (!v) return;
+      svg.append('rect').attr('x', W - x(acc + v)).attr('y', y + 20).attr('width', Math.max(1, x(v) - 1)).attr('height', barH)
+        .attr('rx', 2).style('fill', MT.segColor(k))
+        .on('pointermove', (ev) => tip.show(ev, r.track, [names[k] + ': ' + MT.fmt(v) + ' שעות']))
+        .on('pointerleave', () => tip.hide());
+      acc += v;
+    });
+    svg.append('text').attr('x', W - x(acc) - 6).attr('y', y + 20 + barH / 2 + 4).attr('text-anchor', 'end')
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-variant-numeric', 'tabular-nums')
+      .text(MT.fmt(acc));
+  });
+});
+</script>
+
+<script>
+// timeline (right-to-left, January on the right)
+dash.draw('timeline-chart', (el) => {
+  const a = dash.data('activities'), m = dash.data('milestones');
+  if (a.status === 'loading' || m.status === 'loading') { el.replaceChildren(); el.classList.add('dash-skeleton'); return; }
+  el.classList.remove('dash-skeleton');
+  if (a.status !== 'ok' || m.status !== 'ok') { const p = document.createElement('div'); p.className = 'err'; p.textContent = 'טעינת ציר הזמן נכשלה.'; el.replaceChildren(p); return; }
+  el.replaceChildren();
+  const P = d3.utcParse('%Y-%m-%d');
+  const W = el.clientWidth || 700, padL = 8, padR = 8;
+  const x = d3.scaleUtc().domain([P('2026-01-01'), P('2027-01-01')]).range([W - padR, padL]);
+  const months = ['ינו׳', 'פבר׳', 'מרץ', 'אפר׳', 'מאי', 'יוני', 'יולי', 'אוג׳', 'ספט׳', 'אוק׳', 'נוב׳', 'דצמ׳'];
+  const lanes = [];
+  let y = 26;
+  // milestone lane
+  lanes.push({ key: 'ms', label: 'אבני דרך', y, h: 26 }); y += 26 + 10;
+  for (const t of MT.TRACKS) {
+    const acts = a.data.filter((r) => r.track === t);
+    const ongoing = acts.filter((r) => r.ongoing === true || r.ongoing === 'true').sort((p, q) => d3.ascending(p.start, q.start));
+    const rowsEnd = [];
+    ongoing.forEach((r) => {
+      let k = rowsEnd.findIndex((e) => e < r.start);
+      if (k < 0) { k = rowsEnd.length; rowsEnd.push(''); }
+      rowsEnd[k] = r.end; r._row = k;
+    });
+    const nRows = rowsEnd.length;
+    const h = 18 + nRows * 8 + 16;
+    lanes.push({ key: t, label: t, y, h, acts, ongoing, nRows });
+    y += h + 8;
+  }
+  const H = y + 4;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'ציר זמן של הפעילויות ואבני הדרך לאורך 2026, לפי מגמה');
+  const tip = MT.tip(el);
+  // year bands
+  const bands = [['תשפ"ו', '2026-01-01', '2026-07-01'], ['קיץ', '2026-07-01', '2026-09-01'], ['תשפ"ז', '2026-09-01', '2027-01-01']];
+  bands.forEach(([n, s, e], i) => {
+    svg.append('rect').attr('x', x(P(e))).attr('y', 0).attr('width', x(P(s)) - x(P(e))).attr('height', H)
+      .style('fill', i === 1 ? 'var(--cds-chart-grid)' : 'transparent').style('opacity', 0.5);
+    svg.append('text').attr('x', (x(P(s)) + x(P(e))) / 2).attr('y', 12).attr('text-anchor', 'middle')
+      .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(n);
+  });
+  // month grid + labels
+  const step = W < 520 ? 2 : 1;
+  for (let i = 0; i <= 12; i++) {
+    const d = P(`2026-${String(Math.min(i + 1, 12)).padStart(2, '0')}-01`);
+    const dx = i === 12 ? x(P('2027-01-01')) : x(d);
+    svg.append('line').attr('x1', dx).attr('x2', dx).attr('y1', 18).attr('y2', H).style('stroke', 'var(--cds-chart-grid)');
+    if (i < 12 && i % step === 0) {
+      const mid = (x(d) + x(P(i === 11 ? '2027-01-01' : `2026-${String(i + 2).padStart(2, '0')}-01`))) / 2;
+      svg.append('text').attr('x', mid).attr('y', H - 2).attr('text-anchor', 'middle')
+        .style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(months[i]);
+    }
+  }
+  const lbl = (txt, yy) => svg.append('text').attr('x', W - padR).attr('y', yy).attr('text-anchor', 'start').attr('direction', 'rtl')
+    .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 'var(--cds-font-weight-medium)').text(txt);
+  const fd = d3.utcFormat('%d.%m');
+  for (const L of lanes) {
+    if (L.key === 'ms') {
+      lbl(L.label, L.y);
+      m.data.forEach((r) => {
+        const cx = x(P(r.date)), cy = L.y + 14;
+        svg.append('rect').attr('x', cx - 5).attr('y', cy - 5).attr('width', 10).attr('height', 10)
+          .attr('transform', `rotate(45 ${cx} ${cy})`).style('fill', 'var(--color-fg)').style('opacity', 0.85)
+          .on('pointermove', (ev) => tip.show(ev, r.title, [fd(P(r.date)) + ' · ' + r.track]))
+          .on('pointerleave', () => tip.hide());
+      });
+      continue;
+    }
+    lbl(L.label, L.y);
+    const c = MT.trackColor(L.key);
+    L.ongoing.forEach((r) => {
+      const x1 = x(P(r.start)), x2 = x(P(r.end));
+      svg.append('rect').attr('x', Math.min(x1, x2)).attr('y', L.y + 8 + r._row * 8).attr('width', Math.max(3, Math.abs(x1 - x2)))
+        .attr('height', 6).attr('rx', 3).style('fill', c).style('opacity', 0.75)
+        .on('pointermove', (ev) => tip.show(ev, r.school, [r.topic, `${r.grade !== 'לא צוין' ? 'שכבה ' + r.grade + ' · ' : ''}${r.students} תלמידים · ${MT.fmt(+r.hours)} שעות`, fd(P(r.start)) + ' – ' + fd(P(r.end))]))
+        .on('pointerleave', () => tip.hide());
+    });
+    const dy = L.y + 8 + L.nRows * 8 + 8;
+    L.acts.filter((r) => r.dates).forEach((r) => {
+      String(r.dates).split(';').forEach((ds) => {
+        svg.append('circle').attr('cx', x(P(ds))).attr('cy', dy).attr('r', 5).style('fill', c).style('opacity', 0.55)
+          .style('stroke', 'var(--color-bg)').style('stroke-width', 1)
+          .on('pointermove', (ev) => tip.show(ev, r.school, [r.topic, `${r.students} תלמידים · ${MT.fmt(+r.hours)} שעות בסה"כ`, fd(P(ds))]))
+          .on('pointerleave', () => tip.hide());
+      });
+    });
+  }
+});
+
+dash.draw('milestone-list', (el) => {
+  const d = MT.status('milestones', el); if (!d) return;
+  const fd = d3.utcFormat('%d.%m.%Y'), P = d3.utcParse('%Y-%m-%d');
+  el.replaceChildren(...d.data.map((r, i) => r).sort((p, q) => d3.ascending(p.date, q.date)).map((r) => {
+    const i = d.data.indexOf(r);
+    const li = document.createElement('li');
+    const a = document.createElement('span'); a.className = 'dt'; a.textContent = fd(P(r.date));
+    a.dataset.source = 'milestones'; a.dataset.field = 'date'; a.dataset.row = i;
+    const b = document.createElement('span');
+    const t = document.createElement('span'); t.textContent = r.title;
+    t.dataset.source = 'milestones'; t.dataset.field = 'title'; t.dataset.row = i;
+    const k = document.createElement('span'); k.className = 'tr'; k.textContent = ' · ' + r.track;
+    b.append(t, k); li.append(a, b); return li;
+  }));
+});
+</script>
+
+<script>
+// horizontal bar helper for single-series charts
+window.MT.hbar = function (el, rows, label, value, aria, tipLines) {
+  el.replaceChildren();
+  const W = el.clientWidth || 400, barH = 16, gap = 30;
+  const H = rows.length * gap + 4;
+  const valW = 44;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, value) || 1]).range([0, Math.max(30, W - valW)]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', aria);
+  const tip = MT.tip(el);
+  rows.forEach((r, i) => {
+    const y = i * gap;
+    svg.append('text').attr('x', W).attr('y', y + 10).attr('text-anchor', 'start').attr('direction', 'rtl')
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(label(r));
+    svg.append('rect').attr('x', W - x(value(r))).attr('y', y + 13).attr('width', Math.max(1, x(value(r)))).attr('height', barH - 4)
+      .attr('rx', 2).style('fill', dash.colors[0])
+      .on('pointermove', (ev) => tip.show(ev, label(r), tipLines(r))).on('pointerleave', () => tip.hide());
+    svg.append('text').attr('x', W - x(value(r)) - 6).attr('y', y + 23).attr('text-anchor', 'end')
+      .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-variant-numeric', 'tabular-nums')
+      .text(MT.fmt(value(r)));
+  });
+};
+dash.draw('grade-chart', (el) => {
+  const d = MT.status('by_grade', el); if (!d) return;
+  MT.hbar(el, d.data, (r) => r.gradeGroup, (r) => +r.students, 'השתתפויות תלמידים לפי שכבת גיל',
+    (r) => [`${MT.fmt(r.students)} השתתפויות`, `${MT.fmt(r.hours)} שעות · ${r.activities} פעילויות`]);
+});
+dash.draw('school-chart', (el) => {
+  const d = MT.status('by_school', el); if (!d) return;
+  MT.hbar(el, d.data.slice(0, 15), (r) => r.school, (r) => +r.students, '15 בתי הספר והמסגרות עם הכי הרבה השתתפויות',
+    (r) => [`${MT.fmt(r.students)} השתתפויות · ${MT.fmt(r.hours)} שעות`, r.tracks]);
+});
+</script>
+
+<script>
+// staff and partners
+const staffCards = (status) => (el) => {
+  const d = MT.status('staff', el); if (!d) return;
+  const cards = [];
+  d.data.forEach((r, i) => {
+    if ((r.status === 'לשעבר') !== (status === 'לשעבר')) return;
+    const c = document.createElement('div'); c.className = 'card person';
+    const mk = (cls, f, txt) => { const e = document.createElement('div'); e.className = cls; e.textContent = txt;
+      e.dataset.source = 'staff'; e.dataset.field = f; e.dataset.row = i; return e; };
+    c.append(mk('role', 'role', r.role), mk('nm', 'name', r.name), mk('ed', 'education', r.education + ' · ותק: ' + r.seniority), mk('trk', 'track', r.track));
+    cards.push(c);
+  });
+  el.replaceChildren(...cards);
+};
+dash.draw('staff-cards', staffCards('כיום'));
+dash.draw('staff-former', staffCards('לשעבר'));
+dash.draw('partners-list', (el) => {
+  const d = MT.status('partners', el); if (!d) return;
+  el.replaceChildren(...d.data.map((r, i) => {
+    const li = document.createElement('li');
+    const n = document.createElement('span'); n.textContent = r.name; n.dataset.source = 'partners'; n.dataset.field = 'name'; n.dataset.row = i;
+    const f = document.createElement('span'); f.className = 'f'; f.textContent = ' · ' + r.field;
+    li.append(n, f); return li;
+  }));
+});
+</script>
+
+<script>
+// activity table with its filters
+window.MTF = window.MTF || { track: '', year: '' };
+dash.draw('f-track', (sel) => {
+  const d = dash.data('activities');
+  const tracks = d.status === 'ok' ? [...new Set(d.data.map((r) => r.track))] : [];
+  sel.replaceChildren(new Option('כל המגמות', ''), ...tracks.map((t) => new Option(t, t)));
+  sel.value = MTF.track;
+  sel.onchange = () => { MTF.track = sel.value; dash.draw('act-rows'); dash.draw('f-count'); };
+});
+dash.draw('f-year', (sel) => {
+  const d = dash.data('activities');
+  const years = d.status === 'ok' ? [...new Set(d.data.map((r) => r.year))] : [];
+  sel.replaceChildren(new Option('כל השנה', ''), ...years.map((t) => new Option(t, t)));
+  sel.value = MTF.year;
+  sel.onchange = () => { MTF.year = sel.value; dash.draw('act-rows'); dash.draw('f-count'); };
+});
+window.MT.filtered = () => {
+  const d = dash.data('activities');
+  if (d.status !== 'ok') return null;
+  return d.data.filter((r) => (!MTF.track || r.track === MTF.track) && (!MTF.year || r.year === MTF.year));
+};
+dash.draw('f-count', (el) => {
+  const rows = MT.filtered();
+  el.textContent = rows ? `${rows.length} שורות · ${MT.fmt(d3.sum(rows, (r) => +r.students))} משתתפים · ${MT.fmt(d3.sum(rows, (r) => +r.hours))} שעות` : '';
+});
+dash.draw('act-rows', (tb) => {
+  const d = dash.data('activities');
+  if (d.status !== 'ok') {
+    const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 9;
+    td.textContent = d.status === 'loading' ? 'טוען…' : (d.status === 'error' ? 'טעינת הטבלה נכשלה.' : '—');
+    tr.appendChild(td); tb.replaceChildren(tr); return;
+  }
+  const rows = MT.filtered();
+  tb.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = r.id;
+    const cells = [r.track, r.year, r.school, r.grade, MT.fmt(+r.students), r.sessions == null ? '—' : MT.fmt(+r.sessions), MT.fmt(+r.hours), r.kind, r.topic];
+    cells.forEach((v, k) => { const td = document.createElement('td'); td.textContent = v; if (k >= 4 && k <= 6) td.className = 'n'; tr.appendChild(td); });
+    return tr;
+  }));
+});
+</script>
+
+<p class="foot">נתונים מתכניות העבודה של המרכז הטכנולוגי אשדוד לשנת 2026 · עודכן 2.12.2026</p>
+</div>
+<script>window.__dashStart();</script>
+</body>
+</html>
