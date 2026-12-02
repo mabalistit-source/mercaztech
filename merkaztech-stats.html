@@ -21,6 +21,9 @@ h1,h2,h3,.num{font-family:'Rubik','Assistant',sans-serif}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 120%,rgba(255,255,255,.18),transparent 45%),radial-gradient(circle at 90% -20%,rgba(255,255,255,.15),transparent 40%)}
 .hero .wrap{position:relative;z-index:1;padding-bottom:0}
 .brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.lang{margin-inline-start:auto;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.6);color:#fff;font:700 .95rem 'Assistant',sans-serif;border-radius:999px;padding:7px 16px;cursor:pointer;backdrop-filter:blur(4px)}
+.lang:hover{background:rgba(255,255,255,.28)}
+[dir=ltr] body{font-family:'Assistant','Segoe UI',Arial,sans-serif}
 .brand img{height:54px;background:#fff;border-radius:12px;padding:6px}
 .brand .t1{font:800 1.15rem 'Rubik',sans-serif}
 .brand .t2{opacity:.85;font-weight:600;font-size:.95rem}
@@ -31,7 +34,8 @@ h1,h2,h3,.num{font-family:'Rubik','Assistant',sans-serif}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:-62px;position:relative;z-index:2}
 .kpi{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
 .kpi .lbl{color:var(--muted);font-weight:700;font-size:.95rem}
-.kpi .num{font-size:clamp(2rem,4vw,2.7rem);font-weight:800;line-height:1.15;direction:ltr;text-align:right}
+.kpi .num{font-size:clamp(2rem,4vw,2.7rem);font-weight:800;line-height:1.15;direction:ltr;text-align:start}
+[dir=rtl] .kpi .num,[dir=rtl] .card .big{text-align:right}
 .kpi .sub{font-size:.92rem;color:var(--muted)}
 .kpi .sub b{color:var(--ink)}
 .kpi.students .num{color:#1d4ed8}
@@ -45,7 +49,7 @@ section>.hint{color:var(--muted);margin-bottom:14px}
 .stu{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
 .stu-bar{height:46px;border-radius:12px;background:#eef2ff;overflow:hidden;display:flex;margin:14px 0 10px}
 .stu-bar .now{background:linear-gradient(90deg,#1d4ed8,#3b82f6);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;white-space:nowrap}
-.stu-bar .add{min-width:48px;background:repeating-linear-gradient(-45deg,#34d399,#34d399 8px,#6ee7b7 8px,#6ee7b7 16px);width:0;transition:width 1.2s .6s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;color:#064e3b;font-weight:800;white-space:nowrap}
+.stu-bar .add{min-width:48px;direction:ltr;background:repeating-linear-gradient(-45deg,#34d399,#34d399 8px,#6ee7b7 8px,#6ee7b7 16px);width:0;transition:width 1.2s .6s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;color:#064e3b;font-weight:800;white-space:nowrap}
 .legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
 
@@ -65,8 +69,8 @@ section>.hint{color:var(--muted);margin-bottom:14px}
 .seg-fill{height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .seg-fill.prep{opacity:.55}
 .seg-fill.dev{opacity:.3}
-.row .val{font:700 1.15rem 'Rubik',sans-serif;direction:ltr;text-align:left}
-.row .val small{display:block;font:600 .78rem 'Assistant',sans-serif;color:var(--muted);direction:rtl;text-align:left}
+.row .val{font:700 1.15rem 'Rubik',sans-serif;text-align:end}
+.row .val small{display:block;font:600 .78rem 'Assistant',sans-serif;color:var(--muted);text-align:end}
 .total-line{display:flex;justify-content:space-between;border-top:2px dashed var(--line);margin-top:10px;padding:14px 6px 2px;font-weight:700}
 .total-line .num{font-size:1.5rem;direction:ltr}
 .share{display:flex;height:14px;border-radius:999px;overflow:hidden;margin-top:12px}
@@ -77,9 +81,9 @@ section>.hint{color:var(--muted);margin-bottom:14px}
 .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;border-top:6px solid var(--c);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
 .card:hover,.card.sel{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(15,23,42,.3)}
 .card h3{font-size:1.25rem;color:var(--c)}
-.card .big{font:800 2.1rem 'Rubik',sans-serif;direction:ltr;text-align:right;line-height:1.2}
+.card .big{font:800 2.1rem 'Rubik',sans-serif;direction:ltr;text-align:left;line-height:1.2}
 .card .unit{color:var(--muted);font-weight:600}
-.card .badge{position:absolute;top:14px;left:14px;background:var(--c);color:#fff;font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 10px}
+.card .badge{position:absolute;top:14px;inset-inline-end:14px;background:var(--c);color:#fff;font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 10px}
 .growth{margin-top:14px;background:#f8fafc;border-radius:12px;padding:12px}
 .growth .gl{font-size:.9rem;color:var(--muted);font-weight:700;margin-bottom:8px}
 .schools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -90,7 +94,7 @@ section>.hint{color:var(--muted);margin-bottom:14px}
 .mult{margin-inline-start:auto;font:800 1.1rem 'Rubik',sans-serif;color:var(--c)}
 @keyframes pop{to{transform:scale(1)}}
 .details{max-height:0;overflow:hidden;transition:max-height .45s ease;font-size:.95rem}
-.card.sel .details{max-height:400px}
+.card.sel .details{max-height:800px}
 .details ul{list-style:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .details li{display:flex;justify-content:space-between;padding:4px 0}
 .details li b{font-family:'Rubik',sans-serif;direction:ltr}
@@ -125,10 +129,11 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
   <div class="wrap">
     <div class="brand">
       <img src="ashdod-logo.png" alt="עיריית אשדוד" onerror="this.style.display='none'">
-      <div><div class="t1">המרכז הטכנולוגי אשדוד</div><div class="t2">תמונת מצב — שנת הפעילות הנוכחית</div></div>
+      <div><div class="t1" data-i18n="center"></div><div class="t2" data-i18n="snapshot"></div></div>
+      <button class="lang" id="langBtn" type="button"></button>
     </div>
-    <h1>המרכז בצמיחה</h1>
-    <p>יותר תלמידים, יותר בתי ספר, יותר שעות. ומגמה חדשה בדרך.</p>
+    <h1 data-i18n="h1"></h1>
+    <p data-i18n="tag"></p>
   </div>
 </header>
 
@@ -136,155 +141,200 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
 
   <div class="kpis">
     <div class="kpi students">
-      <div class="lbl">תלמידים במרכז כיום</div>
+      <div class="lbl" data-i18n="k1"></div>
       <div class="num" data-count="1473">0</div>
-      <div class="sub">צפי עד סוף 2026: <span class="pill">כ־100 תלמידים נוספים</span></div>
+      <div class="sub" data-i18n="k1s"></div>
     </div>
     <div class="kpi">
-      <div class="lbl">שעות פעילות בשנה זו</div>
+      <div class="lbl" data-i18n="k2"></div>
       <div class="num" id="kpiHours" data-count="4653">0</div>
-      <div class="sub">בארבע מגמות</div>
+      <div class="sub" data-i18n="k2s"></div>
     </div>
     <div class="kpi">
-      <div class="lbl">כולל הכנה ופיתוח בביוטכנולוגיה</div>
+      <div class="lbl" data-i18n="k3"></div>
       <div class="num" data-count="5603">0</div>
-      <div class="sub"><b>+950</b> שעות הכנה ופיתוח</div>
+      <div class="sub" data-i18n="k3s"></div>
     </div>
     <div class="kpi">
-      <div class="lbl">מגמות פעילות</div>
+      <div class="lbl" data-i18n="k4"></div>
       <div class="num" data-count="4">0</div>
-      <div class="sub">כולל <b>אלקטרוניקה</b> — מגמה חדשה</div>
+      <div class="sub" data-i18n="k4s"></div>
     </div>
   </div>
 
   <section>
-    <h2>תלמידים</h2>
-    <div class="hint">מצב נוכחי וצפי הגידול עד סוף 2026 (ממוצע)</div>
+    <h2 data-i18n="sStu"></h2>
+    <div class="hint" data-i18n="sStuH"></div>
     <div class="stu">
       <div class="stu-bar"><div class="now" id="stuNow">1,473</div><div class="add" id="stuAdd">+100</div></div>
       <div class="legend">
-        <span><i style="background:#2563eb"></i>תלמידים כיום: 1,473</span>
-        <span><i style="background:#34d399"></i>צפי תוספת: כ־100</span>
-        <span><b style="color:var(--ink)">צפי כולל: כ־1,573</b></span>
+        <span><i style="background:#2563eb"></i><span data-i18n="lNow"></span></span>
+        <span><i style="background:#34d399"></i><span data-i18n="lAdd"></span></span>
+        <span><b style="color:var(--ink)" data-i18n="lTot"></b></span>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>שעות פעילות לפי מגמה</h2>
-    <div class="hint">לחצו על מגמה כדי לראות פירוט</div>
+    <h2 data-i18n="sHours"></h2>
+    <div class="hint" data-i18n="sHoursH"></div>
     <div class="toolbar">
       <div class="seg" id="mode">
-        <button class="on" data-m="teach">שעות פעילות</button>
-        <button data-m="all">כולל הכנה ופיתוח</button>
+        <button class="on" data-m="teach" data-i18n="mTeach"></button>
+        <button data-m="all" data-i18n="mAll"></button>
       </div>
     </div>
     <div class="chart" id="chart"></div>
   </section>
 
   <section>
-    <h2>המגמות</h2>
-    <div class="hint">לחצו על כרטיס להרחבה</div>
+    <h2 data-i18n="sTracks"></h2>
+    <div class="hint" data-i18n="sTracksH"></div>
     <div class="cards" id="cards"></div>
   </section>
 
   <section>
-    <h2>הצמיחה במבט אחד</h2>
-    <div class="hint">מה השתנה בכל מגמה</div>
+    <h2 data-i18n="sGrowth"></h2>
+    <div class="hint" data-i18n="sGrowthH"></div>
     <div class="tl">
-      <div class="step" style="--c:var(--mech)"><div class="y">מכונות</div>מבית ספר אחד <b>לארבעה</b> בתי ספר תיכון</div>
-      <div class="step" style="--c:var(--elec)"><div class="y">חשמל</div>משני בתי ספר <b>לארבעה</b> בתי ספר תיכון</div>
-      <div class="step" style="--c:var(--bio)"><div class="y">ביוטכנולוגיה</div>המגמה גדלה <b>לשני פרוטוקולים</b></div>
-      <div class="step" style="--c:var(--tron)"><div class="y">אלקטרוניקה</div>מגמה חדשה. לימוד מלא החל משנת <b>תשפ״ח</b></div>
+      <div class="step" style="--c:var(--mech)"><div class="y" data-i18n="mech"></div><span data-i18n="gMech"></span></div>
+      <div class="step" style="--c:var(--elec)"><div class="y" data-i18n="elec"></div><span data-i18n="gElec"></span></div>
+      <div class="step" style="--c:var(--bio)"><div class="y" data-i18n="bio"></div><span data-i18n="gBio"></span></div>
+      <div class="step" style="--c:var(--tron)"><div class="y" data-i18n="tron"></div><span data-i18n="gTron"></span></div>
     </div>
   </section>
 
-  <footer>המרכז הטכנולוגי אשדוד · הנתונים נכונים לימים אלו</footer>
+  <footer data-i18n="foot"></footer>
 </main>
 
 <script>
+const I18N = {
+ he:{dir:'rtl', title:'המרכז הטכנולוגי אשדוד — נתוני פעילות', btn:'English', logoAlt:'עיריית אשדוד',
+  center:'המרכז הטכנולוגי אשדוד', snapshot:'תמונת מצב — שנת הפעילות הנוכחית', h1:'המרכז בצמיחה',
+  tag:'יותר תלמידים, יותר בתי ספר, יותר שעות. ומגמה חדשה בדרך.',
+  k1:'תלמידים במרכז כיום', k1s:'צפי עד סוף 2026: <span class="pill">כ־100 תלמידים נוספים</span>',
+  k2:'שעות פעילות בשנה זו', k2s:'בארבע מגמות',
+  k3:'כולל הכנה ופיתוח בביוטכנולוגיה', k3s:'<b>+950</b> שעות הכנה ופיתוח',
+  k4:'מגמות פעילות', k4s:'כולל <b>אלקטרוניקה</b> — מגמה חדשה',
+  sStu:'תלמידים', sStuH:'מצב נוכחי וצפי הגידול עד סוף 2026 (ממוצע)',
+  lNow:'תלמידים כיום: 1,473', lAdd:'צפי תוספת: כ־100', lTot:'צפי כולל: כ־1,573',
+  sHours:'שעות פעילות לפי מגמה', sHoursH:'לחצו על מגמה כדי לראות פירוט', mTeach:'שעות פעילות', mAll:'כולל הכנה ופיתוח',
+  sTracks:'המגמות', sTracksH:'לחצו על כרטיס להרחבה', sGrowth:'הצמיחה במבט אחד', sGrowthH:'מה השתנה בכל מגמה',
+  elec:'חשמל', mech:'מכונות', bio:'ביוטכנולוגיה', tron:'אלקטרוניקה',
+  gMech:'מבית ספר אחד <b>לארבעה</b> בתי ספר תיכון', gElec:'משני בתי ספר <b>לארבעה</b> בתי ספר תיכון',
+  gBio:'המגמה גדלה <b>לשני פרוטוקולים</b>', gTron:'מגמה חדשה. לימוד מלא החל משנת <b>תשפ״ח</b>',
+  foot:'המרכז הטכנולוגי אשדוד · הנתונים נכונים לימים אלו',
+  noteElec:'המגמה גדלה משני בתי ספר לארבעה בתי ספר תיכון', noteMech:'המגמה גדלה מבית ספר אחד לארבעה בתי ספר תיכון',
+  noteBio:'המגמה גדלה לשני פרוטוקולים. מעבר לשעות הפעילות: מעל 650 שעות הכנה וכ־300 שעות פיתוח',
+  noteTron:'מגמה חדשה. רק בשנת תשפ״ח ילמדו בה באופן מלא',
+  newTrack:'מגמה חדשה', breakdown:(h,p,d)=>`${h} פעילות + ${p} הכנה + ${d} פיתוח`,
+  hoursUnit:'שעות', totalTeach:'סה״כ שעות פעילות', totalAll:'סה״כ כולל הכנה ופיתוח',
+  isNew:'חדש', hoursYear:'שעות פעילות בשנה זו', schools:'בתי ספר תיכון', protocols:'פרוטוקולים',
+  schedule:'לוח זמנים', tronSched:'השנה: <b>210</b> שעות ראשונות · תשפ״ח: לימוד מלא', more:'לפרטים נוספים ←',
+  dTeach:'פעילות', dPrep:'הכנה', dDev:'פיתוח', dDevV:'כ־300',
+  liHours:'שעות פעילות', liPrep:'שעות הכנה', liDev:'שעות פיתוח', liTotal:'סה״כ השקעה', liShare:'חלק מסך שעות הפעילות',
+  arrow:'←'},
+ en:{dir:'ltr', title:'Ashdod Technological Center — Activity Data', btn:'עברית', logoAlt:'Ashdod Municipality',
+  center:'Ashdod Technological Center', snapshot:'Snapshot — current activity year', h1:'A Center on the Rise',
+  tag:'More students, more schools, more hours. And a new track on the way.',
+  k1:'Students at the center today', k1s:'Forecast by end of 2026: <span class="pill">~100 more students</span>',
+  k2:'Activity hours this year', k2s:'Across four tracks',
+  k3:'Including biotech prep & development', k3s:'<b>+950</b> prep & development hours',
+  k4:'Active tracks', k4s:'Including <b>Electronics</b> — a new track',
+  sStu:'Students', sStuH:'Current enrollment and expected growth by end of 2026 (average)',
+  lNow:'Students today: 1,473', lAdd:'Expected growth: ~100', lTot:'Expected total: ~1,573',
+  sHours:'Activity hours by track', sHoursH:'Click a track to see details', mTeach:'Activity hours', mAll:'Incl. prep & development',
+  sTracks:'The tracks', sTracksH:'Click a card to expand', sGrowth:'Growth at a glance', sGrowthH:'What changed in each track',
+  elec:'Electricity', mech:'Mechanical Engineering', bio:'Biotechnology', tron:'Electronics',
+  gMech:'From one high school <b>to four</b>', gElec:'From two high schools <b>to four</b>',
+  gBio:'The track grew <b>to two protocols</b>', gTron:'A new track. Full study starts in the <b>2027–28</b> school year',
+  foot:'Ashdod Technological Center · Data current as of today',
+  noteElec:'The track grew from two high schools to four', noteMech:'The track grew from one high school to four',
+  noteBio:'The track grew to two protocols. Beyond activity hours: over 650 prep hours and about 300 development hours',
+  noteTron:'A new track. Full study will begin only in the 2027–28 school year',
+  newTrack:'New track', breakdown:(h,p,d)=>`${h} activity + ${p} prep + ${d} dev.`,
+  hoursUnit:'hours', totalTeach:'Total activity hours', totalAll:'Total incl. prep & development',
+  isNew:'New', hoursYear:'activity hours this year', schools:'High schools', protocols:'Protocols',
+  schedule:'Timeline', tronSched:'This year: first <b>210</b> hours · 2027–28: full study', more:'More details →',
+  dTeach:'Activity', dPrep:'Prep', dDev:'Development', dDevV:'~300',
+  liHours:'Activity hours', liPrep:'Prep hours', liDev:'Development hours', liTotal:'Total investment', liShare:'Share of total activity hours',
+  arrow:'→'}
+};
 const T = [
-  {id:'elec', name:'חשמל', c:'var(--elec)', hex:'#f59e0b', hours:2288,
-   growth:{from:2,to:4,label:'בתי ספר תיכון'}, note:'המגמה גדלה משני בתי ספר לארבעה בתי ספר תיכון'},
-  {id:'mech', name:'מכונות', c:'var(--mech)', hex:'#2563eb', hours:1910.5,
-   growth:{from:1,to:4,label:'בתי ספר תיכון'}, note:'המגמה גדלה מבית ספר אחד לארבעה בתי ספר תיכון'},
-  {id:'bio', name:'ביוטכנולוגיה', c:'var(--bio)', hex:'#16a34a', hours:244.5, prep:650, dev:300,
-   protocols:2, note:'המגמה גדלה לשני פרוטוקולים. מעבר לשעות הפעילות: מעל 650 שעות הכנה וכ־300 שעות פיתוח'},
-  {id:'tron', name:'אלקטרוניקה', c:'var(--tron)', hex:'#9333ea', hours:210, isNew:true,
-   note:'מגמה חדשה. רק בשנת תשפ״ח ילמדו בה באופן מלא'}
+  {id:'elec', c:'var(--elec)', hours:2288, growth:{from:2,to:4}, note:'noteElec'},
+  {id:'mech', c:'var(--mech)', hours:1910.5, growth:{from:1,to:4}, note:'noteMech'},
+  {id:'bio',  c:'var(--bio)',  hours:244.5, prep:650, dev:300, protocols:2, note:'noteBio'},
+  {id:'tron', c:'var(--tron)', hours:210, isNew:true, note:'noteTron'}
 ];
-const fmt = n => n.toLocaleString('he-IL',{maximumFractionDigits:1});
-let mode = 'teach', selected = null;
+let lang = 'he', mode = 'teach', selected = null, L = I18N.he;
+try{ const q=new URLSearchParams(location.search).get('lang'); lang = (q==='en'||q==='he') ? q : (localStorage.getItem('mtStatsLang')||'he'); }catch(e){}
+const fmt = n => n.toLocaleString('en-US',{maximumFractionDigits:1});
 
-/* count-up */
 function countUp(el, to, dur=1400){
   const start = performance.now(), dec = to % 1 ? 1 : 0;
   function f(t){
     const p = Math.min(1,(t-start)/dur), e = 1-Math.pow(1-p,3);
-    el.textContent = (to*e).toLocaleString('he-IL',{maximumFractionDigits:dec});
+    el.textContent = (to*e).toLocaleString('en-US',{maximumFractionDigits:dec});
     if(p<1) requestAnimationFrame(f);
   }
   requestAnimationFrame(f);
 }
 
-/* chart */
 function total(t){ return t.hours + (mode==='all' ? (t.prep||0)+(t.dev||0) : 0); }
 function renderChart(){
   const el = document.getElementById('chart');
-  const max = Math.max(...T.map(total));
-  const sum = T.reduce((a,t)=>a+total(t),0);
+  const max = Math.max(...T.map(total)), sum = T.reduce((a,t)=>a+total(t),0);
   el.innerHTML = T.map(t=>{
     const parts = [['',t.hours]];
     if(mode==='all' && t.prep) parts.push(['prep',t.prep],['dev',t.dev]);
-    const extra = mode==='all' && t.prep ? `<small>${fmt(t.hours)} פעילות + ${fmt(t.prep)} הכנה + ${fmt(t.dev)} פיתוח</small>` : (t.isNew?'<small>מגמה חדשה</small>':'');
+    const extra = mode==='all' && t.prep ? `<small>${L.breakdown(fmt(t.hours),fmt(t.prep),fmt(t.dev))}</small>` : (t.isNew?`<small>${L.newTrack}</small>`:'');
     return `<div class="row ${selected===t.id?'sel':''}" data-id="${t.id}">
-      <div class="name"><span class="dot" style="background:${t.c}"></span>${t.name}</div>
-      <div class="track">${parts.map(([cls,v])=>`<div class="seg-fill ${cls}" style="background:${t.c}" data-w="${v/max*100}" title="${fmt(v)} שעות"></div>`).join('')}</div>
+      <div class="name"><span class="dot" style="background:${t.c}"></span>${L[t.id]}</div>
+      <div class="track">${parts.map(([cls,v])=>`<div class="seg-fill ${cls}" style="background:${t.c}" data-w="${v/max*100}" title="${fmt(v)} ${L.hoursUnit}"></div>`).join('')}</div>
       <div class="val">${fmt(total(t))}${extra}</div>
     </div>`;
   }).join('') + `
-    <div class="total-line"><span>סה״כ ${mode==='all'?'כולל הכנה ופיתוח':'שעות פעילות'}</span><span class="num">${fmt(sum)}</span></div>
-    <div class="share">${T.map(t=>`<div style="background:${t.c};width:0" data-w="${total(t)/sum*100}" title="${t.name}: ${Math.round(total(t)/sum*100)}%"></div>`).join('')}</div>
-    <div class="legend" style="margin-top:8px">${T.map(t=>`<span><i style="background:${t.c}"></i>${t.name} ${Math.round(total(t)/sum*100)}%</span>`).join('')}</div>`;
+    <div class="total-line"><span>${mode==='all'?L.totalAll:L.totalTeach}</span><span class="num">${fmt(sum)}</span></div>
+    <div class="share">${T.map(t=>`<div style="background:${t.c};width:0" data-w="${total(t)/sum*100}" title="${L[t.id]}: ${Math.round(total(t)/sum*100)}%"></div>`).join('')}</div>
+    <div class="legend" style="margin-top:8px">${T.map(t=>`<span><i style="background:${t.c}"></i>${L[t.id]} ${Math.round(total(t)/sum*100)}%</span>`).join('')}</div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     el.querySelectorAll('[data-w]').forEach(d=>d.style.width=d.dataset.w+'%');
   }));
   el.querySelectorAll('.row').forEach(r=>r.onclick=()=>select(r.dataset.id,true));
 }
 
-/* cards */
-function schools(g){
-  let h = '';
-  for(let i=0;i<g.from;i++) h+=`<div class="sch old">🏫</div>`;
-  h += `<span class="arrow">←</span>`;
-  for(let i=0;i<g.to;i++) h+=`<div class="sch new" style="animation-delay:${.15*i}s">🏫</div>`;
-  return h + `<span class="mult">×${g.to/g.from}</span>`;
+function icons(from,to,ico){
+  let h='';
+  for(let i=0;i<from;i++) h+=`<div class="sch old">${ico}</div>`;
+  h+=`<span class="arrow">${L.arrow}</span>`;
+  for(let i=0;i<to;i++) h+=`<div class="sch new" style="animation-delay:${.15*i}s">${ico}</div>`;
+  return h;
 }
 function donut(t){
   const vals=[t.hours,t.prep,t.dev], cols=['#16a34a','#4ade80','#bbf7d0'], sum=vals.reduce((a,b)=>a+b);
   let a=0, r=34, C=2*Math.PI*r, segs='';
   vals.forEach((v,i)=>{ const l=v/sum*C; segs+=`<circle r="${r}" cx="45" cy="45" fill="none" stroke="${cols[i]}" stroke-width="16" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-a}" transform="rotate(-90 45 45)"/>`; a+=l; });
   return `<div class="donut-wrap"><svg width="90" height="90" viewBox="0 0 90 90">${segs}<text x="45" y="50" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="15">${fmt(sum)}</text></svg>
-  <div class="dl"><div><i style="background:${cols[0]}"></i>פעילות ${fmt(t.hours)}</div><div><i style="background:${cols[1]}"></i>הכנה 650+</div><div><i style="background:${cols[2]}"></i>פיתוח כ־300</div></div></div>`;
+  <div class="dl"><div><i style="background:${cols[0]}"></i>${L.dTeach} ${fmt(t.hours)}</div><div><i style="background:${cols[1]}"></i>${L.dPrep} 650+</div><div><i style="background:${cols[2]}"></i>${L.dDev} ${L.dDevV}</div></div></div>`;
 }
 function renderCards(){
   document.getElementById('cards').innerHTML = T.map(t=>`
     <div class="card ${selected===t.id?'sel':''}" style="--c:${t.c}" data-id="${t.id}" id="card-${t.id}">
-      ${t.isNew?'<span class="badge">חדש</span>':''}
-      <h3>${t.name}</h3>
+      ${t.isNew?`<span class="badge">${L.isNew}</span>`:''}
+      <h3>${L[t.id]}</h3>
       <div class="big">${fmt(t.hours)}</div>
-      <div class="unit">שעות פעילות בשנה זו</div>
-      ${t.growth?`<div class="growth"><div class="gl">${t.growth.label}</div><div class="schools">${schools(t.growth)}</div></div>`:''}
-      ${t.protocols?`<div class="growth"><div class="gl">פרוטוקולים</div><div class="schools"><div class="sch old">🧪</div><span class="arrow">←</span><div class="sch new">🧪</div><div class="sch new" style="animation-delay:.15s">🧪</div></div></div>`:''}
-      ${t.isNew?`<div class="growth"><div class="gl">לוח זמנים</div><div>השנה: <b>210</b> שעות ראשונות · תשפ״ח: לימוד מלא</div></div>`:''}
-      <div class="more">לפרטים נוספים ←</div>
+      <div class="unit">${L.hoursYear}</div>
+      ${t.growth?`<div class="growth"><div class="gl">${L.schools}</div><div class="schools">${icons(t.growth.from,t.growth.to,'🏫')}<span class="mult">×${t.growth.to/t.growth.from}</span></div></div>`:''}
+      ${t.protocols?`<div class="growth"><div class="gl">${L.protocols}</div><div class="schools">${icons(1,2,'🧪')}</div></div>`:''}
+      ${t.isNew?`<div class="growth"><div class="gl">${L.schedule}</div><div>${L.tronSched}</div></div>`:''}
+      <div class="more">${L.more}</div>
       <div class="details">
-        <p style="margin-top:12px">${t.note}</p>
+        <p style="margin-top:12px">${L[t.note]}</p>
         ${t.prep?donut(t):''}
         <ul>
-          <li><span>שעות פעילות</span><b>${fmt(t.hours)}</b></li>
-          ${t.prep?`<li><span>שעות הכנה</span><b>650+</b></li><li><span>שעות פיתוח</span><b>~300</b></li><li><span>סה״כ השקעה</span><b>${fmt(t.hours+t.prep+t.dev)}</b></li>`:''}
-          <li><span>חלק מסך שעות הפעילות</span><b>${Math.round(t.hours/4653*100)}%</b></li>
+          <li><span>${L.liHours}</span><b>${fmt(t.hours)}</b></li>
+          ${t.prep?`<li><span>${L.liPrep}</span><b>650+</b></li><li><span>${L.liDev}</span><b>~300</b></li><li><span>${L.liTotal}</span><b>${fmt(t.hours+t.prep+t.dev)}</b></li>`:''}
+          <li><span>${L.liShare}</span><b>${Math.round(t.hours/4653*100)}%</b></li>
         </ul>
       </div>
     </div>`).join('');
@@ -296,17 +346,28 @@ function select(id, scroll){
   if(scroll && selected) document.getElementById('card-'+id).scrollIntoView({behavior:'smooth',block:'center'});
 }
 
+function applyLang(l){
+  lang = l; L = I18N[l];
+  document.documentElement.lang = l; document.documentElement.dir = L.dir;
+  document.title = L.title;
+  document.querySelectorAll('[data-i18n]').forEach(el=>el.innerHTML = L[el.dataset.i18n]);
+  document.getElementById('langBtn').textContent = L.btn;
+  document.querySelector('.brand img').alt = L.logoAlt;
+  try{ localStorage.setItem('mtStatsLang', l); const u=new URL(location); u.searchParams.set('lang',l); history.replaceState(null,'',u); }catch(e){}
+  renderChart(); renderCards();
+}
+document.getElementById('langBtn').onclick = ()=>applyLang(lang==='he'?'en':'he');
+
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b));
   mode = b.dataset.m; renderChart();
 });
 
-renderChart(); renderCards();
+applyLang(lang);
 document.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count));
 setTimeout(()=>{
-  const max=1573;
-  document.getElementById('stuNow').style.width=(1473/max*100)+'%';
-  document.getElementById('stuAdd').style.width=(100/max*100)+'%';
+  document.getElementById('stuNow').style.width=(1473/1573*100)+'%';
+  document.getElementById('stuAdd').style.width=(100/1573*100)+'%';
 },300);
 </script>
 </body>
