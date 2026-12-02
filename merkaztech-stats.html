@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>המרכז הטכנולוגי אשדוד — נתוני פעילות</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f3f5f9; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  --mech:#2563eb; --elec:#f59e0b; --bio:#16a34a; --tron:#9333ea;
+  --radius:18px; --shadow:0 6px 24px -8px rgba(15,23,42,.15);
+}
+body{font-family:'Assistant','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.num{font-family:'Rubik','Assistant',sans-serif}
+.wrap{max-width:1150px;margin:0 auto;padding:0 18px 48px}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2a6b 0%,#1d4ed8 50%,#0ea5e9 100%);color:#fff;padding:28px 0 90px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 120%,rgba(255,255,255,.18),transparent 45%),radial-gradient(circle at 90% -20%,rgba(255,255,255,.15),transparent 40%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:0}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.brand img{height:54px;background:#fff;border-radius:12px;padding:6px}
+.brand .t1{font:800 1.15rem 'Rubik',sans-serif}
+.brand .t2{opacity:.85;font-weight:600;font-size:.95rem}
+.hero h1{font-size:clamp(1.8rem,4.2vw,3rem);line-height:1.1;margin-bottom:8px}
+.hero p{font-size:clamp(1rem,1.8vw,1.2rem);opacity:.9;max-width:640px}
+
+/* KPI row */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:-62px;position:relative;z-index:2}
+.kpi{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+.kpi .lbl{color:var(--muted);font-weight:700;font-size:.95rem}
+.kpi .num{font-size:clamp(2rem,4vw,2.7rem);font-weight:800;line-height:1.15;direction:ltr;text-align:right}
+.kpi .sub{font-size:.92rem;color:var(--muted)}
+.kpi .sub b{color:var(--ink)}
+.kpi.students .num{color:#1d4ed8}
+.pill{display:inline-block;background:#ecfdf5;color:#047857;font-weight:700;border-radius:999px;padding:2px 10px;font-size:.85rem}
+
+section{margin-top:34px}
+section>h2{font-size:1.45rem;margin-bottom:4px}
+section>.hint{color:var(--muted);margin-bottom:14px}
+
+/* students */
+.stu{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.stu-bar{height:46px;border-radius:12px;background:#eef2ff;overflow:hidden;display:flex;margin:14px 0 10px}
+.stu-bar .now{background:linear-gradient(90deg,#1d4ed8,#3b82f6);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;white-space:nowrap}
+.stu-bar .add{min-width:48px;background:repeating-linear-gradient(-45deg,#34d399,#34d399 8px,#6ee7b7 8px,#6ee7b7 16px);width:0;transition:width 1.2s .6s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;color:#064e3b;font-weight:800;white-space:nowrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+
+/* toggle */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;background:#e2e8f0;border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;font:inherit;font-weight:700;padding:7px 16px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* chart */
+.chart{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.row{display:grid;grid-template-columns:150px 1fr 110px;gap:14px;align-items:center;padding:10px 6px;border-radius:12px;cursor:pointer;transition:background .2s}
+.row:hover,.row.sel{background:#f8fafc}
+.row .name{font-weight:700;display:flex;align-items:center;gap:8px}
+.row .name .dot{width:12px;height:12px;border-radius:50%}
+.track{height:30px;background:#f1f5f9;border-radius:8px;overflow:hidden;display:flex}
+.seg-fill{height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.seg-fill.prep{opacity:.55}
+.seg-fill.dev{opacity:.3}
+.row .val{font:700 1.15rem 'Rubik',sans-serif;direction:ltr;text-align:left}
+.row .val small{display:block;font:600 .78rem 'Assistant',sans-serif;color:var(--muted);direction:rtl;text-align:left}
+.total-line{display:flex;justify-content:space-between;border-top:2px dashed var(--line);margin-top:10px;padding:14px 6px 2px;font-weight:700}
+.total-line .num{font-size:1.5rem;direction:ltr}
+.share{display:flex;height:14px;border-radius:999px;overflow:hidden;margin-top:12px}
+.share div{transition:width 1s}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;border-top:6px solid var(--c);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+.card:hover,.card.sel{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(15,23,42,.3)}
+.card h3{font-size:1.25rem;color:var(--c)}
+.card .big{font:800 2.1rem 'Rubik',sans-serif;direction:ltr;text-align:right;line-height:1.2}
+.card .unit{color:var(--muted);font-weight:600}
+.card .badge{position:absolute;top:14px;left:14px;background:var(--c);color:#fff;font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 10px}
+.growth{margin-top:14px;background:#f8fafc;border-radius:12px;padding:12px}
+.growth .gl{font-size:.9rem;color:var(--muted);font-weight:700;margin-bottom:8px}
+.schools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sch{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:16px;background:#e2e8f0;transition:all .4s}
+.sch.old{background:var(--c);filter:saturate(.6) brightness(1.1)}
+.sch.new{background:var(--c);transform:scale(0);animation:pop .45s forwards}
+.arrow{font-weight:800;color:var(--muted);margin:0 4px}
+.mult{margin-inline-start:auto;font:800 1.1rem 'Rubik',sans-serif;color:var(--c)}
+@keyframes pop{to{transform:scale(1)}}
+.details{max-height:0;overflow:hidden;transition:max-height .45s ease;font-size:.95rem}
+.card.sel .details{max-height:400px}
+.details ul{list-style:none;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.details li{display:flex;justify-content:space-between;padding:4px 0}
+.details li b{font-family:'Rubik',sans-serif;direction:ltr}
+.more{margin-top:10px;font-size:.85rem;color:var(--c);font-weight:700}
+.card.sel .more{display:none}
+
+/* bio breakdown donut */
+.donut-wrap{display:flex;align-items:center;gap:14px;margin-top:12px}
+.donut-wrap svg{flex:none}
+.dl{font-size:.88rem}
+.dl div{display:flex;align-items:center;gap:6px}
+.dl i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+/* timeline */
+.tl{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.step{border-radius:14px;padding:14px;background:#f8fafc;border-inline-start:5px solid var(--c)}
+.step .y{font:800 1.05rem 'Rubik',sans-serif;color:var(--c)}
+
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
+
+@media (max-width:640px){
+  .row{grid-template-columns:96px 1fr 80px;gap:8px}
+  .row .name{font-size:.9rem}
+  .brand img{height:42px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <img src="ashdod-logo.png" alt="עיריית אשדוד" onerror="this.style.display='none'">
+      <div><div class="t1">המרכז הטכנולוגי אשדוד</div><div class="t2">תמונת מצב — שנת הפעילות הנוכחית</div></div>
+    </div>
+    <h1>המרכז בצמיחה</h1>
+    <p>יותר תלמידים, יותר בתי ספר, יותר שעות. ומגמה חדשה בדרך.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="kpis">
+    <div class="kpi students">
+      <div class="lbl">תלמידים במרכז כיום</div>
+      <div class="num" data-count="1473">0</div>
+      <div class="sub">צפי עד סוף 2026: <span class="pill">כ־100 תלמידים נוספים</span></div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">שעות פעילות בשנה זו</div>
+      <div class="num" id="kpiHours" data-count="4653">0</div>
+      <div class="sub">בארבע מגמות</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">כולל הכנה ופיתוח בביוטכנולוגיה</div>
+      <div class="num" data-count="5603">0</div>
+      <div class="sub"><b>+950</b> שעות הכנה ופיתוח</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">מגמות פעילות</div>
+      <div class="num" data-count="4">0</div>
+      <div class="sub">כולל <b>אלקטרוניקה</b> — מגמה חדשה</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>תלמידים</h2>
+    <div class="hint">מצב נוכחי וצפי הגידול עד סוף 2026 (ממוצע)</div>
+    <div class="stu">
+      <div class="stu-bar"><div class="now" id="stuNow">1,473</div><div class="add" id="stuAdd">+100</div></div>
+      <div class="legend">
+        <span><i style="background:#2563eb"></i>תלמידים כיום: 1,473</span>
+        <span><i style="background:#34d399"></i>צפי תוספת: כ־100</span>
+        <span><b style="color:var(--ink)">צפי כולל: כ־1,573</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>שעות פעילות לפי מגמה</h2>
+    <div class="hint">לחצו על מגמה כדי לראות פירוט</div>
+    <div class="toolbar">
+      <div class="seg" id="mode">
+        <button class="on" data-m="teach">שעות פעילות</button>
+        <button data-m="all">כולל הכנה ופיתוח</button>
+      </div>
+    </div>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <section>
+    <h2>המגמות</h2>
+    <div class="hint">לחצו על כרטיס להרחבה</div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>הצמיחה במבט אחד</h2>
+    <div class="hint">מה השתנה בכל מגמה</div>
+    <div class="tl">
+      <div class="step" style="--c:var(--mech)"><div class="y">מכונות</div>מבית ספר אחד <b>לארבעה</b> בתי ספר תיכון</div>
+      <div class="step" style="--c:var(--elec)"><div class="y">חשמל</div>משני בתי ספר <b>לארבעה</b> בתי ספר תיכון</div>
+      <div class="step" style="--c:var(--bio)"><div class="y">ביוטכנולוגיה</div>המגמה גדלה <b>לשני פרוטוקולים</b></div>
+      <div class="step" style="--c:var(--tron)"><div class="y">אלקטרוניקה</div>מגמה חדשה. לימוד מלא החל משנת <b>תשפ״ח</b></div>
+    </div>
+  </section>
+
+  <footer>המרכז הטכנולוגי אשדוד · הנתונים נכונים לימים אלו</footer>
+</main>
+
+<script>
+const T = [
+  {id:'elec', name:'חשמל', c:'var(--elec)', hex:'#f59e0b', hours:2288,
+   growth:{from:2,to:4,label:'בתי ספר תיכון'}, note:'המגמה גדלה משני בתי ספר לארבעה בתי ספר תיכון'},
+  {id:'mech', name:'מכונות', c:'var(--mech)', hex:'#2563eb', hours:1910.5,
+   growth:{from:1,to:4,label:'בתי ספר תיכון'}, note:'המגמה גדלה מבית ספר אחד לארבעה בתי ספר תיכון'},
+  {id:'bio', name:'ביוטכנולוגיה', c:'var(--bio)', hex:'#16a34a', hours:244.5, prep:650, dev:300,
+   protocols:2, note:'המגמה גדלה לשני פרוטוקולים. מעבר לשעות הפעילות: מעל 650 שעות הכנה וכ־300 שעות פיתוח'},
+  {id:'tron', name:'אלקטרוניקה', c:'var(--tron)', hex:'#9333ea', hours:210, isNew:true,
+   note:'מגמה חדשה. רק בשנת תשפ״ח ילמדו בה באופן מלא'}
+];
+const fmt = n => n.toLocaleString('he-IL',{maximumFractionDigits:1});
+let mode = 'teach', selected = null;
+
+/* count-up */
+function countUp(el, to, dur=1400){
+  const start = performance.now(), dec = to % 1 ? 1 : 0;
+  function f(t){
+    const p = Math.min(1,(t-start)/dur), e = 1-Math.pow(1-p,3);
+    el.textContent = (to*e).toLocaleString('he-IL',{maximumFractionDigits:dec});
+    if(p<1) requestAnimationFrame(f);
+  }
+  requestAnimationFrame(f);
+}
+
+/* chart */
+function total(t){ return t.hours + (mode==='all' ? (t.prep||0)+(t.dev||0) : 0); }
+function renderChart(){
+  const el = document.getElementById('chart');
+  const max = Math.max(...T.map(total));
+  const sum = T.reduce((a,t)=>a+total(t),0);
+  el.innerHTML = T.map(t=>{
+    const parts = [['',t.hours]];
+    if(mode==='all' && t.prep) parts.push(['prep',t.prep],['dev',t.dev]);
+    const extra = mode==='all' && t.prep ? `<small>${fmt(t.hours)} פעילות + ${fmt(t.prep)} הכנה + ${fmt(t.dev)} פיתוח</small>` : (t.isNew?'<small>מגמה חדשה</small>':'');
+    return `<div class="row ${selected===t.id?'sel':''}" data-id="${t.id}">
+      <div class="name"><span class="dot" style="background:${t.c}"></span>${t.name}</div>
+      <div class="track">${parts.map(([cls,v])=>`<div class="seg-fill ${cls}" style="background:${t.c}" data-w="${v/max*100}" title="${fmt(v)} שעות"></div>`).join('')}</div>
+      <div class="val">${fmt(total(t))}${extra}</div>
+    </div>`;
+  }).join('') + `
+    <div class="total-line"><span>סה״כ ${mode==='all'?'כולל הכנה ופיתוח':'שעות פעילות'}</span><span class="num">${fmt(sum)}</span></div>
+    <div class="share">${T.map(t=>`<div style="background:${t.c};width:0" data-w="${total(t)/sum*100}" title="${t.name}: ${Math.round(total(t)/sum*100)}%"></div>`).join('')}</div>
+    <div class="legend" style="margin-top:8px">${T.map(t=>`<span><i style="background:${t.c}"></i>${t.name} ${Math.round(total(t)/sum*100)}%</span>`).join('')}</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    el.querySelectorAll('[data-w]').forEach(d=>d.style.width=d.dataset.w+'%');
+  }));
+  el.querySelectorAll('.row').forEach(r=>r.onclick=()=>select(r.dataset.id,true));
+}
+
+/* cards */
+function schools(g){
+  let h = '';
+  for(let i=0;i<g.from;i++) h+=`<div class="sch old">🏫</div>`;
+  h += `<span class="arrow">←</span>`;
+  for(let i=0;i<g.to;i++) h+=`<div class="sch new" style="animation-delay:${.15*i}s">🏫</div>`;
+  return h + `<span class="mult">×${g.to/g.from}</span>`;
+}
+function donut(t){
+  const vals=[t.hours,t.prep,t.dev], cols=['#16a34a','#4ade80','#bbf7d0'], sum=vals.reduce((a,b)=>a+b);
+  let a=0, r=34, C=2*Math.PI*r, segs='';
+  vals.forEach((v,i)=>{ const l=v/sum*C; segs+=`<circle r="${r}" cx="45" cy="45" fill="none" stroke="${cols[i]}" stroke-width="16" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-a}" transform="rotate(-90 45 45)"/>`; a+=l; });
+  return `<div class="donut-wrap"><svg width="90" height="90" viewBox="0 0 90 90">${segs}<text x="45" y="50" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="15">${fmt(sum)}</text></svg>
+  <div class="dl"><div><i style="background:${cols[0]}"></i>פעילות ${fmt(t.hours)}</div><div><i style="background:${cols[1]}"></i>הכנה 650+</div><div><i style="background:${cols[2]}"></i>פיתוח כ־300</div></div></div>`;
+}
+function renderCards(){
+  document.getElementById('cards').innerHTML = T.map(t=>`
+    <div class="card ${selected===t.id?'sel':''}" style="--c:${t.c}" data-id="${t.id}" id="card-${t.id}">
+      ${t.isNew?'<span class="badge">חדש</span>':''}
+      <h3>${t.name}</h3>
+      <div class="big">${fmt(t.hours)}</div>
+      <div class="unit">שעות פעילות בשנה זו</div>
+      ${t.growth?`<div class="growth"><div class="gl">${t.growth.label}</div><div class="schools">${schools(t.growth)}</div></div>`:''}
+      ${t.protocols?`<div class="growth"><div class="gl">פרוטוקולים</div><div class="schools"><div class="sch old">🧪</div><span class="arrow">←</span><div class="sch new">🧪</div><div class="sch new" style="animation-delay:.15s">🧪</div></div></div>`:''}
+      ${t.isNew?`<div class="growth"><div class="gl">לוח זמנים</div><div>השנה: <b>210</b> שעות ראשונות · תשפ״ח: לימוד מלא</div></div>`:''}
+      <div class="more">לפרטים נוספים ←</div>
+      <div class="details">
+        <p style="margin-top:12px">${t.note}</p>
+        ${t.prep?donut(t):''}
+        <ul>
+          <li><span>שעות פעילות</span><b>${fmt(t.hours)}</b></li>
+          ${t.prep?`<li><span>שעות הכנה</span><b>650+</b></li><li><span>שעות פיתוח</span><b>~300</b></li><li><span>סה״כ השקעה</span><b>${fmt(t.hours+t.prep+t.dev)}</b></li>`:''}
+          <li><span>חלק מסך שעות הפעילות</span><b>${Math.round(t.hours/4653*100)}%</b></li>
+        </ul>
+      </div>
+    </div>`).join('');
+  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>select(c.dataset.id,false));
+}
+function select(id, scroll){
+  selected = selected===id ? null : id;
+  renderChart(); renderCards();
+  if(scroll && selected) document.getElementById('card-'+id).scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b));
+  mode = b.dataset.m; renderChart();
+});
+
+renderChart(); renderCards();
+document.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count));
+setTimeout(()=>{
+  const max=1573;
+  document.getElementById('stuNow').style.width=(1473/max*100)+'%';
+  document.getElementById('stuAdd').style.width=(100/max*100)+'%';
+},300);
+</script>
+</body>
+</html>
