@@ -147,12 +147,12 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
     </div>
     <div class="kpi">
       <div class="lbl" data-i18n="k2"></div>
-      <div class="num" id="kpiHours" data-count="4653">0</div>
+      <div class="num" id="kpiHours" data-count="4763">0</div>
       <div class="sub" data-i18n="k2s"></div>
     </div>
     <div class="kpi">
       <div class="lbl" data-i18n="k3"></div>
-      <div class="num" data-count="5603">0</div>
+      <div class="num" data-count="5713">0</div>
       <div class="sub" data-i18n="k3s"></div>
     </div>
     <div class="kpi">
@@ -221,10 +221,12 @@ const I18N = {
   sHours:'שעות פעילות לפי מגמה', sHoursH:'לחצו על מגמה כדי לראות פירוט', mTeach:'שעות פעילות', mAll:'כולל הכנה ופיתוח',
   sTracks:'המגמות', sTracksH:'לחצו על כרטיס להרחבה', sGrowth:'הצמיחה במבט אחד', sGrowthH:'מה השתנה בכל מגמה',
   elec:'חשמל', mech:'מכונות', bio:'ביוטכנולוגיה', tron:'אלקטרוניקה',
-  gMech:'מבית ספר אחד <b>לארבעה</b> בתי ספר תיכון', gElec:'משני בתי ספר <b>לארבעה</b> בתי ספר תיכון',
+  gMech:'מבית ספר אחד <b>לארבעה</b> בתי ספר תיכון', gElec:'משני בתי ספר <b>לארבעה</b> בתי ספר תיכון, ותכנית ניצנים גדלה <b>לשלוש קבוצות</b>',
   gBio:'המגמה גדלה <b>לשני פרוטוקולים</b>', gTron:'מגמה חדשה. לימוד מלא החל משנת <b>תשפ״ח</b>',
   foot:'המרכז הטכנולוגי אשדוד · הנתונים נכונים לימים אלו',
-  noteElec:'המגמה גדלה משני בתי ספר לארבעה בתי ספר תיכון', noteMech:'המגמה גדלה מבית ספר אחד לארבעה בתי ספר תיכון',
+  nzTitle:'תכנית ניצנים', nzMult:'44 משתתפים', nzText:'שילוב הפריפריה הגאוגרפית ביחידות הטכנולוגיות של צה״ל. בתשפ״ז התכנית גדלה לשלוש קבוצות (שנים א׳–ג׳: 21, 16 ו־7 משתתפים), בשתי כיתות — מעבדת מחשבים ומעבדת אלקטרוניקה — בימים ג׳ וד׳ אחה״צ.',
+  li65:'לימודי התנסות (65%)', li35:'פעילויות רשות (35%)',
+  noteElec:'המגמה גדלה משני בתי ספר לארבעה בתי ספר תיכון, ותכנית ניצנים התרחבה לכיתה נוספת וליום פעילות נוסף', noteMech:'המגמה גדלה מבית ספר אחד לארבעה בתי ספר תיכון',
   noteBio:'המגמה גדלה לשני פרוטוקולים. מעבר לשעות הפעילות: מעל 650 שעות הכנה וכ־300 שעות פיתוח',
   noteTron:'מגמה חדשה. רק בשנת תשפ״ח ילמדו בה באופן מלא',
   newTrack:'מגמה חדשה', breakdown:(h,p,d)=>`${h} פעילות + ${p} הכנה + ${d} פיתוח`,
@@ -246,10 +248,12 @@ const I18N = {
   sHours:'Activity hours by track', sHoursH:'Click a track to see details', mTeach:'Activity hours', mAll:'Incl. prep & development',
   sTracks:'The tracks', sTracksH:'Click a card to expand', sGrowth:'Growth at a glance', sGrowthH:'What changed in each track',
   elec:'Electricity', mech:'Mechanical Engineering', bio:'Biotechnology', tron:'Electronics',
-  gMech:'From one high school <b>to four</b>', gElec:'From two high schools <b>to four</b>',
+  gMech:'From one high school <b>to four</b>', gElec:'From two high schools <b>to four</b>, and Nitzanim grew <b>to three groups</b>',
   gBio:'The track grew <b>to two protocols</b>', gTron:'A new track. Full study starts in the <b>2027–28</b> school year',
   foot:'Ashdod Technology Center · Data current as of today',
-  noteElec:'The track grew from two high schools to four', noteMech:'The track grew from one high school to four',
+  nzTitle:'Nitzanim program', nzMult:'44 participants', nzText:'Integrating Israel’s geographic periphery into IDF technology units. In 2026–27 the program grew to three groups (years 1–3: 21, 16 and 7 participants), in two rooms — a computer lab and an electronics lab — on Tuesday and Wednesday afternoons.',
+  li65:'Hands-on studies (65%)', li35:'Optional activities (35%)',
+  noteElec:'The track grew from two high schools to four, and the Nitzanim program expanded with an extra class and an extra activity day', noteMech:'The track grew from one high school to four',
   noteBio:'The track grew to two protocols. Beyond activity hours: over 650 prep hours and about 300 development hours',
   noteTron:'A new track. Full study will begin only in the 2027–28 school year',
   newTrack:'New track', breakdown:(h,p,d)=>`${h} activity + ${p} prep + ${d} dev.`,
@@ -261,9 +265,9 @@ const I18N = {
   arrow:'→'}
 };
 const T = [
-  {id:'elec', c:'var(--elec)', hours:2288, growth:{from:2,to:4}, note:'noteElec'},
+  {id:'elec', c:'var(--elec)', hours:2398, p65:1242, p35:1156, growth:{from:2,to:4}, nitzanim:true, note:'noteElec'},
   {id:'mech', c:'var(--mech)', hours:1910.5, growth:{from:1,to:4}, note:'noteMech'},
-  {id:'bio',  c:'var(--bio)',  hours:244.5, prep:650, dev:300, protocols:2, note:'noteBio'},
+  {id:'bio',  c:'var(--bio)',  hours:244.5, p65:210, p35:34.5, prep:650, dev:300, protocols:2, note:'noteBio'},
   {id:'tron', c:'var(--tron)', hours:210, isNew:true, note:'noteTron'}
 ];
 let lang = 'he', mode = 'teach', selected = null, L = I18N.he;
@@ -326,15 +330,17 @@ function renderCards(){
       <div class="unit">${L.hoursYear}</div>
       ${t.growth?`<div class="growth"><div class="gl">${L.schools}</div><div class="schools">${icons(t.growth.from,t.growth.to,'🏫')}<span class="mult">×${t.growth.to/t.growth.from}</span></div></div>`:''}
       ${t.protocols?`<div class="growth"><div class="gl">${L.protocols}</div><div class="schools">${icons(1,2,'🧪')}</div></div>`:''}
+      ${t.nitzanim?`<div class="growth"><div class="gl">${L.nzTitle}</div><div class="schools"><div class="sch old">🎓</div><span class="arrow">${L.arrow}</span><div class="sch new">🎓</div><div class="sch new" style="animation-delay:.15s">🎓</div><div class="sch new" style="animation-delay:.3s">🎓</div><span class="mult">${L.nzMult}</span></div><div style="margin-top:8px;font-size:.92rem">${L.nzText}</div></div>`:''}
       ${t.isNew?`<div class="growth"><div class="gl">${L.schedule}</div><div>${L.tronSched}</div></div>`:''}
       <div class="more">${L.more}</div>
       <div class="details">
         <p style="margin-top:12px">${L[t.note]}</p>
         ${t.prep?donut(t):''}
         <ul>
+          ${t.p65!=null?`<li><span>${L.li65}</span><b>${fmt(t.p65)}</b></li><li><span>${L.li35}</span><b>${fmt(t.p35)}</b></li>`:''}
           <li><span>${L.liHours}</span><b>${fmt(t.hours)}</b></li>
           ${t.prep?`<li><span>${L.liPrep}</span><b>650+</b></li><li><span>${L.liDev}</span><b>~300</b></li><li><span>${L.liTotal}</span><b>${fmt(t.hours+t.prep+t.dev)}</b></li>`:''}
-          <li><span>${L.liShare}</span><b>${Math.round(t.hours/4653*100)}%</b></li>
+          <li><span>${L.liShare}</span><b>${Math.round(t.hours/T.reduce((a,x)=>a+x.hours,0)*100)}%</b></li>
         </ul>
       </div>
     </div>`).join('');
