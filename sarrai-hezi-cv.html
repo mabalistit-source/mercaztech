@@ -52,7 +52,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 <header class="top">
   <div class="prog" id="prog"></div>
   <nav class="nav" aria-label="פרקים">
-    <a href="#about" class="on">אודות</a><a href="#skills">כישורים</a><a href="#exp">ניסיון</a><a href="#edu">השכלה</a><a href="#contact">יצירת קשר</a>
+    <a href="#about" class="on">אודות</a><a href="#skills">כישורים</a><a href="#exp">ניסיון</a><a href="#pub">פרסומים</a><a href="#edu">השכלה</a><a href="#contact">יצירת קשר</a>
   </nav>
 </header>
 
@@ -159,6 +159,34 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
     <div class="legend"><span><i style="background:var(--ind)"></i>חינוך מוניציפלי</span><span><i style="background:var(--rust)"></i>הוראה אקדמית</span><span><i style="background:color-mix(in srgb,var(--ind) 55%,var(--rust))"></i>צה״ל</span><span><i style="background:var(--stud)"></i>לימודים</span></div>
   </div>
   <div id="jobs"></div>
+</section>
+
+<style>
+.pub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:start;background:var(--chip);border-radius:28px;padding:clamp(18px,3vw,28px)}
+.pub .yr{font:800 clamp(34px,5vw,46px)/1 Rubik,sans-serif;color:var(--rust)}
+.pub h3{font-size:clamp(19px,2.4vw,23px);color:var(--ind);line-height:1.3}
+.pub .en{direction:ltr;text-align:right;color:var(--soft);font-size:15px;margin:6px 0 10px}
+.pub .meta{color:var(--soft);font-size:16px;margin:0 0 12px}
+.pub .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.star{display:inline-flex;align-items:center;gap:6px;background:var(--rust);color:var(--card);font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px}
+.star svg{width:16px;height:16px}
+.pub a.go{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:14px;background:var(--ind);color:var(--card);font-weight:700;text-decoration:none}
+@media(max-width:600px){.pub{grid-template-columns:1fr}}
+</style>
+<section class="panel" id="pub">
+  <h2>פרסומים</h2>
+  <article class="pub">
+    <div class="yr">2023</div>
+    <div>
+      <h3>ניתוח דפוסים של ביטוי רגשי בקרב קהילת לומדים בקבוצה ברשת חברתית</h3>
+      <div class="en">Analyzing Modeling of Emotional Expression among a Community of Learners in a Group in a Social Media</div>
+      <p class="meta">שרי חזי, ענת כהן, דוד חן · אוניברסיטת תל אביב<br>ספר הכנס ה-18 לחקר חדשנות וטכנולוגיות למידה ע״ש צ׳ייס, האוניברסיטה הפתוחה · עמ׳ 54–61<br>המאמר מציג את עבודת התזה לתואר השני באוניברסיטת תל אביב.</p>
+      <div class="row">
+        <span class="star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>מאמר מצטיין</span>
+        <a class="go" href="https://www.openu.ac.il/lists/mediaserver_documents/innovation/chais/2023/chais-2023-sefer.pdf#page=70" target="_blank" rel="noopener">לקריאת המאמר בספר הכנס ←</a>
+      </div>
+    </div>
+  </article>
 </section>
 
 <style>
