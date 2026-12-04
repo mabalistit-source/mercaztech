@@ -80,14 +80,18 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 
 <style>
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
-.sk{background:var(--chip);border:2px solid transparent;border-radius:24px;padding:18px;text-align:start;color:var(--ink);display:flex;flex-direction:column;gap:10px;min-height:44px;transition:border-color .2s,transform .2s}
+.sk{background:var(--chip);border:2px solid transparent;border-radius:24px;padding:18px;color:var(--ink);display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.skh{all:unset;display:flex;flex-direction:column;gap:10px;cursor:pointer;min-height:44px}
+.skh:focus-visible{outline:3px solid var(--rust);outline-offset:4px;border-radius:12px}
+.sk .proof{display:none;align-items:center;gap:8px;background:var(--ind);color:var(--card);text-decoration:none;font-weight:700;font-size:15px;border-radius:14px;padding:10px 14px;min-height:44px}
+.sk[data-open=true] .proof{display:flex}
 .sk svg{width:40px;height:40px;color:var(--ind)}
 .sk h3{font-size:19px;color:var(--ind)}
 .sk p{margin:0;color:var(--soft);font-size:16px;max-height:0;overflow:hidden;transition:max-height .35s}
-.sk[aria-expanded=true]{border-color:var(--ind);transform:translateY(-3px)}
-.sk[aria-expanded=true] p{max-height:200px}
+.sk[data-open=true]{border-color:var(--ind);transform:translateY(-3px)}
+.sk[data-open=true] p{max-height:260px}
 .sk .more{font-size:14px;color:var(--rust);font-weight:700}
-.sk[aria-expanded=true] .more{display:none}
+.sk[data-open=true] .more{display:none}
 </style>
 <section class="panel" id="skills">
   <h2>כישורים ומיומנויות</h2>
@@ -122,6 +126,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .jb>div{overflow:hidden}
 .jb ul{margin:4px 0 14px;padding-inline-start:20px}
 .jb li{margin-bottom:6px}
+.jl{display:inline-flex;align-items:center;min-height:44px;margin:0 0 14px;padding:10px 16px;border-radius:14px;background:var(--chip);border:2px solid var(--ind);font-weight:700;text-decoration:none}
 .flash{animation:fl 1.2s}
 @keyframes fl{0%{background:color-mix(in srgb,var(--rust) 22%,transparent)}100%{background:transparent}}
 @media(max-width:600px){.g-row{grid-template-columns:96px minmax(0,1fr)}.g-ax{margin-inline-start:106px}.g-ax span:nth-child(even){visibility:hidden}}
@@ -197,19 +202,19 @@ const ic={
  flow:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30c6 0 6-20 14-20s8 14 14 14"/><path d="m29 19 5 5-5 5"/><circle cx="6" cy="30" r="3"/></svg>'
 };
 const skills=[
- ['mount','הזזת הרים','מובילה מהלכים מורכבים משלב הרעיון ועד היישום, תוך התמודדות עם אתגרים מערכתיים ורתימת צוותים.'],
+ ['mount','הזזת הרים','מובילה מהלכים מורכבים משלב הרעיון ועד היישום, תוך התמודדות עם אתגרים מערכתיים ורתימת צוותים. לדוגמה: המרכז הטכנולוגי אשדוד – מארגון של כ-100 תלמידים למקום שוקק חיים.',['https://mabalistit-source.github.io/mercaztech/merkaztech-2026.html','למפה החינוכית 2026 ←']],
  ['book','פיתוח חומרי לימוד ומוצרים','מפתחת פתרונות ותכנים חדשניים מבוססי צרכי משתמש, עד לגיבוש ומימוש תכנית עבודה.'],
  ['coin','ניהול תקציב','מנהלת תקציבים ותעדופים בפרויקטים חוצי תחומים, משיגה יעילות ועמידה ביעדים.'],
  ['hands','רתימת אנשים ושותפים','בונה אמון ומובילה שיתופי פעולה עם גופים בתוך הארגון ומחוצה לו.'],
  ['flow','הובלת תהליכים','מובילה תהליכי פיתוח והטמעה, משפרת ביצועים ומקדמת חדשנות.']
 ];
 const skEl=document.getElementById('sk');
-skEl.innerHTML=skills.map(([i,t,d],n)=>`<button class="sk" aria-expanded="${n===0}">${ic[i]}<h3>${t}</h3><p>${d}</p><span class="more">לפרטים +</span></button>`).join('');
-skEl.addEventListener('click',e=>{const b=e.target.closest('.sk');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+skEl.innerHTML=skills.map(([i,t,d,l],n)=>`<div class="sk" data-open="${n===0}"><button class="skh" aria-expanded="${n===0}">${ic[i]}<h3>${t}</h3><span class="more">לפרטים +</span></button><p>${d}</p>${l?`<a class="proof" href="${l[0]}" target="_blank" rel="noopener">${l[1]}</a>`:''}</div>`).join('');
+skEl.addEventListener('click',e=>{const h=e.target.closest('.skh');if(!h)return;const c=h.parentElement,o=c.dataset.open!=='true';c.dataset.open=o;h.setAttribute('aria-expanded',o)});
 
 const NOW=2027,START=2008;
 const jobs=[
- {id:'ashdod',c:'work',s:2025,e:NOW,yr:'2025 – היום',t:'מנהלת המרכז הטכנולוגי',o:'אגף החינוך, עיריית אשדוד',lb:'המרכז הטכנולוגי אשדוד',b:['ניהול ובניית מותג על-אזורי לקידום והשבחת מקצועות ההנדסה והמדעים – ביוטכנולוגיה, מכטרוניקה וחשמל – תוך שילוב מולטידיסציפלינרי של מקצועות ה-STEM.','פיתוח והטמעה של טכנולוגיות ושיטות למידה חדשניות מבוססות בינה מלאכותית.','גיבוש תכנית עבודה ומימושה להשבחת הפרויקטים המעשיים של בני הנוער הלומדים במרכז, ובהם חיבור בין גופים בתעשייה ובאקדמיה.']},
+ {id:'ashdod',c:'work',s:2025,e:NOW,yr:'2025 – היום',t:'מנהלת המרכז הטכנולוגי',o:'אגף החינוך, עיריית אשדוד',lb:'המרכז הטכנולוגי אשדוד',l:['https://mabalistit-source.github.io/mercaztech/merkaztech-2026.html','הזזת הרים: מארגון של כ-100 תלמידים למקום שוקק חיים – המפה החינוכית 2026 ←'],b:['ניהול ובניית מותג על-אזורי לקידום והשבחת מקצועות ההנדסה והמדעים – ביוטכנולוגיה, מכטרוניקה וחשמל – תוך שילוב מולטידיסציפלינרי של מקצועות ה-STEM.','פיתוח והטמעה של טכנולוגיות ושיטות למידה חדשניות מבוססות בינה מלאכותית.','גיבוש תכנית עבודה ומימושה להשבחת הפרויקטים המעשיים של בני הנוער הלומדים במרכז, ובהם חיבור בין גופים בתעשייה ובאקדמיה.']},
  {id:'rg',c:'work',s:2020,e:2025,yr:'2020 – 2025',t:'מנהלת מחלקת מחשוב-תקשוב',o:'אגף החינוך, עיריית רמת גן',lb:'תקשוב, עיריית ר״ג',b:['ניהול ובניית מהלך רב-גילאי להטמעת טכנולוגיה חדשנית – מגני הילדים ועד העל-יסודי.','פיתוח והטמעה של תוכניות בינה מלאכותית בשכבות גיל שונות, בשיתוף Microsoft ו-Google.','איתור פערים, התאמת צרכים וגיבוש מענים לפערי מחשוב מוסדיים – מהקמת אגפים בתוך מוסדות החינוך ועד בניית תשתיות בבתי ספר חדשים.','עבודה עם גופים רחבים וגיוס משאבים – משכ״ל, מפעל הפיס, משרד החינוך וחברות טכנולוגיה – למימוש מהלכים חוצי מוסדות.']},
  {id:'ono',c:'teach',s:2020,e:NOW,yr:'2020 – היום',t:'מרצה בפקולטה לחינוך – תואר שני',o:'הקריה האקדמית אונו · התמחות טכנולוגיות למידה ו-AI',lb:'מרצה, אונו',b:['קורסים בטכנולוגיות למידה: תקשוב ולמידה, סוכני שינוי, מולטימדיה.']},
  {id:'arg',c:'teach',s:2020,e:NOW,yr:'2020 – היום',t:'מרצה בפקולטה לטכנולוגיות למידה דיגיטליות – תואר שני',o:'האקדמית רמת גן',lb:'מרצה, אקדמית ר״ג',b:['קורסי ניהול מוצר: הטמעת שינויים בסביבה דיגיטלית, תכנית הדרכה בארגונים.','לימוד מודלים כגון SWOT, SMART ואחרים.']},
@@ -222,7 +227,7 @@ const edu=[
  {id:'hit',s:2011,e:2014,d:'BA',y:'2011 – 2014',t:'טכנולוגיות למידה',o:'מכון טכנולוגי חולון',lb:'BA, HIT'},
  {id:'sap',s:2008,e:2012,d:'BA',y:'2008 – 2012',t:'אומנויות הקול והמסך – התמחות באנימציה',o:'המכללה האקדמית ספיר',lb:'BA, ספיר'}
 ];
-document.getElementById('jobs').innerHTML=jobs.map((j,n)=>`<article class="job${n===0?' open':''}" id="j-${j.id}" data-c="${j.c}"><button class="jh" aria-expanded="${n===0}"><h3>${j.t}</h3><span class="yr">${j.yr} <span class="tg">+</span></span><span class="org">${j.o}</span></button><div class="jb"><div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></article>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map((j,n)=>`<article class="job${n===0?' open':''}" id="j-${j.id}" data-c="${j.c}"><button class="jh" aria-expanded="${n===0}"><h3>${j.t}</h3><span class="yr">${j.yr} <span class="tg">+</span></span><span class="org">${j.o}</span></button><div class="jb"><div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul>${j.l?`<a class="jl" href="${j.l[0]}" target="_blank" rel="noopener">${j.l[1]}</a>`:''}</div></div></article>`).join('');
 document.getElementById('ed').innerHTML=edu.map(e=>`<div class="ed" id="j-${e.id}"><span class="d">${e.d}</span><span class="y">${e.y}</span><b>${e.t}</b><span class="s">${e.o}</span>${e.x?`<span class="badge">${e.x}</span>`:''}</div>`).join('');
 const rows=[...jobs,...edu.map(e=>({...e,c:'study'}))].sort((a,b)=>b.s-a.s);
 const pct=v=>(v-START)/(NOW-START)*100;
