@@ -989,5 +989,57 @@ dash.draw('act-rows', (tb) => {
 <p class="foot">נתונים מתכניות העבודה של המרכז הטכנולוגי אשדוד לשנת 2026 · עודכן 4.12.2026</p>
 </div>
 <script>window.__dashStart();</script>
+<script>
+// entrance animations: numbers count up from 0, bars grow, pies sweep — once, when each part first comes into view
+(function () {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.querySelector('.mt'); if (!root || reduce || !window.d3) return;
+  const NUM = /^([\d,]+(?:\.\d+)?)(%?)$/;
+  const skip = (el) => el.closest('table, select, option, #timeline, .ap-s, .hero, details, .foot');
+  const fmtLike = (v, dec, comma) => { const t = v.toFixed(dec); return comma ? (+t).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : t; };
+  const countUp = (el) => {
+    const raw = el.textContent.trim(), m = raw.match(NUM); if (!m) return;
+    const to = parseFloat(m[1].replace(/,/g, '')); if (!isFinite(to) || to === 0) return;
+    const dec = (m[1].split('.')[1] || '').length, comma = m[1].includes(',') || to >= 1000, suf = m[2];
+    const dur = 1400, t0 = performance.now();
+    el.textContent = '0' + suf;
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmtLike(to * e, p < 1 ? (dec ? dec : 0) : dec, comma) + suf;
+      if (p < 1) requestAnimationFrame(step); else el.textContent = raw;
+    };
+    requestAnimationFrame(step);
+  };
+  const grow = (svg) => {
+    d3.select(svg).selectAll('rect').each(function () {
+      const r = d3.select(this), w = +r.attr('width'), x = +r.attr('x');
+      if (!(w > 0) || isNaN(x)) return;
+      r.attr('x', x + w).attr('width', 0).transition().duration(1100).ease(d3.easeCubicOut).attr('x', x).attr('width', w);
+    });
+    d3.select(svg).selectAll('path').each(function () {
+      const pth = d3.select(this), dd = pth.datum && pth.datum();
+      if (!dd || dd.startAngle == null || this.closest('#timeline')) return;
+      const R = pth.attr('d'); const rs = R ? [...R.matchAll(/A([\d.]+),/g)].map((x) => +x[1]) : []; if (!rs.length) return;
+      const outer = Math.max(...rs), inner = rs.some((v) => v < outer) ? Math.min(...rs) : 0;
+      const arc = d3.arc().innerRadius(inner).outerRadius(outer).padAngle(dd.padAngle || 0);
+      pth.transition().duration(1100).ease(d3.easeCubicOut).attrTween('d', () => {
+        const i = d3.interpolate(dd.startAngle, dd.endAngle);
+        return (t) => arc({ ...dd, endAngle: i(t) });
+      }).on('end interrupt', () => pth.attr('d', R));
+    });
+  };
+  const play = (el) => {
+    if (el.__played) return; el.__played = true;
+    el.querySelectorAll('svg').forEach((svg) => { if (!skip(svg)) grow(svg); });
+    const leaves = [...el.querySelectorAll('*')].filter((n) => !n.children.length && !skip(n) && NUM.test(n.textContent.trim()));
+    if (!el.children.length && NUM.test(el.textContent.trim())) leaves.push(el);
+    leaves.forEach(countUp);
+  };
+  const blocks = [document.getElementById('lead'), ...root.querySelectorAll('.kpi, section.card, #kpis')].filter(Boolean);
+  if (!('IntersectionObserver' in window)) { blocks.forEach(play); return; }
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { io.unobserve(en.target); play(en.target); } }), { threshold: 0.2 });
+  blocks.forEach((b) => io.observe(b));
+})();
+</script>
 </body>
 </html>
