@@ -191,7 +191,12 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .cb b{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .toast{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:max-content;max-width:90vw;background:var(--ind);color:var(--card);padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;transform:translateY(20px);transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
-footer{text-align:center;color:var(--ink);opacity:.7;font-size:14px;padding:10px 0 34px}
+footer{text-align:center;color:var(--ink);font-size:14px;padding:6px 0 34px}
+footer .fn{opacity:.7;margin-top:12px}
+.views{display:inline-flex;align-items:center;gap:10px;background:var(--card);border-radius:999px;padding:10px 20px;box-shadow:0 8px 24px -16px #0006}
+.views[hidden]{display:none}
+.views svg{width:22px;height:22px;color:var(--ind)}
+.views b{font:800 22px/1 Rubik,sans-serif;color:var(--rust)}
 </style>
 <section class="panel" id="contact">
   <h2>בואו נדבר</h2>
@@ -201,7 +206,7 @@ footer{text-align:center;color:var(--ink);opacity:.7;font-size:14px;padding:10px
     <a class="cb" href="https://www.linkedin.com/in/sarrai-hezi-4131bb125/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2.5 9h3v12h-3zM9 9h3v1.7c.6-1 1.9-2 3.8-2 3.3 0 4.2 2.1 4.2 5V21h-3v-6.3c0-1.6-.3-2.9-2-2.9s-3 1.2-3 3V21H9z"/></svg><span><small>LinkedIn</small><b>Sarrai Hezi</b></span></a>
   </div>
 </section>
-<footer>שרי חזי · קורות חיים אינטראקטיביים</footer>
+<footer><div class="views" id="views" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span><b id="vn">0</b> צפיות בקורות החיים</span></div><div class="fn">שרי חזי · קורות חיים אינטראקטיביים</div></footer>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -268,6 +273,20 @@ const prog=document.getElementById('prog'),links=[...document.querySelectorAll('
 const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const onScroll=()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%';let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<140)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// View counter (Supabase, see supabase-views-schema.sql). Each browser is counted once.
+(async()=>{
+ const SB='https://ecyqkfyxnexypwaahcgq.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVjeXFrZnl4bmV4eXB3YWFoY2dxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM3OTE0MzUsImV4cCI6MjA5OTM2NzQzNX0.E5e7mjglzXtedeZk9skcrtZ9HZWKKO3qb0VLSqb10S0';
+ let seen=false;try{seen=localStorage.getItem('cv-viewed')==='1'}catch(err){}
+ try{
+  const res=await fetch(SB+'/rest/v1/rpc/page_view_hit',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_page:'sarrai-hezi-cv',p_inc:!seen})});
+  if(!res.ok)return;
+  const n=Number(await res.json());if(!Number.isFinite(n)||n<1)return;
+  try{localStorage.setItem('cv-viewed','1')}catch(err){}
+  document.getElementById('vn').textContent=n.toLocaleString('he-IL');
+  document.getElementById('views').hidden=false;
+ }catch(err){}
+})();
 }
 </script>
 </body>
