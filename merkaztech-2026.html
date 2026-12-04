@@ -171,7 +171,19 @@ window.__DATA = {"activities": [{"id": "A001", "track": "ביוטכנולוגי�
 .mt .partners { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); padding: 0; margin: 0; list-style: none; }
 .mt .partners li { border: 1px solid var(--color-border-line); border-radius: 999px; padding: 4px 12px; font-size: var(--cds-font-size-caption); }
 .mt .partners .f { color: var(--color-fg-muted); }
-.mt .filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-sm); }
+.mt .filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-sm); align-items: center; }
+.mt .clk { cursor: pointer; transition: opacity .15s; }
+.mt .clk:hover { opacity: .78; }
+.mt input.dash-select { min-width: 160px; }
+.mt button.dash-select { cursor: pointer; }
+.mt button.dash-select[hidden] { display: none; }
+#activities-sec table.acts th[data-field] { cursor: pointer; user-select: none; }
+#activities-sec table.acts th[data-field]:hover { color: var(--color-fg-muted); }
+.mt table.acts th .ar { font-size: 10px; margin-inline-start: 4px; color: var(--color-fg-muted); }
+#activities-sec table.acts tbody tr { cursor: pointer; }
+#activities-sec table.acts tbody tr:hover td { background: rgba(46,155,214,.06); }
+.mt table.acts tr.more td { background: rgba(46,155,214,.04); color: var(--color-fg-muted); }
+.mt .clickhint { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
 .mt .tblwrap { overflow-x: auto; max-height: 560px; overflow-y: auto; }
 .mt table.acts { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
 .mt table.acts th, .mt table.acts td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
@@ -339,9 +351,15 @@ window.__DATA = {"activities": [{"id": "A001", "track": "ביוטכנולוגי�
 
   <section class="card" id="activities-sec">
     <h2>כל הפעילויות</h2>
+    <p class="clickhint">אפשר ללחוץ על עמודות בגרפים שלמעלה כדי לסנן כאן · לחיצה על כותרת ממיינת · לחיצה על שורה מציגה פרטים</p>
     <div class="filters">
       <select class="dash-select" data-draw="f-track" aria-label="סינון לפי מגמה" data-source="activities"></select>
       <select class="dash-select" data-draw="f-year" aria-label="סינון לפי שנת לימודים" data-source="activities"></select>
+      <select class="dash-select" data-draw="f-grade" aria-label="סינון לפי שכבת גיל" data-source="activities"></select>
+      <select class="dash-select" data-draw="f-school" aria-label="סינון לפי בית ספר או מסגרת" data-source="activities"></select>
+      <select class="dash-select" data-draw="f-area" aria-label="סינון לפי אזור" data-source="activities"></select>
+      <input class="dash-select" type="search" id="f-q" placeholder="חיפוש חופשי…" aria-label="חיפוש חופשי">
+      <button class="dash-select" type="button" id="f-clear" hidden>ניקוי סינון ✕</button>
       <span class="muted" data-draw="f-count"></span>
     </div>
     <div class="tblwrap">
@@ -636,10 +654,12 @@ dash.draw('area-pie', (el) => {
   const svg = d3.create('svg').attr('width', S).attr('height', S).attr('viewBox', `${-S / 2} ${-S / 2} ${S} ${S}`).attr('role', 'img')
     .attr('aria-label', d.data.map((r) => `${r.area}: ${r.schools} בתי ספר`).join(', '));
   const arcs = d3.pie().sort(null).value((r) => r.schools)(d.data);
-  svg.selectAll('path').data(arcs).join('path').attr('d', d3.arc().innerRadius(R * 0.6).outerRadius(R).padAngle(0.02)).style('fill', (a) => colorOf(a.data.area));
+  svg.selectAll('path').data(arcs).join('path').attr('d', d3.arc().innerRadius(R * 0.6).outerRadius(R).padAngle(0.02)).style('fill', (a) => colorOf(a.data.area))
+    .attr('class', 'clk').on('click', (ev, a) => MT.setFilter({ area: a.data.area }))
+    .append('title').text((a) => `${a.data.area}: ${a.data.schools} בתי ספר · לחצו לסינון הטבלה`);
   svg.selectAll('text.pct').data(arcs).join('text').attr('class', 'pct').attr('text-anchor', 'middle')
     .attr('transform', (a) => `translate(${d3.arc().innerRadius(R * 0.8).outerRadius(R * 0.8).centroid(a)})`).attr('dy', '0.35em')
-    .style('fill', '#fff').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 'var(--cds-font-weight-medium)')
+    .style('fill', '#fff').style('pointer-events', 'none').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 'var(--cds-font-weight-medium)')
     .text((a) => (a.endAngle - a.startAngle > 0.5 ? `${MT.fmt(a.data.share)}%` : ''));
   svg.append('text').attr('text-anchor', 'middle').attr('y', 4).style('fill', 'var(--color-fg)').style('font-size', '30px').style('font-weight', '700').text(MT.fmt(tot));
   svg.append('text').attr('text-anchor', 'middle').attr('y', 26).style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('בתי ספר');
@@ -655,7 +675,7 @@ dash.draw('area-pie', (el) => {
     rest.textContent = ` בתי ספר (${MT.fmt(r.share)}%) · ${MT.fmt(r.students)} השתתפויות`;
     h.append(sw, nm, n, rest);
     const s = document.createElement('div'); s.className = 'ap-s'; s.textContent = r.names;
-    row.append(h, s); lg.appendChild(row);
+    row.append(h, s); row.classList.add('clk'); row.title = 'לחצו לסינון הטבלה'; row.onclick = () => MT.setFilter({ area: r.area }); lg.appendChild(row);
   });
   el.replaceChildren(svg.node(), lg);
 });
@@ -696,9 +716,10 @@ dash.draw('hours-chart', (el) => {
     r.parts.forEach((v, k) => {
       if (!v) return;
       svg.append('rect').attr('x', W - x(acc + v)).attr('y', y + 20).attr('width', Math.max(1, x(v) - 1)).attr('height', barH)
-        .attr('rx', 2).style('fill', MT.segColor(k))
-        .on('pointermove', (ev) => tip.show(ev, r.track, [names[k] + ': ' + MT.fmt(v) + ' שעות']))
-        .on('pointerleave', () => tip.hide());
+        .attr('rx', 2).style('fill', MT.segColor(k)).attr('class', 'clk')
+        .on('pointermove', (ev) => tip.show(ev, r.track, [names[k] + ': ' + MT.fmt(v) + ' שעות', 'לחצו לסינון הטבלה']))
+        .on('pointerleave', () => tip.hide())
+        .on('click', () => { tip.hide(); MT.setFilter({ track: r.track }); });
       acc += v;
     });
     svg.append('text').attr('x', W - x(acc) - 6).attr('y', y + 20 + barH / 2 + 4).attr('text-anchor', 'end')
@@ -817,7 +838,7 @@ dash.draw('milestone-list', (el) => {
 
 <script>
 // horizontal bar helper for single-series charts
-window.MT.hbar = function (el, rows, label, value, aria, tipLines) {
+window.MT.hbar = function (el, rows, label, value, aria, tipLines, onClick) {
   el.replaceChildren();
   const W = el.clientWidth || 400, barH = 16, gap = 30;
   const H = rows.length * gap + 4;
@@ -830,8 +851,9 @@ window.MT.hbar = function (el, rows, label, value, aria, tipLines) {
     svg.append('text').attr('x', W).attr('y', y + 10).attr('text-anchor', 'start').attr('direction', 'rtl')
       .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text(label(r));
     svg.append('rect').attr('x', W - x(value(r))).attr('y', y + 13).attr('width', Math.max(1, x(value(r)))).attr('height', barH - 4)
-      .attr('rx', 2).style('fill', dash.colors[0])
-      .on('pointermove', (ev) => tip.show(ev, label(r), tipLines(r))).on('pointerleave', () => tip.hide());
+      .attr('rx', 2).style('fill', dash.colors[0]).attr('class', onClick ? 'clk' : null)
+      .on('pointermove', (ev) => tip.show(ev, label(r), onClick ? [...tipLines(r), 'לחצו לסינון הטבלה'] : tipLines(r))).on('pointerleave', () => tip.hide())
+      .on('click', () => { if (onClick) { tip.hide(); onClick(r); } });
     svg.append('text').attr('x', W - x(value(r)) - 6).attr('y', y + 23).attr('text-anchor', 'end')
       .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-variant-numeric', 'tabular-nums')
       .text(MT.fmt(value(r)));
@@ -840,12 +862,12 @@ window.MT.hbar = function (el, rows, label, value, aria, tipLines) {
 dash.draw('grade-chart', (el) => {
   const d = MT.status('by_grade', el); if (!d) return;
   MT.hbar(el, d.data, (r) => r.gradeGroup, (r) => +r.students, 'השתתפויות תלמידים לפי שכבת גיל',
-    (r) => [`${MT.fmt(r.students)} השתתפויות`, `${MT.fmt(r.hours)} שעות · ${r.activities} פעילויות`]);
+    (r) => [`${MT.fmt(r.students)} השתתפויות`, `${MT.fmt(r.hours)} שעות · ${r.activities} פעילויות`], (r) => MT.setFilter({ grade: r.gradeGroup }));
 });
 dash.draw('school-chart', (el) => {
   const d = MT.status('by_school', el); if (!d) return;
   MT.hbar(el, d.data.slice(0, 15), (r) => r.school, (r) => +r.students, '15 בתי הספר והמסגרות עם הכי הרבה השתתפויות',
-    (r) => [`${MT.fmt(r.students)} השתתפויות · ${MT.fmt(r.hours)} שעות`, r.tracks]);
+    (r) => [`${MT.fmt(r.students)} השתתפויות · ${MT.fmt(r.hours)} שעות`, r.tracks], (r) => MT.setFilter({ school: r.school }));
 });
 </script>
 
@@ -879,29 +901,66 @@ dash.draw('partners-list', (el) => {
 
 <script>
 // activity table with its filters
-window.MTF = window.MTF || { track: '', year: '' };
-dash.draw('f-track', (sel) => {
+window.MTF = window.MTF || { track: '', year: '', grade: '', school: '', area: '', q: '' };
+window.MTS = { field: null, dir: 1 };
+const MTopen = new Set();
+const refreshTable = () => { ['f-track', 'f-year', 'f-grade', 'f-school', 'f-area', 'act-rows', 'f-count'].forEach((n) => dash.draw(n)); };
+window.MT.setFilter = (f) => {
+  Object.keys(MTF).forEach((k) => MTF[k] = ''); const q = document.getElementById('f-q'); if (q) q.value = '';
+  Object.assign(MTF, f); refreshTable();
+  const sec = document.getElementById('activities-sec'); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+const mkSel = (name, key, all, valuesOf) => dash.draw(name, (sel) => {
   const d = dash.data('activities');
-  const tracks = d.status === 'ok' ? [...new Set(d.data.map((r) => r.track))] : [];
-  sel.replaceChildren(new Option('כל המגמות', ''), ...tracks.map((t) => new Option(t, t)));
-  sel.value = MTF.track;
-  sel.onchange = () => { MTF.track = sel.value; dash.draw('act-rows'); dash.draw('f-count'); };
+  const vals = d.status === 'ok' ? valuesOf(d.data) : [];
+  sel.replaceChildren(new Option(all, ''), ...vals.map((t) => new Option(t, t)));
+  sel.value = MTF[key];
+  sel.onchange = () => { MTF[key] = sel.value; refreshTable(); };
 });
-dash.draw('f-year', (sel) => {
-  const d = dash.data('activities');
-  const years = d.status === 'ok' ? [...new Set(d.data.map((r) => r.year))] : [];
-  sel.replaceChildren(new Option('כל השנה', ''), ...years.map((t) => new Option(t, t)));
-  sel.value = MTF.year;
-  sel.onchange = () => { MTF.year = sel.value; dash.draw('act-rows'); dash.draw('f-count'); };
-});
+const uniq = (rows, f) => [...new Set(rows.map(f).filter((v) => v != null && v !== ''))];
+mkSel('f-track', 'track', 'כל המגמות', (rows) => uniq(rows, (r) => r.track));
+mkSel('f-year', 'year', 'כל השנה', (rows) => uniq(rows, (r) => r.year));
+mkSel('f-grade', 'grade', 'כל השכבות', (rows) => { const o = ['יסודי', 'חטיבת ביניים', 'תיכון', 'הנדסאים (י"ג–י"ד)', 'חינוך מיוחד', 'צוותי חינוך', 'לא צוין']; return uniq(rows, (r) => r.gradeGroup).sort((a, b) => o.indexOf(a) - o.indexOf(b)); });
+mkSel('f-school', 'school', 'כל בתי הספר והמסגרות', (rows) => uniq(rows, (r) => MT.baseSchool(r.school)).sort((a, b) => a.localeCompare(b, 'he')));
+mkSel('f-area', 'area', 'אשדוד ומחוץ לה', (rows) => uniq(rows, (r) => r.area));
+(() => {
+  const q = document.getElementById('f-q'), c = document.getElementById('f-clear');
+  if (q) q.oninput = () => { MTF.q = q.value.trim(); dash.draw('act-rows'); dash.draw('f-count'); };
+  if (c) c.onclick = () => { Object.keys(MTF).forEach((k) => MTF[k] = ''); if (q) q.value = ''; refreshTable(); };
+  document.querySelectorAll('#activities-sec table.acts th[data-field]').forEach((th) => {
+    th.onclick = () => {
+      const f = th.dataset.field;
+      if (MTS.field === f) { if (MTS.dir === 1) MTS.dir = -1; else { MTS.field = null; MTS.dir = 1; } } else { MTS.field = f; MTS.dir = 1; }
+      document.querySelectorAll('#activities-sec table.acts th[data-field]').forEach((h) => {
+        h.querySelector('.ar')?.remove();
+        if (h.dataset.field === MTS.field) { const a = document.createElement('span'); a.className = 'ar'; a.textContent = MTS.dir === 1 ? '▲' : '▼'; h.appendChild(a); }
+      });
+      dash.draw('act-rows');
+    };
+  });
+})();
 window.MT.filtered = () => {
   const d = dash.data('activities');
   if (d.status !== 'ok') return null;
-  return d.data.filter((r) => (!MTF.track || r.track === MTF.track) && (!MTF.year || r.year === MTF.year));
+  const q = MTF.q.toLowerCase();
+  let rows = d.data.filter((r) => (!MTF.track || r.track === MTF.track) && (!MTF.year || r.year === MTF.year)
+    && (!MTF.grade || r.gradeGroup === MTF.grade) && (!MTF.school || MT.baseSchool(r.school) === MTF.school)
+    && (!MTF.area || r.area === MTF.area)
+    && (!q || [r.track, r.school, r.grade, r.kind, r.topic, r.city, r.part].join(' ').toLowerCase().includes(q)));
+  if (MTS.field) {
+    const num = ['students', 'sessions', 'hours'].includes(MTS.field);
+    rows = [...rows].sort((a, b) => {
+      const x = a[MTS.field], y = b[MTS.field];
+      const c = num ? ((+x || 0) - (+y || 0)) : String(x ?? '').localeCompare(String(y ?? ''), 'he');
+      return c * MTS.dir;
+    });
+  }
+  return rows;
 };
 dash.draw('f-count', (el) => {
   const rows = MT.filtered();
   el.textContent = rows ? `${rows.length} שורות · ${MT.fmt(d3.sum(rows, (r) => +r.students))} משתתפים · ${MT.fmt(d3.sum(rows, (r) => +r.hours))} שעות` : '';
+  const c = document.getElementById('f-clear'); if (c) c.hidden = !Object.values(MTF).some((v) => v);
 });
 dash.draw('act-rows', (tb) => {
   const d = dash.data('activities');
@@ -915,12 +974,19 @@ dash.draw('act-rows', (tb) => {
     const tr = document.createElement('tr'); tr.dataset.key = r.id;
     const cells = [r.track, r.year, r.school, r.grade, MT.fmt(+r.students), r.sessions == null ? '—' : MT.fmt(+r.sessions), MT.fmt(+r.hours), r.kind, r.topic];
     cells.forEach((v, k) => { const td = document.createElement('td'); td.textContent = v; if (k >= 4 && k <= 6) td.className = 'n'; tr.appendChild(td); });
-    return tr;
-  }));
+    tr.onclick = () => { if (MTopen.has(r.id)) MTopen.delete(r.id); else MTopen.add(r.id); dash.draw('act-rows'); };
+    if (!MTopen.has(r.id)) return [tr];
+    const fd = (x) => x ? x.split('-').reverse().join('.') : '';
+    const info = [r.part, r.city && ('עיר: ' + r.city), r.area !== r.city ? r.area : '', (r.start ? 'תאריכים: ' + fd(r.start) + (r.end && r.end !== r.start ? ' – ' + fd(r.end) : '') : ''), r.ongoing === true || r.ongoing === 'true' ? 'פעילות מתמשכת' : '']
+      .filter(Boolean).join(' · ');
+    const mr = document.createElement('tr'); mr.className = 'more';
+    const td = document.createElement('td'); td.colSpan = 9; td.textContent = info; mr.appendChild(td);
+    return [tr, mr];
+  }).flat());
 });
 </script>
 
-<p class="foot">נתונים מתכניות העבודה של המרכז הטכנולוגי אשדוד לשנת 2026 · עודכן 2.12.2026</p>
+<p class="foot">נתונים מתכניות העבודה של המרכז הטכנולוגי אשדוד לשנת 2026 · עודכן 4.12.2026</p>
 </div>
 <script>window.__dashStart();</script>
 </body>
