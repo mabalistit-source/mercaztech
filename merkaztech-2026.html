@@ -168,6 +168,24 @@ window.__DATA = {"activities": [{"id": "A001", "track": "ביוטכנולוגי�
 .mt .person .nm { font-weight: var(--cds-font-weight-medium); margin: 2px 0; }
 .mt .person .ed { font-size: var(--cds-font-size-caption); }
 .mt .person .trk { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+.mt .org { position: relative; display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); column-gap: 10px; row-gap: 42px; padding: 8px 0 4px; }
+.mt .org svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.mt .org svg.lines path { fill: none; stroke: #c9d4e3; stroke-width: 1.6; transition: stroke .2s, stroke-width .2s; }
+.mt .org svg.lines path.on { stroke: var(--lc, #2E9BD6); stroke-width: 2.6; }
+.mt .onode { position: relative; z-index: 1; background: #fff; border: 1px solid #e7ecf3; border-top: 4px solid var(--oc, #2E9BD6); border-radius: 14px; padding: 10px 12px; text-align: center; box-shadow: 0 1px 2px rgba(20,40,80,.05); cursor: pointer; transition: transform .15s, box-shadow .15s, opacity .2s; }
+.mt .onode:hover, .mt .onode.on { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(20,40,80,.12); }
+.mt .org.focus .onode:not(.on) { opacity: .45; }
+.mt .onode .nm { font-weight: var(--cds-font-weight-medium); color: #17325c; }
+.mt .onode .role { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: 2px; }
+.mt .onode.top { background: linear-gradient(135deg, #17325c, #2C5FA8); border-top-color: #F0AE22; }
+.mt .onode.top .nm { color: #fff; font-size: 1.1em; } .mt .onode.top .role { color: rgba(255,255,255,.85); }
+.mt .onode .up { display: none; }
+@media (max-width: 760px) {
+  .mt .org { display: flex; flex-direction: column; gap: 8px; }
+  .mt .org svg.lines { display: none; }
+  .mt .onode { text-align: start; margin-inline-start: calc(var(--lv) * 18px); }
+  .mt .onode .up { display: block; font-size: 11px; color: var(--color-fg-muted); margin-top: 2px; }
+}
 .mt .partners { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); padding: 0; margin: 0; list-style: none; }
 .mt .partners li { border: 1px solid var(--color-border-line); border-radius: 999px; padding: 4px 12px; font-size: var(--cds-font-size-caption); }
 .mt .partners .f { color: var(--color-fg-muted); }
@@ -336,6 +354,12 @@ window.__DATA = {"activities": [{"id": "A001", "track": "ביוטכנולוגי�
       <div class="chart" data-draw="school-chart" data-source="by_school"></div>
     </section>
   </div>
+
+  <section class="card" id="org-sec">
+    <h2>המבנה הארגוני</h2>
+    <p class="muted">מעבר עם העכבר על בעל תפקיד מדגיש את הקשרים שלו · לחיצה על ראש מגמה מסננת את טבלת הפעילויות לפי המגמה</p>
+    <div class="org" id="org"></div>
+  </section>
 
   <section id="staff-sec">
     <h2>ראשי המגמות, טכנאים ולבורנטים – בתפקיד כיום</h2>
@@ -988,6 +1012,80 @@ dash.draw('act-rows', (tb) => {
 
 <p class="foot">נתונים מתכניות העבודה של המרכז הטכנולוגי אשדוד לשנת 2026 · עודכן 4.12.2026</p>
 </div>
+<script>
+// organisational chart
+(function () {
+  const C = { top: '#F0AE22', adm: '#2E9BD6', elec: '#2C5FA8', mech: '#D9482B', bio: '#1F9D74' };
+  const N = [
+    { id: 'sarai', name: 'שרי חזי', role: 'מנהלת המרכז', lv: 0, col: '7 / 10', row: 1, c: C.top, top: true },
+    { id: 'orpaz', name: 'אורפז לואי', role: 'מנהלת אדמיניסטרטיבית', lv: 1, col: '3 / 6', row: 2, c: C.adm, up: ['sarai'] },
+    { id: 'itzik', name: 'יצחק אפריאט', role: 'מנהל לוגיסטי', lv: 1, col: '11 / 14', row: 2, c: C.adm, up: ['sarai'] },
+    { id: 'olga', name: 'אולגה ללוש', role: 'ראש מגמת הנדסת חשמל ואלקטרוניקה', lv: 1, col: '4 / 7', row: 3, c: C.elec, up: ['sarai'], track: 'הנדסת חשמל, בקרה ואנרגיה' },
+    { id: 'bar', name: 'בר יצחקי', role: 'ראש מגמת הנדסת מכונות', lv: 1, col: '10 / 13', row: 3, c: C.mech, up: ['sarai'], track: 'הנדסת מכונות ורובוטיקה' },
+    { id: 'lena', name: 'ד״ר לנה משניק', role: 'ראש מגמת ביוטכנולוגיה', lv: 1, col: '1 / 4', row: 3, c: C.bio, up: ['sarai'], track: 'ביוטכנולוגיה' },
+    { id: 'max', name: 'מקסים אוברצ׳וק', role: 'לבורנט', lv: 2, col: '1 / 4', row: 4, c: C.bio, up: ['lena'] },
+    { id: 'shimon', name: 'שמעון סטשבסקי', role: 'טכנאי', lv: 2, col: '6 / 9', row: 4, c: C.elec, up: ['olga', 'bar'] },
+    { id: 'meital', name: 'מיטל קרין', role: 'מדריכה', lv: 2, col: '10 / 13', row: 4, c: C.mech, up: ['bar'] },
+    { id: 'eli', name: 'אלי אביסרה', role: 'מדריך', lv: 2, col: '13 / 16', row: 4, c: C.mech, up: ['bar'] }
+  ];
+  const org = document.getElementById('org'); if (!org) return;
+  const byId = Object.fromEntries(N.map((n) => [n.id, n]));
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg'); svg.setAttribute('class', 'lines'); svg.setAttribute('aria-hidden', 'true');
+  org.appendChild(svg);
+  const els = {};
+  // mobile order: depth-first
+  const order = ['sarai', 'orpaz', 'itzik', 'olga', 'shimon', 'bar', 'meital', 'eli', 'lena', 'max'];
+  N.forEach((n) => {
+    const d = document.createElement('div'); d.className = 'onode' + (n.top ? ' top' : ''); d.tabIndex = 0;
+    d.style.gridColumn = n.col; d.style.gridRow = n.row; d.style.setProperty('--oc', n.c); d.style.setProperty('--lv', n.lv);
+    d.style.order = order.indexOf(n.id);
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = n.name;
+    const rl = document.createElement('div'); rl.className = 'role'; rl.textContent = n.role;
+    d.append(nm, rl);
+    if (n.up) { const u = document.createElement('div'); u.className = 'up'; u.textContent = 'כפיפות: ' + n.up.map((x) => byId[x].name).join(' ו') ; d.appendChild(u); }
+    if (n.track) { d.title = 'לחצו להצגת הפעילויות של המגמה'; d.onclick = () => MT.setFilter({ track: n.track }); }
+    els[n.id] = d; org.appendChild(d);
+  });
+  const links = [];
+  N.forEach((n) => (n.up || []).forEach((u) => links.push({ from: u, to: n.id, c: n.c })));
+  const draw = () => {
+    svg.replaceChildren();
+    const o = org.getBoundingClientRect();
+    links.forEach((l) => {
+      const a = els[l.from].getBoundingClientRect(), b = els[l.to].getBoundingClientRect();
+      const x1 = a.left + a.width / 2 - o.left, y1 = a.bottom - o.top, x2 = b.left + b.width / 2 - o.left, y2 = b.top - o.top;
+      const my = y2 - 20;
+      const p = document.createElementNS(svgNS, 'path');
+      p.setAttribute('d', `M${x1},${y1} V${my} H${x2} V${y2}`);
+      p.style.setProperty('--lc', l.c); p.dataset.from = l.from; p.dataset.to = l.to;
+      svg.appendChild(p); l.el = p;
+    });
+  };
+  const related = (id) => {
+    const set = new Set([id]);
+    const upw = (x) => (byId[x].up || []).forEach((u) => { set.add(u); upw(u); });
+    const down = (x) => N.filter((n) => (n.up || []).includes(x)).forEach((n) => { set.add(n.id); down(n.id); });
+    upw(id); down(id); return set;
+  };
+  const focus = (id) => {
+    const set = id ? related(id) : null;
+    org.classList.toggle('focus', !!id);
+    N.forEach((n) => els[n.id].classList.toggle('on', !!set && set.has(n.id)));
+    links.forEach((l) => l.el && l.el.classList.toggle('on', !!set && set.has(l.from) && set.has(l.to)));
+  };
+  N.forEach((n) => {
+    const e = els[n.id];
+    e.addEventListener('pointerenter', () => focus(n.id)); e.addEventListener('pointerleave', () => focus(null));
+    e.addEventListener('focus', () => focus(n.id)); e.addEventListener('blur', () => focus(null));
+    e.addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && e.onclick) { ev.preventDefault(); e.onclick(); } });
+  });
+  draw();
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  window.addEventListener('load', draw);
+})();
+</script>
 <script>window.__dashStart();</script>
 <script>
 // entrance animations: numbers count up from 0, bars grow, pies sweep — once, when each part first comes into view
