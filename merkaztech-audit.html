@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>טופס ביקורת ניקיון</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal municipal form, quiet; IDEA: the paper monthly cleaning-audit sheet, made live
+   PICTURE: the audit table itself — tap תקין / לא תקין, fines add up live
+   COLOUR/TYPE: white paper, ink #14181d, blue accent, red for faults; Heebo
+   LAYOUT: tabs (monthly / audit), header fields, 32-row table, fines total, three signatures */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#0f1215);--paper:light-dark(#fff,#181c20);--ink:light-dark(#14181d,#e8eaed);--mute:light-dark(#5d6670,#9aa3ad);--line:light-dark(#c9ced4,#353b42);--soft:light-dark(#f5f6f8,#1f2429);--acc:light-dark(#1f4fd1,#7ea2ff);--ok:light-dark(#1d7a46,#6fd49b);--bad:light-dark(#c62828,#ff8a80);--badbg:light-dark(#fdecec,#3a1d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;overflow-x:clip}
+input,select,textarea,button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.tabs{max-width:1000px;margin:clamp(12px,3vw,24px) auto 0;display:flex;gap:6px;padding:0 4px}
+.tabs a{flex:1;text-align:center;padding:12px 10px;border-radius:8px 8px 0 0;text-decoration:none;color:var(--mute);font-weight:600;background:light-dark(#e2e5e9,#1a1e22)}
+.tabs a[aria-current]{background:var(--paper);color:var(--ink);box-shadow:0 -2px 0 var(--acc) inset}
+.sheet{max-width:1000px;margin:0 auto clamp(12px,3vw,32px);background:var(--paper);padding:clamp(18px,4vw,44px);border-radius:0 0 6px 6px;box-shadow:0 1px 2px #0002,0 8px 30px #0001}
+.logo{height:clamp(44px,7vw,60px);width:auto;max-width:100%;border-radius:4px;background:#fff}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:20px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0;font-weight:800}
+.sub{font-size:14px;color:var(--mute);margin:4px 0 0}
+.per{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 18px;margin-bottom:22px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);font-weight:500}
+.f input,textarea{border:0;border-bottom:1.5px solid var(--line);background:transparent;padding:8px 2px;font-size:16px;color:var(--ink);min-height:44px;border-radius:0}
+.per select,.per input{border:1.5px solid var(--line);border-radius:6px;padding:6px 10px;min-height:44px;background:transparent}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:none;border-color:var(--acc);box-shadow:0 2px 0 -0.5px var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+i{color:var(--bad);font-style:normal}
+</style>
+<nav class="tabs" aria-label="בחירת טופס">
+  <a href="./merkaztech-hours-report.html">דו״ח שעות חודשי</a>
+  <a href="./merkaztech-audit.html" aria-current="page">טופס ביקורת</a>
+</nav>
+<main class="sheet">
+  <div class="top">
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:10px">
+      <img src="./hours-logo.png" alt="י.מ. הברקות נדלן בע״מ" class="logo">
+      <div><h1>טופס ביקורת ניקיון</h1><p class="sub">מוסד ציבור / חינוך · הגשה פעם בחודש עם החשבון</p></div>
+    </div>
+    <div class="per">
+      <label for="month" style="font-size:14px;color:var(--mute)">לחודש</label>
+      <select id="month"></select>
+      <input id="year" type="number" min="2020" max="2040" style="width:96px" aria-label="שנה">
+    </div>
+  </div>
+  <div class="grid">
+    <label class="f">שם המוסד<input id="inst" value="מרכז טכנולוגי"></label>
+    <label class="f">שם הקבלן<input id="contr" value="י.מ. הברקות נדלן בע״מ"></label>
+  </div>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.scroll{overflow-x:auto;border:1.5px solid var(--ink);border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--soft);font-weight:700;font-size:13.5px;padding:8px 6px;border-bottom:1.5px solid var(--ink);text-align:center;line-height:1.25}
+td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:center;vertical-align:middle}
+td.it{text-align:start;font-weight:500}
+td.n{width:42px;color:var(--mute);font-variant-numeric:tabular-nums}
+tr.bad td{background:var(--badbg)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;min-height:38px;padding:0 12px;cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}
+.seg button+button{border-inline-start:1.5px solid var(--line)}
+.seg button[aria-pressed=true].ok{background:var(--ok);color:#fff}
+.seg button[aria-pressed=true].no{background:var(--bad);color:#fff}
+td input{width:72px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);min-height:38px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+td input:disabled{opacity:.35}
+.fine{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spec{font-size:12.5px;color:var(--mute)}
+tfoot td{background:var(--soft);font-weight:800;border-top:1.5px solid var(--ink);font-size:17px;padding:12px 8px}
+#tot{color:var(--bad);white-space:nowrap}
+@media(max-width:700px){table{font-size:14px}thead{display:none}tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 10px 12px;border-bottom:1px solid var(--line)}tr.bad{background:var(--badbg)}tr.bad td{background:transparent}tbody td{border:0;padding:0;text-align:start}td.n{width:auto;min-width:22px}td.it{flex:1 1 calc(100% - 40px);font-size:15px}td[data-l]::before{content:attr(data-l)' ';color:var(--mute);font-size:13px}td.fine{margin-inline-start:auto}td.fine:empty{display:none}.spec{display:inline;margin-inline-start:6px}tfoot tr{display:flex;justify-content:space-between;align-items:center}tfoot td{border:0}tfoot td:empty{display:none}}
+</style>
+  <div class="tools">
+    <button class="sm2" id="allOk" type="button">סימון הכול כתקין</button>
+    <span class="hint" style="font-size:13px;color:var(--mute)">בכל שורה בוחרים תקין או לא תקין. בלא תקין רושמים מספר ימים, והקנס מחושב אוטומטית (ללא מע״מ).</span>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>מס״ד</th><th>אי ביצוע פעולות ניקיון</th><th>תקין / לא תקין</th><th>מס׳ ימים<br>לא תקין</th><th>גובה הקנס<br>בש״ח ללא מע״מ</th><th>סה״כ קנס</th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><td colspan="3" style="text-align:start">סה״כ קנסות לחודש <span id="cnt" style="font-weight:500;font-size:14px;color:var(--mute)"></span></td><td></td><td></td><td id="tot">0 ₪</td></tr></tfoot>
+    </table>
+  </div>
+
+<style>
+.signs{margin-top:28px;padding-top:18px;border-top:2px solid var(--ink)}
+.signs h2{font-size:20px;margin:0 0 14px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.card{border:1.5px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card b{font-size:16px}
+.pad{position:relative;border:1.5px dashed var(--line);border-radius:6px;height:130px;background:var(--soft);touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.pad span{position:absolute;inset:auto 10px 8px auto;font-size:13px;color:var(--mute);pointer-events:none}
+.stampbox{height:120px;border:1.5px dashed var(--line);border-radius:6px;background:#fff;display:grid;place-items:center;padding:6px}
+.stampbox img{max-width:100%;max-height:100%;display:none}.stampbox.on img{display:block}.stampbox.on span{display:none}
+.stampbox span{font-size:13px;color:#5d6670;text-align:center;padding:0 10px}
+.need{border-color:var(--bad)!important;border-style:solid!important}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:10px;min-height:80px;resize:vertical}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+button{min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:500}
+button.p{background:var(--ink);color:var(--paper)}
+.sm{min-height:34px;padding:0 12px;font-size:13px;border-color:var(--line);align-self:flex-start}
+.sm2{min-height:40px;font-size:14px;border-color:var(--line)}
+#msg{align-self:center;font-size:14px;color:var(--mute)}
+</style>
+  <section class="signs">
+    <h2>חתימות</h2>
+    <div class="sgrid">
+      <div class="card">
+        <b>מנהל/ת מוסד / מנהלן <i>*</i></b>
+        <label class="f"><span>שם מנהל/ת <i>*</i></span><input id="mgr" autocomplete="off"></label>
+        <label class="f"><span>שם אגף / מחלקה <i>*</i></span><input id="dept" autocomplete="off"></label>
+        <label class="f">רשות<input id="city" value="עיריית אשדוד" autocomplete="off"></label>
+        <div class="stampbox" id="stampBox"><img id="stampImg" alt="חותמת"><span>החותמת תיווצר מהשם והאגף</span></div>
+        <div class="pad" id="pad-mgr-box"><canvas id="pad-mgr"></canvas><span>חתימה ידנית (חובה)</span></div>
+        <button class="sm" type="button" data-clear="mgr">ניקוי חתימה</button>
+      </div>
+      <div class="card">
+        <b>הקבלן</b>
+        <label class="f">שם החותם/ת מטעם הקבלן<input id="cname" autocomplete="off"></label>
+        <div class="pad" id="pad-con-box"><canvas id="pad-con"></canvas><span>חתימת הקבלן</span></div>
+        <button class="sm" type="button" data-clear="con">ניקוי חתימה</button>
+      </div>
+      <div class="card">
+        <b>מפקח/ת מטעם העירייה</b>
+        <label class="f">שם המפקח/ת<input id="iname" autocomplete="off"></label>
+        <div class="pad" id="pad-ins-box"><canvas id="pad-ins"></canvas><span>חתימת המפקח/ת</span></div>
+        <button class="sm" type="button" data-clear="ins">ניקוי חתימה</button>
+      </div>
+    </div>
+    <label class="f" style="margin-top:18px">הערות<textarea id="notes"></textarea></label>
+  </section>
+
+  <div class="bar">
+    <button class="p" id="pdf" type="button">הורדת PDF</button>
+    <button id="xls" type="button">הורדת Excel</button>
+    <button id="reset" type="button">ניקוי הטופס</button>
+    <span id="msg" role="status"></span>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="./merkaztech-hours-export.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const {esc,stamp}=window.HoursExport;
+const MON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+// [פעולה, קנס ליום בש״ח ללא מע״מ — null = בהתאם למפרט]
+const ITEMS=[['אסלה שירותים',50],['כיור',30],['חרסינה שירותים',80],['דלת',40],['שולחן תלמיד',20],['כסא תלמיד',20],['מכלי מסיכות',50],['רצפת כיתה',60],['חלון',100],['אבק כיתה או משרד',80],['קיר חלקי',60],['ניקיון חדר',100],['פח אשפה',30],['שטיח לכל 50 מ״ר',100],['פרוזדור לכל 50 מ״ר',100],['מדרגות לכל קומה',50],['נירוסטה',30],['מעלית (במידה וקיים) למעלית ליום',200],['קרצוף פרוזדור לפי 50 מ״ר',120],['קרצוף כיתה',100],['איחור באספקת חומרי ניקיון',150],['ניקיון חצר (3 פעמים בשבוע כולל גירוף)',200],['אי מתן דו״ח שבועי על ביצוע ביקורת לכל יום',100],['תחלופת עובד העולה על פעם בחודש',200],['מפקח בוקר',null],['עובד בוקר',null],['עובד אחה״צ',null],['ניקיון שבועי',null],['ניקיון חודשי',null],['תלת חודשי',null],['חצי שנתי',null],['שנתי',null]];
+const KEY='audit-report-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+st.data=st.data||{};st.sigs=st.sigs||{};
+const now=new Date();
+$('month').innerHTML=MON.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+$('month').value=st.month??now.getMonth();$('year').value=st.year??now.getFullYear();
+const fields=['inst','contr','mgr','dept','city','cname','iname','notes'];
+fields.forEach(f=>{if(st[f]!=null)$(f).value=st[f]});
+const rkey=()=>$('year').value+'-'+$('month').value;
+const say=t=>{$('msg').textContent=t;setTimeout(()=>{if($('msg').textContent===t)$('msg').textContent=''},3500)};
+const nis=v=>Math.round(v).toLocaleString('he-IL')+' ₪';
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+function cur(){return st.data[rkey()]=st.data[rkey()]||{}}
+function build(){
+  const d=cur();
+  $('rows').innerHTML=ITEMS.map(([name,fine],i)=>{const r=d[i]||{};return `<tr data-i="${i}" class="${r.s==='bad'?'bad':''}">
+    <td class="n">${i+1}</td><td class="it">${esc(name)}</td>
+    <td><div class="seg" role="group" aria-label="מצב ${esc(name)}"><button type="button" class="ok" data-s="ok" aria-pressed="${r.s==='ok'}">תקין</button><button type="button" class="no" data-s="bad" aria-pressed="${r.s==='bad'}">לא תקין</button></div></td>
+    <td data-l="ימים:"><input type="number" min="0" max="31" inputmode="numeric" data-k="days" value="${r.days??''}" ${r.s==='bad'?'':'disabled'} aria-label="ימים ${esc(name)}"></td>
+    <td data-l="קנס ליום:">${fine==null?`<input type="number" min="0" inputmode="numeric" data-k="amt" value="${r.amt??''}" ${r.s==='bad'?'':'disabled'} aria-label="סכום ${esc(name)}"><div class="spec">בהתאם למפרט</div>`:`<span>${fine} ₪</span>`}</td>
+    <td class="fine" data-l="סה״כ:"></td></tr>`}).join('');
+  calc();
+}
+function fineOf(i){const r=cur()[i];if(!r||r.s!=='bad')return 0;const base=ITEMS[i][1]??(+r.amt||0);return base*(+r.days||0)}
+function calc(){
+  let t=0,bad=0;
+  [...$('rows').rows].forEach(tr=>{const i=+tr.dataset.i,f=fineOf(i);t+=f;if(cur()[i]?.s==='bad')bad++;tr.cells[5].textContent=f?nis(f):''});
+  $('tot').textContent=nis(t);$('cnt').textContent=bad?`(${bad} סעיפים לא תקינים)`:'';
+}
+function save(){st.month=$('month').value;st.year=$('year').value;fields.forEach(f=>st[f]=$(f).value);persist()}
+$('rows').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-s]');if(!b)return;
+  const tr=b.closest('tr'),i=+tr.dataset.i,d=cur(),r=d[i]=d[i]||{};
+  r.s=r.s===b.dataset.s?'':b.dataset.s;
+  if(r.s==='bad'&&!r.days)r.days=1;
+  tr.classList.toggle('bad',r.s==='bad');
+  tr.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===r.s));
+  tr.querySelectorAll('input').forEach(x=>{x.disabled=r.s!=='bad'});
+  tr.querySelector('[data-k=days]').value=r.s==='bad'?r.days:'';
+  if(r.s!=='bad'){delete r.days}
+  if(r.s==='bad')tr.querySelector('[data-k=days]').focus();
+  calc();save();
+});
+$('rows').addEventListener('input',e=>{const x=e.target.closest('input');if(!x)return;const i=+x.closest('tr').dataset.i,r=cur()[i]=cur()[i]||{};r[x.dataset.k]=x.value;calc();save()});
+$('allOk').addEventListener('click',()=>{const d=cur();ITEMS.forEach((_,i)=>{if(!d[i]||!d[i].s)d[i]={s:'ok'}});build();save();say('כל הסעיפים שלא סומנו סומנו כתקינים')});
+fields.forEach(f=>$(f).addEventListener('input',save));
+['month','year'].forEach(id=>$(id).addEventListener('change',()=>{build();save()}));
+
+// חותמת
+function drawStamp(){const u=stamp($('mgr').value,$('dept').value,$('city').value);$('stampImg').src=u||'';$('stampBox').classList.toggle('on',!!u)}
+['mgr','dept','city'].forEach(id=>$(id).addEventListener('input',()=>{drawStamp();$(id).classList.remove('need')}));
+try{document.fonts.ready.then(drawStamp)}catch(_){drawStamp()}
+
+// חתימות
+const pads={};
+function makePad(key){
+  const cv=$('pad-'+key),cx=cv.getContext('2d');let drawing=false;
+  const P={img:st.sigs[key]||null};
+  const size=()=>{const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;cv.width=r.width*dp;cv.height=r.height*dp;cx.setTransform(dp,0,0,dp,0,0);cx.lineWidth=2;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#1f4fd1';if(P.img){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,r.width,r.height);im.src=P.img}};
+  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);cx.beginPath();cx.moveTo(...pos(e))});
+  cv.addEventListener('pointermove',e=>{if(drawing){cx.lineTo(...pos(e));cx.stroke()}});
+  const end=()=>{if(!drawing)return;drawing=false;P.img=cv.toDataURL();st.sigs[key]=P.img;persist();$('pad-'+key+'-box').classList.remove('need')};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointerleave',end);
+  P.clear=()=>{cx.clearRect(0,0,cv.width,cv.height);P.img=null;delete st.sigs[key];persist()};
+  const ro=new ResizeObserver(size);ro.observe(cv);
+  pads[key]=P;
+}
+['mgr','con','ins'].forEach(makePad);
+document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',()=>pads[b.dataset.clear].clear()));
+
+function ready(){
+  const miss=[];
+  [['mgr','שם המנהל/ת'],['dept','שם האגף/מחלקה']].forEach(([id,l])=>{const bad=!$(id).value.trim();$(id).classList.toggle('need',bad);if(bad)miss.push(l)});
+  const noSig=!pads.mgr.img;$('pad-mgr-box').classList.toggle('need',noSig);if(noSig)miss.push('חתימה ידנית של המנהל/ת');
+  const d=cur(),open=ITEMS.filter((_,i)=>!d[i]?.s).length;
+  if(open)miss.push(`סימון ${open} סעיפים (תקין / לא תקין)`);
+  if(miss.length){say('חסר: '+miss.join(', '));return false}
+  return true;
+}
+function collect(){
+  const d=cur();
+  return {mon:MON[$('month').value],year:$('year').value,inst:$('inst').value,contr:$('contr').value,mgr:$('mgr').value,dept:$('dept').value,city:$('city').value,cname:$('cname').value,iname:$('iname').value,notes:$('notes').value,
+    rows:ITEMS.map(([name,fine],i)=>{const r=d[i]||{};return {n:i+1,name,ok:r.s==='ok',bad:r.s==='bad',days:r.s==='bad'?(+r.days||0):'',amt:fine??(r.s==='bad'?(+r.amt||0):''),spec:fine==null,fine:fineOf(i)}})};
+}
+const fname=(D,ext)=>`טופס-ביקורת-${D.mon}-${D.year}-${String(D.inst).replace(/[^\p{L}\p{N} _-]/gu,'').trim()}.${ext}`;
+const C='border:1px solid #444;padding:2.5px 5px;text-align:center';
+$('pdf').addEventListener('click',async()=>{
+  if(!ready())return;
+  if(!window.jspdf||!window.html2canvas){say('ספריית ה-PDF לא נטענה — בדקו חיבור לאינטרנט');return}
+  say('מכין PDF…');
+  const D=collect(),tot=D.rows.reduce((s,r)=>s+r.fine,0),st0=stamp(D.mgr,D.dept,D.city);
+  const sig=(src,h)=>src?`<img src="${src}" style="height:${h}px">`:'';
+  const pv=document.createElement('div');
+  pv.style.cssText='position:fixed;top:0;left:-10000px;width:794px;background:#fff;color:#000;font:12px/1.3 Heebo,Arial,sans-serif;direction:rtl;padding:30px 38px';
+  pv.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:8px"><span style="display:flex;align-items:center;gap:12px"><img src="./hours-logo.png" style="height:42px"><span><b style="font-size:19px">טופס ביקורת מוסד ציבור / חינוך</b><br><span style="font-size:11px">הגשה פעם בחודש עם החשבון</span></span></span><span style="font-size:14px">לחודש: <b>${esc(D.mon)} ${esc(D.year)}</b></span></div>
+  <div style="display:flex;gap:30px;margin-bottom:8px;font-size:12.5px"><div>שם המוסד: <b>${esc(D.inst)}</b></div><div>קבלן: <b>${esc(D.contr)}</b></div></div>
+  <table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr style="background:#eee">${['מס״ד','אי ביצוע פעולות ניקיון','תקין','לא תקין','מס׳ ימים לא תקין','גובה הקנס ש״ח ללא מע״מ','סה״כ קנס'].map(h=>`<th style="${C}">${h}</th>`).join('')}</tr></thead>
+  <tbody>${D.rows.map(r=>`<tr style="${r.bad?'background:#fbe9e9':''}"><td style="${C}">${r.n}</td><td style="${C};text-align:right">${esc(r.name)}</td><td style="${C}">${r.ok?'✓':''}</td><td style="${C}">${r.bad?'✓':''}</td><td style="${C}">${r.days}</td><td style="${C}">${r.spec?(r.bad&&r.amt?r.amt+' (לפי מפרט)':'בהתאם למפרט'):r.amt}</td><td style="${C};font-weight:700">${r.fine?Math.round(r.fine).toLocaleString('he-IL'):''}</td></tr>`).join('')}</tbody>
+  <tfoot><tr style="background:#eee;font-weight:800"><td colspan="6" style="${C};text-align:right">סה״כ קנסות (ש״ח ללא מע״מ)</td><td style="${C}">${Math.round(tot).toLocaleString('he-IL')}</td></tr></tfoot></table>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:12px;font-size:11.5px">
+   <div><b>חתימת מנהל/ת מוסד / מנהלן</b><br>${esc(D.mgr)} · ${esc(D.dept)} · ${esc(D.city)}<div style="display:flex;align-items:flex-end;gap:8px;margin-top:4px"><div style="flex:1;border-bottom:1px solid #000;height:52px">${sig(pads.mgr.img,50)}</div>${st0?`<img src="${st0}" style="height:62px">`:''}</div></div>
+   <div><b>חתימת הקבלן</b><br>${esc(D.cname)||'&nbsp;'}<div style="border-bottom:1px solid #000;height:52px;margin-top:4px">${sig(pads.con.img,50)}</div></div>
+   <div><b>חתימת מפקח/ת מטעם העירייה</b><br>${esc(D.iname)||'&nbsp;'}<div style="border-bottom:1px solid #000;height:52px;margin-top:4px">${sig(pads.ins.img,50)}</div></div>
+  </div>
+  ${D.notes?`<div style="margin-top:10px;white-space:pre-wrap;font-size:11.5px">הערות: ${esc(D.notes)}</div>`:''}`;
+  document.body.appendChild(pv);
+  try{
+    await Promise.all([...pv.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+    const c=await html2canvas(pv,{scale:2,backgroundColor:'#fff'});
+    const doc=new jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,H=297,h=c.height*W/c.width,fit=h>H?H/h:1;
+    doc.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',(W-W*fit)/2,0,W*fit,h*fit);
+    doc.save(fname(D,'pdf'));say('ה-PDF ירד');
+  }catch(e){say('יצירת ה-PDF נכשלה')}finally{pv.remove()}
+});
+$('xls').addEventListener('click',()=>{
+  if(!window.XLSX){say('ספריית ה-Excel לא נטענה');return}
+  const D=collect();
+  const A=[['טופס ביקורת מוסד ציבור / חינוך — הגשה פעם בחודש עם החשבון'],['לחודש',D.mon+' '+D.year],['שם המוסד',D.inst,'','קבלן',D.contr],[],['מס״ד','אי ביצוע פעולות ניקיון','תקין','לא תקין','מס׳ ימים לא תקין','גובה הקנס ש״ח ללא מע״מ','סה״כ קנס']];
+  const first=A.length+1;
+  D.rows.forEach(r=>A.push([r.n,r.name,r.ok?'✓':'',r.bad?'✓':'',r.bad?r.days:'',r.spec&&!r.bad?'בהתאם למפרט':(r.amt===''?'':+r.amt),r.fine||'']));
+  const last=A.length;
+  A.push(['סה״כ קנסות','','','','','',null]);
+  A.push([],['מנהל/ת מוסד',D.mgr,D.dept,D.city,pads.mgr.img?'נחתם ✓':''],['קבלן',D.cname,'','',pads.con.img?'נחתם ✓':''],['מפקח/ת מטעם העירייה',D.iname,'','',pads.ins.img?'נחתם ✓':''],['הערות',D.notes]);
+  const ws=XLSX.utils.aoa_to_sheet(A);
+  D.rows.forEach((r,k)=>{if(r.bad){const row=first+k;ws['G'+row]={t:'n',f:`IFERROR(E${row}*F${row},0)`,v:r.fine}}});
+  ws['G'+(last+1)]={t:'n',f:`SUM(G${first}:G${last})`,v:D.rows.reduce((s,r)=>s+r.fine,0)};
+  ws['!cols']=[{wch:8},{wch:40},{wch:7},{wch:8},{wch:10},{wch:14},{wch:11}];
+  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:6}},{s:{r:last,c:0},e:{r:last,c:5}}];
+  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
+  XLSX.utils.book_append_sheet(wb,ws,'טופס ביקורת');
+  try{XLSX.writeFile(wb,fname(D,'xlsx'));say('קובץ ה-Excel ירד')}catch(e){say('ההורדה נחסמה בדפדפן')}
+});
+$('reset').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='ללחוץ שוב לאישור';setTimeout(()=>{b.dataset.c='';b.textContent='ניקוי הטופס'},3000);return}
+  st.data[rkey()]={};['con','ins','mgr'].forEach(k=>pads[k].clear());$('notes').value='';build();save();b.dataset.c='';b.textContent='ניקוי הטופס';say('הטופס נוקה');
+});
+build();
+}
+</script>
+</body>
+</html>

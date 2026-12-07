@@ -34,6 +34,16 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mu
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:none;border-color:var(--acc);box-shadow:0 2px 0 -0.5px var(--acc)}
 .note{font-size:13px;color:var(--mute);margin:-12px 0 20px}
 </style>
+<style>
+.tabs{max-width:1000px;margin:clamp(12px,3vw,24px) auto 0;display:flex;gap:6px;padding:0 4px}
+.tabs a{flex:1;text-align:center;padding:12px 10px;border-radius:8px 8px 0 0;text-decoration:none;color:var(--mute);font-weight:600;background:light-dark(#e2e5e9,#1a1e22)}
+.tabs a[aria-current]{background:var(--paper);color:var(--ink);box-shadow:0 -2px 0 var(--acc) inset}
+.sheet{margin-top:0!important;border-radius:0 0 6px 6px!important}
+</style>
+<nav class="tabs" aria-label="בחירת טופס">
+  <a href="./merkaztech-hours-report.html" aria-current="page">דו״ח שעות חודשי</a>
+  <a href="./merkaztech-audit.html">טופס ביקורת</a>
+</nav>
 <main class="sheet" id="sheet">
   <div class="top">
     <div style="display:flex;flex-direction:column;align-items:flex-start;gap:10px"><img src="./hours-logo.png" alt="י.מ. הברקות נדלן בע״מ" class="logo"><h1>דו״ח שעות חודשי</h1></div>
