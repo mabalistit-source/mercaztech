@@ -45,18 +45,50 @@
   .score{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;} .score .sc{padding:6px 12px;border-radius:999px;background:#f4efe2;border:1px solid var(--line);font-weight:800;}
   .ans.ok{border-color:#2f6b0f;background:#e5f3d6;} .ans.no{border-color:var(--danger);background:#fde8e6;}
   .ans{margin-top:4px;padding:4px 6px;background:#fff;border-radius:6px;border:1px solid var(--line);font-size:.85rem;}
+  /* ---- עיצוב מסך פתיחה ---- */
+  :root{--bg:#f3f7fb;--line:#dbe4ee;}
+  body{background:radial-gradient(1200px 380px at 50% -120px,#dcecfa 0,transparent 70%),var(--bg);}
+  .top{background:#fff;border-bottom:1px solid var(--line);box-shadow:none;}
+  .hero{max-width:1100px;margin:0 auto;padding:28px 18px 4px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;}
+  .hero .hx{width:84px;height:84px;flex:none;}
+  .hero h2{font-size:clamp(1.6rem,4.4vw,2.5rem);line-height:1.15;}
+  .hero p{margin:6px 0 0;color:var(--muted);font-size:1.08rem;max-width:46ch;}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s;}
+  .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;}
+  .steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--b-blue);color:#fff;font:800 1rem/30px 'Rubik',sans-serif;text-align:center;}
+  .steps li:nth-child(2)::before{background:var(--b-green);} .steps li:nth-child(3)::before{background:var(--b-amber);color:var(--ink);} .steps li:nth-child(4)::before{background:var(--b-red);}
+  .panel{border-radius:20px;border:1px solid var(--line);box-shadow:0 8px 28px rgba(20,35,59,.07);}
+  .panel.lead{border-top:6px solid var(--b-blue);} .panel.alt{border-top:6px solid var(--line);}
+  .panel h2{font-size:1.25rem;}
+  input[type=text],input[type=password],select{border-color:#b9c6d6;border-radius:12px;min-height:48px;}
+  input:focus,select:focus{border-color:var(--b-blue);}
+  .btn{border-radius:12px;min-height:48px;font-weight:700;} .btn.pri{background:var(--b-blue);border-color:var(--b-blue);} .btn.pri:hover{background:#2278b8;}
+  #newBtn{width:100%;margin-top:6px;font-size:1.1rem;}
+  .code{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:.12em .3em .02em;display:inline-block;box-shadow:6px 6px 0 var(--b-amber);}
+  #qr{width:170px;height:170px;border:3px solid var(--ink);border-radius:16px;}
+  .url{background:#eef3f9;}
+  .panel>h2{padding-bottom:8px;border-bottom:1px solid var(--line);}
   [hidden]{display:none!important;}
 </style>
 </head>
 <body>
 <div class="top"><img src="ashdod-logo.png" alt="" onerror="this.remove()"><h1>כוורת הידע — קונסולת מנחה</h1><button class="btn sm" id="exitBtn" hidden>יציאה מהחדר</button></div>
 <div class="stripe"></div>
+<header class="hero" id="hero">
+  <svg class="hx" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 90 27v46L50 96 10 73V27z" fill="#f0a818" stroke="#14233b" stroke-width="5" stroke-linejoin="round"/><path d="M50 26 71 38v24L50 74 29 62V38z" fill="#fff" stroke="#14233b" stroke-width="4" stroke-linejoin="round"/></svg>
+  <div><h2>פותחים חדר משחק</h2><p>המשתתפים מצטרפים מהטלפון, כל קבוצה פותחת תאים ועונה, והמסך הגדול מציג את הכוורת.</p></div>
+</header>
 <main>
   <!-- כניסה -->
   <section class="cols" id="entry">
-    <div class="panel">
+    <div class="panel lead">
       <h2>חדר חדש</h2>
-      <p class="muted">בוחרים קוד מנחה (PIN) שרק את/ה מכיר/ה. הוא נחוץ לניהול החדר.</p>
+      <ol class="steps" style="margin:4px 0 14px">
+        <li>בחרו קוד מנחה סודי (PIN). הוא נחוץ לניהול החדר.</li>
+        <li>לחצו "יצירת חדר" וקבלו קוד וברקוד QR.</li>
+        <li>המשתתפים סורקים ומצטרפים, ומחלקים לקבוצות.</li>
+        <li>פותחים את המסך המקרן ומתחילים.</li>
+      </ol>
       <form id="newForm" novalidate>
         <label for="pin1">קוד מנחה (לפחות 6 תווים)</label>
         <input type="password" id="pin1" autocomplete="new-password" aria-describedby="err">
@@ -64,8 +96,9 @@
         <button class="btn pri" type="submit" id="newBtn">יצירת חדר</button>
       </form>
     </div>
-    <div class="panel">
+    <div class="panel alt">
       <h2>חזרה לחדר קיים</h2>
+      <p class="muted">אם החדר כבר נפתח, הזינו את הקוד שלו ואת קוד המנחה.</p>
       <form id="oldForm" novalidate>
         <label for="code2">קוד החדר</label>
         <input type="text" id="code2" maxlength="5" style="text-transform:uppercase;direction:ltr" autocomplete="off">
@@ -154,7 +187,7 @@ async function enter(code, pin){
   const a = L.admin(code, pin);
   S = await a.state();                         // זורק bad_pin אם שגוי
   A = { code, pin }; api = a; put(A);
-  $('entry').hidden = true; $('console').hidden = false; $('exitBtn').hidden = false;
+  $('entry').hidden = true; $('hero').hidden = true; $('console').hidden = false; $('exitBtn').hidden = false;
   $('roomCode').textContent = code;
   const jl = L.joinUrl(code); $('joinLink').textContent = jl; $('openProj').href = L.projectorUrl(code);
   drawQr(jl);
@@ -266,7 +299,7 @@ $('exitBtn').addEventListener('click', exit);
 function exit(){
   if(unwatch){ unwatch(); unwatch = null; }
   put(null); A = api = S = null;
-  $('console').hidden = true; $('entry').hidden = false; $('exitBtn').hidden = true;
+  $('console').hidden = true; $('entry').hidden = false; $('hero').hidden = false; $('exitBtn').hidden = true;
   $('pin1').value = $('pin2').value = '';
 }
 

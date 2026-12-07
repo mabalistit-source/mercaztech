@@ -85,7 +85,7 @@
   .in{display:flex; flex-direction:column; align-items:center; gap:calc(var(--hw)*.02); text-align:center; padding:0 6%;}
   .ticon{width:calc(var(--hw)*.22); height:calc(var(--hw)*.22); display:block;}
   .ticon svg{width:100%; height:100%; display:block;}
-  .tname{font:800 max(14px,calc(var(--hw)*.125))/1.1 'Rubik','Assistant',sans-serif;}
+  .tname{font:800 max(13px,calc(var(--hw)*.106))/1.1 'Rubik','Assistant',sans-serif;}
   .ttype{font:600 max(12px,calc(var(--hw)*.092))/1.15 'Assistant',sans-serif; color:rgba(255,255,255,.94);}
   .hexbtn:disabled{cursor:default; filter:none;}
   .hexbtn:disabled .hex{background:#dcd6c8;}
@@ -136,6 +136,11 @@
   .reward{display:none; margin:0 0 14px; padding:.55em 1em; border-radius:12px; background:#fff3d6; border:2px solid var(--b-amber); font-weight:700; font-size:calc(clamp(1rem,1.5vw,1.4rem)*var(--fit,1));}
   .reward.on{display:block;}
   .q{font:700 calc(clamp(1.35rem,2.7vw,2.7rem)*var(--fit,1))/1.5 'Assistant',sans-serif; margin:0 0 .7em;}
+  .qrow{display:flex; gap:clamp(14px,2.4vw,36px); align-items:center; margin:0 0 .7em;}
+  .qrow .q{margin:0; flex:1; min-width:0;}
+  .art{flex:none; width:calc(var(--fit,1)*clamp(150px,21vw,330px)); border-radius:16px; overflow:hidden; box-shadow:0 4px 14px rgba(29,36,51,.12);}
+  .art svg{display:block; width:100%; height:auto;}
+  @media (max-width:700px){ .qrow{flex-direction:column; align-items:stretch;} .art{width:calc(var(--fit,1)*min(60vw,240px)); align-self:center;} }
   .opts{display:flex; flex-direction:column; gap:calc(.5em*var(--fit,1));}
   .opt{display:flex; gap:.7em; align-items:flex-start; padding:.55em .9em; border:2px solid var(--line); border-radius:14px; background:#fffdf8;
        font-size:calc(clamp(1.05rem,1.75vw,1.85rem)*var(--fit,1)); line-height:1.45;}
@@ -219,7 +224,7 @@
     </div>
     <div class="card-body" id="body">
       <div class="reward" id="reward">🎁 שאלת הפתעה — פרס מחכה למי שפותר!</div>
-      <p class="q" id="qtext"></p>
+      <div class="qrow"><div class="art" id="art" hidden></div><p class="q" id="qtext"></p></div>
       <div class="opts" id="opts"></div>
       <div class="hint" id="hint"></div>
       <div class="timesup" id="timesup" role="status">⏰ הזמן נגמר!</div>
@@ -243,6 +248,7 @@
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 
 <script src="hive-data.js"></script>
+<script src="hive-art.js"></script>
 <script>
 /* ===== ניסוח הודעת הברכה — אפשר לערוך כאן ===== */
 const WELCOME = {
@@ -336,6 +342,7 @@ function openQuestion(i){
   $('mTrack').textContent = TRACKS[c.track].name;
   $('mType').textContent = TYPES[c.type].name;
   $('qtext').textContent = c.q;
+  const art = $('art'), A = ART['c' + i]; art.hidden = !A; art.innerHTML = A ? A.svg : ''; if(A) art.setAttribute('role','img'), art.setAttribute('aria-label', A.alt);
   $('reward').classList.toggle('on', !!c.reward);
   const o = $('opts'); o.textContent = '';
   (c.options || []).forEach((t,k) => {

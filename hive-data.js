@@ -3,13 +3,13 @@
 const TRACKS = {
   electricity:{ name:'הנדסת חשמל ואלקטרוניקה', short:'חשמל' },
   machines:   { name:'הנדסת מכונות',            short:'מכונות' },
-  biotech:    { name:'ביוטכנולוגיה',             short:'ביוטק' }
+  biotech:    { name:'ביוטכנולוגיה',             short:'ביוטכנולוגיה' }
 };
 const TYPES = {
-  knowledge:{ name:'שאלת ידע',    seconds:45 },
-  logic:    { name:'שאלת היגיון', seconds:60 },
-  task:     { name:'שאלת משימה', seconds:180 },
-  surprise: { name:'שאלת הפתעה', seconds:60 }
+  knowledge:{ name:'שאלת ידע',    seconds:60 },
+  logic:    { name:'שאלת היגיון', seconds:90 },
+  task:     { name:'שאלת משימה', seconds:240 },
+  surprise: { name:'שאלת הפתעה', seconds:90 }
 };
 const CELLS = [
  {
