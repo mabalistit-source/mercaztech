@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דו״ח שעות חודשי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, quiet, a printed office form — black on white, perfect table
+   IDEA: the paper monthly hours sheet, made live
+   PICTURE: the form itself, top of page, one calm column then the day table
+   COLOUR/TYPE: white paper, ink #14181d, one blue accent for focus/totals; Heebo
+   LAYOUT: header fields grid, 31-row table, manager sign-off block, notes */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#0f1215);--paper:light-dark(#fff,#181c20);--ink:light-dark(#14181d,#e8eaed);--mute:light-dark(#5d6670,#9aa3ad);--line:light-dark(#c9ced4,#353b42);--soft:light-dark(#f5f6f8,#1f2429);--acc:light-dark(#1f4fd1,#7ea2ff);--we:light-dark(#f2f4f7,#14171b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;overflow-x:clip}
+input,select,textarea,button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sheet{max-width:1000px;margin:clamp(12px,3vw,32px) auto;background:var(--paper);padding:clamp(18px,4vw,44px);border-radius:6px;box-shadow:0 1px 2px #0002,0 8px 30px #0001}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:20px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0;font-weight:800}
+.per{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 18px;margin-bottom:22px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);font-weight:500}
+.f input,.per select,.per input,textarea{border:0;border-bottom:1.5px solid var(--line);background:transparent;padding:8px 2px;font-size:16px;color:var(--ink);min-height:44px;border-radius:0}
+.per select,.per input{border:1.5px solid var(--line);border-radius:6px;padding:6px 10px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:none;border-color:var(--acc);box-shadow:0 2px 0 -0.5px var(--acc)}
+.note{font-size:13px;color:var(--mute);margin:-12px 0 20px}
+</style>
+<main class="sheet" id="sheet">
+  <div class="top">
+    <h1>דו״ח שעות חודשי</h1>
+    <div class="per">
+      <label for="month" style="font-size:14px;color:var(--mute)">לחודש</label>
+      <select id="month"></select>
+      <input id="year" type="number" min="2020" max="2040" style="width:96px" aria-label="שנה">
+    </div>
+  </div>
+
+  <div class="grid">
+    <label class="f">שם העובד/ת<input id="name" autocomplete="name"></label>
+    <label class="f">ת.ז.<input id="tz" inputmode="numeric" maxlength="9"></label>
+    <label class="f">שם המוסד<input id="inst" value="מרכז טכנולוגי"></label>
+    <label class="f">שם הקבלן המבצע<input id="contr"></label>
+  </div>
+  <p class="note">על טופס זה ניתן לדווח על מוסד אחד בלבד. השעות מחושבות אוטומטית לפי ״משעה״ ו״עד שעה״.</p>
+
+<style>
+.scroll{overflow-x:auto;border:1.5px solid var(--ink);border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+th{background:var(--soft);font-weight:700;font-size:14px;padding:9px 6px;border-bottom:1.5px solid var(--ink);text-align:center;white-space:nowrap}
+td{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);padding:0;text-align:center;height:40px}
+td:first-child{border-inline-start:0}
+tr.we td{background:var(--we)}
+.d{font-weight:700;width:48px;font-variant-numeric:tabular-nums}
+.wd{color:var(--mute);font-size:13px;width:44px}
+td input{width:100%;border:0;background:transparent;height:40px;padding:0 6px;text-align:center;font-size:15px}
+td input[type=time]{min-width:96px}
+td input:focus{background:light-dark(#eef3ff,#1d2640);box-shadow:none}
+.sum{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;width:84px}
+.sum.err{color:#c62828}
+td input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);cursor:pointer}
+tfoot td{background:var(--soft);font-weight:800;border-top:1.5px solid var(--ink);height:48px;font-size:17px}
+#total{color:var(--acc)}
+</style>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>תאריך</th><th>יום</th><th>משעה</th><th>עד שעה</th><th>סה״כ שעות</th><th>חתימה</th><th>הערות</th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><td colspan="4" style="text-align:start;padding-inline:14px">סה״כ שעות בחודש</td><td id="total">0:00</td><td colspan="2" id="days" style="font-weight:500;font-size:14px;color:var(--mute)"></td></tr></tfoot>
+    </table>
+  </div>
+
+<style>
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:26px;padding-top:18px;border-top:2px solid var(--ink)}
+.pad{position:relative;border:1.5px dashed var(--line);border-radius:6px;height:120px;background:var(--soft);touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.pad span{position:absolute;inset:auto 10px 8px auto;font-size:13px;color:var(--mute);pointer-events:none}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:10px;min-height:90px;resize:vertical}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+button{min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:500}
+button.p{background:var(--ink);color:var(--paper)}
+.sm{min-height:34px;padding:0 12px;font-size:13px;border-color:var(--line);margin-top:6px}
+#msg{align-self:center;font-size:14px;color:var(--mute)}
+@media print{body{background:#fff}.sheet{box-shadow:none;margin:0;max-width:none;padding:0}.bar,.sm,.pad span,.note{display:none}.scroll{overflow:visible}table{min-width:0;font-size:11px}td,td input{height:22px;font-size:11px}}
+</style>
+  <section class="sign">
+    <label class="f">שם מנהל/ת המוסד<input id="mgr"></label>
+    <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);font-weight:500">חתימה וחותמת
+      <div class="pad"><canvas id="pad"></canvas><span>חתמו כאן באצבע או בעכבר</span></div>
+      <button class="sm" id="clr" type="button">ניקוי חתימה</button>
+    </div>
+  </section>
+  <label class="f" style="margin-top:18px">הערות (ימי מחלה, חופשה, טיב העבודה וכו׳)<textarea id="notes"></textarea></label>
+
+  <div class="bar">
+    <button class="p" id="pdf" type="button">הורדת PDF</button>
+    <button class="p" id="xls" type="button">הורדת Excel</button>
+    <button id="copy" type="button">העתקת הדו״ח כטקסט</button>
+    <button id="fillw" type="button">מילוי שעות קבועות לימי חול</button>
+    <button id="reset" type="button">ניקוי הטופס</button>
+    <span id="msg" role="status"></span>
+  </div>
+</main>
+
+<div id="pv" aria-hidden="true" style="position:fixed;top:0;left:-10000px;width:794px;background:#fff;color:#000;font:13px/1.35 Heebo,Arial,sans-serif;direction:rtl;padding:36px 40px"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const MON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const KEY='hours-report-v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+const now=new Date();
+$('month').innerHTML=MON.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+$('month').value=st.month??now.getMonth();
+$('year').value=st.year??now.getFullYear();
+const fields=['name','tz','inst','contr','mgr','notes'];
+fields.forEach(f=>{if(st[f]!=null)$(f).value=st[f]});
+st.rows=st.rows||{};
+
+const mins=(a,b)=>{if(!a||!b)return null;const[h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);let d=(h2*60+m2)-(h1*60+m1);if(d<0)d+=1440;return d};
+const fmt=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const rkey=()=>$('year').value+'-'+$('month').value;
+
+function build(){
+  const y=+$('year').value,mo=+$('month').value,n=new Date(y,mo+1,0).getDate();
+  const data=st.rows[rkey()]||{};
+  let h='';
+  for(let d=1;d<=n;d++){
+    const w=new Date(y,mo,d).getDay(),r=data[d]||{};
+    h+=`<tr class="${w>=5?'we':''}" data-d="${d}"><td class="d">${d}</td><td class="wd">${WD[w]}</td>
+    <td><input type="time" data-k="f" aria-label="משעה ${d}"></td><td><input type="time" data-k="t" aria-label="עד שעה ${d}"></td>
+    <td class="sum"></td><td><input type="checkbox" data-k="s" aria-label="חתימה ${d}"></td><td><input data-k="n" aria-label="הערות ${d}"></td></tr>`;
+  }
+  $('rows').innerHTML=h;
+  for(const tr of $('rows').rows){const r=data[tr.dataset.d]||{};tr.querySelector('[data-k=f]').value=r.f||'';tr.querySelector('[data-k=t]').value=r.t||'';tr.querySelector('[data-k=s]').checked=!!r.s;tr.querySelector('[data-k=n]').value=r.n||''}
+  calc();
+}
+function calc(){
+  let tot=0,days=0;
+  for(const tr of $('rows').rows){
+    const f=tr.querySelector('[data-k=f]').value,t=tr.querySelector('[data-k=t]').value,c=tr.cells[4];
+    const m=mins(f,t);
+    c.classList.toggle('err',(f&&!t)||(!f&&t));
+    c.textContent=m==null?((f||t)?'—':''):fmt(m);
+    if(m){tot+=m;days++}
+  }
+  $('total').textContent=fmt(tot)+' ('+(tot/60).toFixed(2)+')';
+  $('days').textContent=days?days+' ימי עבודה':'';
+}
+function save(){
+  const y=$('year').value,mo=$('month').value;
+  st.month=mo;st.year=y;fields.forEach(f=>st[f]=$(f).value);
+  const data={};
+  for(const tr of $('rows').rows){const r={f:tr.querySelector('[data-k=f]').value,t:tr.querySelector('[data-k=t]').value,s:tr.querySelector('[data-k=s]').checked,n:tr.querySelector('[data-k=n]').value};if(r.f||r.t||r.s||r.n)data[tr.dataset.d]=r}
+  st.rows[rkey()]=data;
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+}
+$('rows').addEventListener('input',()=>{calc();save()});
+$('rows').addEventListener('change',()=>{calc();save()});
+fields.forEach(f=>$(f).addEventListener('input',save));
+$('month').addEventListener('change',()=>{build();save()});
+$('year').addEventListener('change',()=>{build();save()});
+
+const say=t=>{$('msg').textContent=t;setTimeout(()=>{if($('msg').textContent===t)$('msg').textContent=''},3000)};
+$('fillw').addEventListener('click',()=>{
+  const f='08:00',t='16:00';
+  for(const tr of $('rows').rows){if(tr.classList.contains('we'))continue;const a=tr.querySelector('[data-k=f]'),b=tr.querySelector('[data-k=t]');if(!a.value&&!b.value){a.value=f;b.value=t}}
+  calc();save();say('מולאו 08:00–16:00 בימי א׳–ה׳ הריקים — אפשר לשנות כל שורה');
+});
+$('reset').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='ללחוץ שוב לאישור';setTimeout(()=>{b.dataset.c='';b.textContent='ניקוי הטופס'},3000);return}
+  st.rows[rkey()]={};['mgr','notes'].forEach(f=>$(f).value='');clearPad();build();save();b.dataset.c='';b.textContent='ניקוי הטופס';say('הטבלה נוקתה');
+});
+$('copy').addEventListener('click',async()=>{
+  const L=[`דו״ח שעות לחודש ${MON[$('month').value]} ${$('year').value}`,`שם העובד/ת: ${$('name').value}   ת.ז.: ${$('tz').value}`,`שם המוסד: ${$('inst').value}   קבלן מבצע: ${$('contr').value}`,'','תאריך | יום | משעה | עד שעה | סה״כ | חתימה | הערות'];
+  for(const tr of $('rows').rows){const f=tr.querySelector('[data-k=f]').value,t=tr.querySelector('[data-k=t]').value,n=tr.querySelector('[data-k=n]').value,s=tr.querySelector('[data-k=s]').checked;if(f||t||n||s)L.push(`${tr.cells[0].textContent} | ${tr.cells[1].textContent} | ${f} | ${t} | ${tr.cells[4].textContent} | ${s?'✓':''} | ${n}`)}
+  L.push('',`סה״כ שעות: ${$('total').textContent}`,`מנהל/ת המוסד: ${$('mgr').value}`);
+  if($('notes').value)L.push(`הערות: ${$('notes').value}`);
+  try{await navigator.clipboard.writeText(L.join('\n'));say('הדו״ח הועתק')}catch(e){say('ההעתקה נחסמה בדפדפן')}
+});
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function collect(){
+  const rows=[...$('rows').rows].map(tr=>({d:tr.cells[0].textContent,w:tr.cells[1].textContent,f:tr.querySelector('[data-k=f]').value,t:tr.querySelector('[data-k=t]').value,sum:tr.cells[4].textContent,s:tr.querySelector('[data-k=s]').checked,n:tr.querySelector('[data-k=n]').value,we:tr.classList.contains('we')}));
+  return {mon:MON[$('month').value],year:$('year').value,name:$('name').value,tz:$('tz').value,inst:$('inst').value,contr:$('contr').value,mgr:$('mgr').value,notes:$('notes').value,total:$('total').textContent,days:$('days').textContent,rows};
+}
+const fname=(D,ext)=>`דוח-שעות-${D.mon}-${D.year}${D.name?'-'+D.name.replace(/[^\p{L}\p{N} _-]/gu,'').trim():''}.${ext}`;
+const cell='border:1px solid #444;padding:3px 5px;text-align:center';
+async function dlPDF(){
+  if(!window.jspdf||!window.html2canvas){say('ספריית ה-PDF לא נטענה — בדקו חיבור לאינטרנט');return}
+  say('מכין PDF…');
+  const D=collect(),pv=$('pv');
+  pv.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px"><b style="font-size:22px">דו״ח שעות חודשי</b><span style="font-size:15px">לחודש: <b>${esc(D.mon)} ${esc(D.year)}</b></span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-bottom:10px;font-size:13px">
+  <div>שם העובד/ת: <b>${esc(D.name)}</b></div><div>ת.ז.: <b>${esc(D.tz)}</b></div>
+  <div>שם המוסד: <b>${esc(D.inst)}</b></div><div>שם הקבלן המבצע: <b>${esc(D.contr)}</b></div></div>
+  <table style="width:100%;border-collapse:collapse;font-size:11.5px"><thead><tr style="background:#eee">${['תאריך','יום','משעה','עד שעה','סה״כ שעות','חתימה','הערות'].map(h=>`<th style="${cell}">${h}</th>`).join('')}</tr></thead>
+  <tbody>${D.rows.map(r=>`<tr style="${r.we?'background:#f3f3f3':''}"><td style="${cell}">${r.d}</td><td style="${cell}">${r.w}</td><td style="${cell}">${esc(r.f)}</td><td style="${cell}">${esc(r.t)}</td><td style="${cell};font-weight:700">${esc(r.sum)}</td><td style="${cell}">${r.s?'✓':''}</td><td style="${cell};text-align:right;width:34%">${esc(r.n)}</td></tr>`).join('')}</tbody>
+  <tfoot><tr style="background:#eee;font-weight:800"><td colspan="4" style="${cell};text-align:right">סה״כ שעות בחודש</td><td style="${cell}">${esc(D.total)}</td><td colspan="2" style="${cell}">${esc(D.days)}</td></tr></tfoot></table>
+  <div style="display:flex;gap:30px;margin-top:16px;align-items:flex-end"><div style="flex:1">מנהל/ת המוסד: <b>${esc(D.mgr)}</b></div>
+  <div style="flex:1">חתימה וחותמת:<div style="border-bottom:1px solid #000;height:64px">${img?`<img src="${img}" style="height:62px">`:''}</div></div></div>
+  ${D.notes?`<div style="margin-top:12px;white-space:pre-wrap">הערות: ${esc(D.notes)}</div>`:''}`;
+  try{
+    const c=await html2canvas(pv,{scale:2,backgroundColor:'#fff'});
+    const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});
+    const W=210,H=297,w=W,h=c.height*w/c.width,fit=h>H?H/h:1;
+    pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',(W-w*fit)/2,0,w*fit,h*fit);
+    pdf.save(fname(D,'pdf'));say('ה-PDF ירד');
+  }catch(e){say('יצירת ה-PDF נכשלה')}
+  pv.innerHTML='';
+}
+function dlXLS(){
+  if(!window.XLSX){say('ספריית ה-Excel לא נטענה — בדקו חיבור לאינטרנט');return}
+  const D=collect();
+  const A=[['דו״ח שעות חודשי','','','','','',''],['לחודש',D.mon+' '+D.year,'','','','',''],['שם העובד/ת',D.name,'','ת.ז.',D.tz,'',''],['שם המוסד',D.inst,'','שם הקבלן המבצע',D.contr,'',''],[],
+    ['תאריך','יום','משעה','עד שעה','סה״כ שעות','חתימה','הערות']];
+  const first=A.length+1;
+  D.rows.forEach(r=>{const m=mins(r.f,r.t);A.push([+r.d,r.w,r.f,r.t,m?+(m/60).toFixed(2):'',r.s?'✓':'',r.n])});
+  const last=A.length;
+  A.push(['סה״כ שעות בחודש','','','',null,D.days,'']);
+  A.push([],['מנהל/ת המוסד',D.mgr,'','חתימה וחותמת','','',''],['הערות',D.notes,'','','','','']);
+  const ws=XLSX.utils.aoa_to_sheet(A);
+  ws['E'+(last+1)]={t:'n',f:`SUM(E${first}:E${last})`,v:D.rows.reduce((s,r)=>s+(mins(r.f,r.t)||0),0)/60};
+  ws['!cols']=[{wch:16},{wch:14},{wch:9},{wch:16},{wch:12},{wch:9},{wch:36}];
+  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:6}},{s:{r:last,c:0},e:{r:last,c:3}}];
+  const wb=XLSX.utils.book_new();
+  wb.Workbook={Views:[{RTL:true}]};
+  XLSX.utils.book_append_sheet(wb,ws,'דוח שעות');
+  try{XLSX.writeFile(wb,fname(D,'xlsx'));say('קובץ ה-Excel ירד')}catch(e){say('ההורדה נחסמה בדפדפן')}
+}
+$('pdf').addEventListener('click',dlPDF);
+$('xls').addEventListener('click',dlXLS);
+
+const cv=$('pad'),cx=cv.getContext('2d');let drawing=false,img=null;
+function sizePad(){const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;const old=img;cv.width=r.width*dp;cv.height=r.height*dp;cx.scale(dp,dp);cx.lineWidth=2;cx.lineCap='round';cx.strokeStyle='#1f4fd1';if(old){const i=new Image();i.onload=()=>cx.drawImage(i,0,0,r.width,r.height);i.src=old}}
+function clearPad(){cx.clearRect(0,0,cv.width,cv.height);img=null;try{delete st.sig;localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);cx.beginPath();cx.moveTo(...pos(e))});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;cx.lineTo(...pos(e));cx.stroke()});
+const end=()=>{if(!drawing)return;drawing=false;img=cv.toDataURL();st.sig=img;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointerleave',end);
+$('clr').addEventListener('click',clearPad);
+img=st.sig||null;
+const ro=new ResizeObserver(sizePad);ro.observe(cv);
+
+build();
+}
+</script>
+</body>
+</html>
