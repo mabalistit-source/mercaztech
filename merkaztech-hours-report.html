@@ -88,6 +88,8 @@ button{min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(-
 button.p{background:var(--ink);color:var(--paper)}
 .sm{min-height:34px;padding:0 12px;font-size:13px;border-color:var(--line);margin-top:6px}
 #msg{align-self:center;font-size:14px;color:var(--mute)}
+.send{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+#sent{font-size:14px;color:var(--acc);margin:10px 0 0;font-weight:500}
 @media print{body{background:#fff}.sheet{box-shadow:none;margin:0;max-width:none;padding:0}.bar,.sm,.pad span,.note{display:none}.scroll{overflow:visible}table{min-width:0;font-size:11px}td,td input{height:22px;font-size:11px}}
 </style>
   <section class="sign">
@@ -100,19 +102,21 @@ button.p{background:var(--ink);color:var(--paper)}
   <label class="f" style="margin-top:18px">הערות (ימי מחלה, חופשה, טיב העבודה וכו׳)<textarea id="notes"></textarea></label>
 
   <div class="bar">
-    <button class="p" id="pdf" type="button">הורדת PDF</button>
-    <button class="p" id="xls" type="button">הורדת Excel</button>
+    <button class="p send" id="send" type="button">שליחה למנהלת</button>
+    <button id="pdf" type="button">הורדת PDF</button>
+    <button id="xls" type="button">הורדת Excel</button>
     <button id="copy" type="button">העתקת הדו״ח כטקסט</button>
     <button id="fillw" type="button">מילוי שעות קבועות לימי חול</button>
     <button id="reset" type="button">ניקוי הטופס</button>
     <span id="msg" role="status"></span>
   </div>
+  <p id="sent"></p>
 </main>
 
-<div id="pv" aria-hidden="true" style="position:fixed;top:0;left:-10000px;width:794px;background:#fff;color:#000;font:13px/1.35 Heebo,Arial,sans-serif;direction:rtl;padding:36px 40px"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="./merkaztech-hours-export.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -170,8 +174,8 @@ function save(){
 $('rows').addEventListener('input',()=>{calc();save()});
 $('rows').addEventListener('change',()=>{calc();save()});
 fields.forEach(f=>$(f).addEventListener('input',save));
-$('month').addEventListener('change',()=>{build();save()});
-$('year').addEventListener('change',()=>{build();save()});
+$('month').addEventListener('change',()=>{build();save();showSent()});
+$('year').addEventListener('change',()=>{build();save();showSent()});
 
 const say=t=>{$('msg').textContent=t;setTimeout(()=>{if($('msg').textContent===t)$('msg').textContent=''},3000)};
 $('fillw').addEventListener('click',()=>{
@@ -192,57 +196,31 @@ $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(L.join('\n'));say('הדו״ח הועתק')}catch(e){say('ההעתקה נחסמה בדפדפן')}
 });
 
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function collect(){
   const rows=[...$('rows').rows].map(tr=>({d:tr.cells[0].textContent,w:tr.cells[1].textContent,f:tr.querySelector('[data-k=f]').value,t:tr.querySelector('[data-k=t]').value,sum:tr.cells[4].textContent,s:tr.querySelector('[data-k=s]').checked,n:tr.querySelector('[data-k=n]').value,we:tr.classList.contains('we')}));
   return {mon:MON[$('month').value],year:$('year').value,name:$('name').value,tz:$('tz').value,inst:$('inst').value,contr:$('contr').value,mgr:$('mgr').value,notes:$('notes').value,total:$('total').textContent,days:$('days').textContent,rows};
 }
-const fname=(D,ext)=>`דוח-שעות-${D.mon}-${D.year}${D.name?'-'+D.name.replace(/[^\p{L}\p{N} _-]/gu,'').trim():''}.${ext}`;
-const cell='border:1px solid #444;padding:3px 5px;text-align:center';
-async function dlPDF(){
-  if(!window.jspdf||!window.html2canvas){say('ספריית ה-PDF לא נטענה — בדקו חיבור לאינטרנט');return}
-  say('מכין PDF…');
-  const D=collect(),pv=$('pv');
-  pv.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px"><b style="font-size:22px">דו״ח שעות חודשי</b><span style="font-size:15px">לחודש: <b>${esc(D.mon)} ${esc(D.year)}</b></span></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-bottom:10px;font-size:13px">
-  <div>שם העובד/ת: <b>${esc(D.name)}</b></div><div>ת.ז.: <b>${esc(D.tz)}</b></div>
-  <div>שם המוסד: <b>${esc(D.inst)}</b></div><div>שם הקבלן המבצע: <b>${esc(D.contr)}</b></div></div>
-  <table style="width:100%;border-collapse:collapse;font-size:11.5px"><thead><tr style="background:#eee">${['תאריך','יום','משעה','עד שעה','סה״כ שעות','חתימה','הערות'].map(h=>`<th style="${cell}">${h}</th>`).join('')}</tr></thead>
-  <tbody>${D.rows.map(r=>`<tr style="${r.we?'background:#f3f3f3':''}"><td style="${cell}">${r.d}</td><td style="${cell}">${r.w}</td><td style="${cell}">${esc(r.f)}</td><td style="${cell}">${esc(r.t)}</td><td style="${cell};font-weight:700">${esc(r.sum)}</td><td style="${cell}">${r.s?'✓':''}</td><td style="${cell};text-align:right;width:34%">${esc(r.n)}</td></tr>`).join('')}</tbody>
-  <tfoot><tr style="background:#eee;font-weight:800"><td colspan="4" style="${cell};text-align:right">סה״כ שעות בחודש</td><td style="${cell}">${esc(D.total)}</td><td colspan="2" style="${cell}">${esc(D.days)}</td></tr></tfoot></table>
-  <div style="display:flex;gap:30px;margin-top:16px;align-items:flex-end"><div style="flex:1">מנהל/ת המוסד: <b>${esc(D.mgr)}</b></div>
-  <div style="flex:1">חתימה וחותמת:<div style="border-bottom:1px solid #000;height:64px">${img?`<img src="${img}" style="height:62px">`:''}</div></div></div>
-  ${D.notes?`<div style="margin-top:12px;white-space:pre-wrap">הערות: ${esc(D.notes)}</div>`:''}`;
+$('pdf').addEventListener('click',async()=>{say('מכין PDF…');try{await HoursExport.pdf(collect(),img);say('ה-PDF ירד')}catch(e){say(e.message||'יצירת ה-PDF נכשלה')}});
+$('xls').addEventListener('click',()=>{try{HoursExport.xls(collect());say('קובץ ה-Excel ירד')}catch(e){say(e.message||'ההורדה נכשלה')}});
+$('send').addEventListener('click',async e=>{
+  const b=e.currentTarget,D=collect();
+  if(!D.name.trim()){say('צריך למלא שם עובד/ת לפני השליחה');$('name').focus();return}
+  const filled=D.rows.filter(r=>r.f||r.t||r.s||r.n);
+  if(!filled.length){say('הטבלה ריקה — אין מה לשלוח');return}
+  if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='ללחוץ שוב לאישור השליחה';setTimeout(()=>{b.dataset.c='';b.textContent='שליחה למנהלת'},4000);return}
+  b.dataset.c='';b.disabled=true;b.textContent='שולח…';
   try{
-    const c=await html2canvas(pv,{scale:2,backgroundColor:'#fff'});
-    const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});
-    const W=210,H=297,w=W,h=c.height*w/c.width,fit=h>H?H/h:1;
-    pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',(W-w*fit)/2,0,w*fit,h*fit);
-    pdf.save(fname(D,'pdf'));say('ה-PDF ירד');
-  }catch(e){say('יצירת ה-PDF נכשלה')}
-  pv.innerHTML='';
-}
-function dlXLS(){
-  if(!window.XLSX){say('ספריית ה-Excel לא נטענה — בדקו חיבור לאינטרנט');return}
-  const D=collect();
-  const A=[['דו״ח שעות חודשי','','','','','',''],['לחודש',D.mon+' '+D.year,'','','','',''],['שם העובד/ת',D.name,'','ת.ז.',D.tz,'',''],['שם המוסד',D.inst,'','שם הקבלן המבצע',D.contr,'',''],[],
-    ['תאריך','יום','משעה','עד שעה','סה״כ שעות','חתימה','הערות']];
-  const first=A.length+1;
-  D.rows.forEach(r=>{const m=mins(r.f,r.t);A.push([+r.d,r.w,r.f,r.t,m?+(m/60).toFixed(2):'',r.s?'✓':'',r.n])});
-  const last=A.length;
-  A.push(['סה״כ שעות בחודש','','','',null,D.days,'']);
-  A.push([],['מנהל/ת המוסד',D.mgr,'','חתימה וחותמת','','',''],['הערות',D.notes,'','','','','']);
-  const ws=XLSX.utils.aoa_to_sheet(A);
-  ws['E'+(last+1)]={t:'n',f:`SUM(E${first}:E${last})`,v:D.rows.reduce((s,r)=>s+(mins(r.f,r.t)||0),0)/60};
-  ws['!cols']=[{wch:16},{wch:14},{wch:9},{wch:16},{wch:12},{wch:9},{wch:36}];
-  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:6}},{s:{r:last,c:0},e:{r:last,c:3}}];
-  const wb=XLSX.utils.book_new();
-  wb.Workbook={Views:[{RTL:true}]};
-  XLSX.utils.book_append_sheet(wb,ws,'דוח שעות');
-  try{XLSX.writeFile(wb,fname(D,'xlsx'));say('קובץ ה-Excel ירד')}catch(e){say('ההורדה נחסמה בדפדפן')}
-}
-$('pdf').addEventListener('click',dlPDF);
-$('xls').addEventListener('click',dlXLS);
+    const {loadSupabase}=await import('./merkaztech-supabase.js');
+    const {client}=await loadSupabase();
+    const totalMin=D.rows.reduce((s,r)=>s+(mins(r.f,r.t)||0),0);
+    const {error}=await client.rpc('submit_hours_report',{p_name:D.name,p_tz:D.tz,p_institution:D.inst,p_contractor:D.contr,p_month:+$('month').value+1,p_year:+D.year,p_total_minutes:totalMin,p_work_days:D.rows.filter(r=>mins(r.f,r.t)).length,p_rows:D.rows,p_manager:D.mgr,p_notes:D.notes,p_signature:img||''});
+    if(error)throw error;
+    st.sent=st.sent||{};st.sent[rkey()]=new Date().toLocaleString('he-IL');try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}
+    showSent();say('הדו״ח נשלח למנהלת ✓');
+  }catch(err){say('השליחה נכשלה: '+(err.message||'בדקו חיבור לאינטרנט'))}
+  b.disabled=false;b.textContent='שליחה למנהלת';
+});
+function showSent(){const s=st.sent&&st.sent[rkey()];$('sent').textContent=s?'נשלח למנהלת ב-'+s+'. אפשר לתקן ולשלוח שוב — המנהלת תראה את הגרסה האחרונה.':''}
 
 const cv=$('pad'),cx=cv.getContext('2d');let drawing=false,img=null;
 function sizePad(){const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;const old=img;cv.width=r.width*dp;cv.height=r.height*dp;cx.scale(dp,dp);cx.lineWidth=2;cx.lineCap='round';cx.strokeStyle='#1f4fd1';if(old){const i=new Image();i.onload=()=>cx.drawImage(i,0,0,r.width,r.height);i.src=old}}
@@ -256,7 +234,7 @@ $('clr').addEventListener('click',clearPad);
 img=st.sig||null;
 const ro=new ResizeObserver(sizePad);ro.observe(cv);
 
-build();
+build();showSent();
 }
 </script>
 </body>

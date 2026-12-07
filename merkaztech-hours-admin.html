@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>דוחות שעות — ניהול</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal office tool, quiet; IDEA: the manager's binder of monthly sheets
+   PICTURE: the list of submitted reports is the page; LAYOUT: bar of filters, totals strip, table, side view
+   COLOUR/TYPE: same paper/ink/blue as the employee form; Heebo */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#0f1215);--paper:light-dark(#fff,#181c20);--ink:light-dark(#14181d,#e8eaed);--mute:light-dark(#5d6670,#9aa3ad);--line:light-dark(#c9ced4,#353b42);--soft:light-dark(#f5f6f8,#1f2429);--acc:light-dark(#1f4fd1,#7ea2ff);--red:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;overflow-x:clip}
+input,select,textarea,button{font:inherit;color:inherit}
+.sheet{max-width:1100px;margin:clamp(12px,3vw,32px) auto;background:var(--paper);padding:clamp(18px,4vw,40px);border-radius:6px;box-shadow:0 1px 2px #0002,0 8px 30px #0001}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0;font-weight:800}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:500}
+button.p{background:var(--ink);color:var(--paper)}
+button.sm{min-height:34px;padding:0 10px;font-size:13px;border-color:var(--line)}
+button.del{color:var(--red);border-color:var(--line)}
+input,select{border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px;background:transparent;font-size:16px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.hidden{display:none!important}
+.msg{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="sheet">
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:20px}
+.login{max-width:380px;display:flex;flex-direction:column;gap:12px;margin:10px 0 20px}
+.login label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);font-weight:500}
+</style>
+  <div class="top">
+    <h1>דוחות שעות — ניהול</h1>
+    <span class="msg" id="who"></span>
+  </div>
+
+  <form class="login hidden" id="login">
+    <p style="margin:0">כניסה למנהלת בלבד. משתמשים בפרטי ההתחברות של מערכות המרכז הטכנולוגי.</p>
+    <label>דוא״ל<input id="email" type="email" autocomplete="username" required></label>
+    <label>סיסמה<input id="pass" type="password" autocomplete="current-password" required></label>
+    <button class="p" type="submit">כניסה</button>
+    <span class="msg" id="lmsg" role="status"></span>
+  </form>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.filters label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;padding:14px 18px;background:var(--soft);border-radius:6px;margin-bottom:16px}
+.stats b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto;border:1.5px solid var(--ink);border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--soft);font-size:14px;padding:9px 8px;border-bottom:1.5px solid var(--ink);text-align:start;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:middle}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.old td{color:var(--mute)}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:1px 8px;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+@media(max-width:700px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+  <section id="app" class="hidden">
+    <div class="filters">
+      <label>חודש<select id="month"></select></label>
+      <label>שנה<input id="year" type="number" min="2020" max="2040" style="width:100px"></label>
+      <input id="q" type="search" placeholder="חיפוש לפי שם או ת.ז." style="flex:1 1 200px">
+      <label><input type="checkbox" id="showOld" style="min-height:0;width:20px;height:20px"> להציג גרסאות קודמות</label>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <button class="p" id="allXls" type="button">ייצוא כל הדוחות של החודש ל-Excel</button>
+      <button id="refresh" type="button">רענון</button>
+      <button id="out" type="button">התנתקות</button>
+      <span class="msg" id="msg" role="status" style="align-self:center"></span>
+    </div>
+    <div class="scroll">
+      <table class="stack"><thead><tr><th>שם העובד/ת</th><th>ת.ז.</th><th>מוסד</th><th>סה״כ שעות</th><th>ימי עבודה</th><th>נשלח</th><th>פעולות</th></tr></thead>
+      <tbody id="list"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<style>
+dialog{border:0;border-radius:8px;padding:0;width:min(900px,96vw);max-height:92vh;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#0008}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;border-bottom:1.5px solid var(--ink);position:sticky;top:0;background:var(--paper)}
+.db{padding:18px 20px;overflow:auto}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px 20px;margin-bottom:14px;font-size:15px}
+.meta span{color:var(--mute);font-size:13px;display:block}
+.dt{width:100%;border-collapse:collapse;font-size:14px}
+.dt th,.dt td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+.dt tr.we td{background:var(--soft)}
+.sig{background:#fff;border:1px solid var(--line);border-radius:6px;max-height:100px;max-width:100%}
+</style>
+<dialog id="dlg">
+  <div class="dh"><b id="dTitle"></b><div class="acts"><button class="sm" id="dPdf" type="button">PDF</button><button class="sm" id="dXls" type="button">Excel</button><button class="sm" id="dClose" type="button">סגירה</button></div></div>
+  <div class="db" id="dBody"></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="./merkaztech-hours-export.js"></script>
+<script type="module">
+import { isConfigured, loadSupabase } from './merkaztech-supabase.js';
+const $ = id => document.getElementById(id);
+const { esc, fmt } = window.HoursExport;
+const MON = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const say = t => { $('msg').textContent = t; setTimeout(() => { if ($('msg').textContent === t) $('msg').textContent = ''; }, 4000); };
+const hrs = m => (m / 60).toFixed(2).replace(/\.00$/, '');
+let client, reports = [];
+
+const now = new Date();
+$('month').innerHTML = MON.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+$('month').value = now.getMonth() + 1; $('year').value = now.getFullYear();
+
+const toD = r => ({ mon: MON[r.month - 1], year: r.year, name: r.employee_name, tz: r.tz || '', inst: r.institution || '', contr: r.contractor || '', mgr: r.manager_name || '', notes: r.notes || '',
+  total: fmt(r.total_minutes) + ' (' + (r.total_minutes / 60).toFixed(2) + ')', days: r.work_days ? r.work_days + ' ימי עבודה' : '', rows: Array.isArray(r.rows) ? r.rows : [] });
+const keyOf = r => (r.tz || '').trim() || r.employee_name.trim().toLowerCase();
+
+async function load() {
+  $('list').innerHTML = `<tr><td colspan="7" class="empty">טוען…</td></tr>`;
+  const { data, error } = await client.from('hours_reports')
+    .select('id,employee_name,tz,institution,contractor,month,year,total_minutes,work_days,rows,manager_name,notes,submitted_at')
+    .eq('year', +$('year').value).eq('month', +$('month').value).order('submitted_at', { ascending: false });
+  if (error) { $('list').innerHTML = `<tr><td colspan="7" class="empty">שגיאה בטעינה: ${esc(error.message)}</td></tr>`; return; }
+  const seen = new Set();
+  reports = data.map(r => { const k = keyOf(r); const old = seen.has(k); seen.add(k); return { ...r, old }; });
+  render();
+}
+function current() {
+  const q = $('q').value.trim().toLowerCase();
+  return reports.filter(r => ($('showOld').checked || !r.old) && (!q || r.employee_name.toLowerCase().includes(q) || (r.tz || '').includes(q)));
+}
+function render() {
+  const latest = reports.filter(r => !r.old), list = current();
+  const tot = latest.reduce((s, r) => s + r.total_minutes, 0);
+  $('stats').innerHTML = `<div><b>${latest.length}</b><span>עובדים שדיווחו ב${MON[$('month').value - 1]}</span></div><div><b>${hrs(tot)}</b><span>סה״כ שעות</span></div><div><b>${latest.length ? hrs(tot / latest.length) : 0}</b><span>ממוצע לעובד/ת</span></div>`;
+  $('list').innerHTML = list.length ? list.map(r => `<tr class="${r.old ? 'old' : ''}" data-id="${r.id}">
+    <td><b>${esc(r.employee_name)}</b> ${r.old ? '<span class="tag">גרסה קודמת</span>' : ''}</td><td class="n">${esc(r.tz || '')}</td><td>${esc(r.institution || '')}</td>
+    <td class="n"><b>${hrs(r.total_minutes)}</b></td><td class="n">${r.work_days}</td><td class="n">${esc(new Date(r.submitted_at).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }))}</td>
+    <td><div class="acts"><button class="sm" data-a="view">צפייה</button><button class="sm" data-a="pdf">PDF</button><button class="sm" data-a="xls">Excel</button><button class="sm del" data-a="del">מחיקה</button></div></td></tr>`).join('')
+    : `<tr><td colspan="7" class="empty">אין דוחות ל${MON[$('month').value - 1]} ${$('year').value}</td></tr>`;
+}
+async function sigOf(id) { const { data } = await client.from('hours_reports').select('signature').eq('id', id).single(); return data?.signature || ''; }
+
+let openId = null;
+async function view(r) {
+  openId = r.id;
+  const D = toD(r);
+  $('dTitle').textContent = `${D.name} — ${D.mon} ${D.year}`;
+  $('dBody').innerHTML = `<div class="meta"><div><span>ת.ז.</span>${esc(D.tz)}</div><div><span>מוסד</span>${esc(D.inst)}</div><div><span>קבלן מבצע</span>${esc(D.contr)}</div><div><span>סה״כ</span><b>${esc(D.total)}</b> · ${esc(D.days)}</div></div>
+   <div style="overflow-x:auto"><table class="dt"><thead><tr><th>תאריך</th><th>יום</th><th>משעה</th><th>עד שעה</th><th>סה״כ</th><th>חתימה</th><th>הערות</th></tr></thead><tbody>
+   ${D.rows.map(x => `<tr class="${x.we ? 'we' : ''}"><td>${esc(x.d)}</td><td>${esc(x.w)}</td><td>${esc(x.f)}</td><td>${esc(x.t)}</td><td><b>${esc(x.sum)}</b></td><td>${x.s ? '✓' : ''}</td><td style="text-align:start">${esc(x.n)}</td></tr>`).join('')}</tbody></table></div>
+   <div class="meta" style="margin-top:14px"><div><span>מנהל/ת המוסד</span>${esc(D.mgr)}</div><div><span>חתימה</span><div id="dSig" class="msg">טוען…</div></div></div>
+   ${D.notes ? `<p><span class="msg">הערות:</span><br>${esc(D.notes)}</p>` : ''}`;
+  $('dlg').showModal();
+  const s = await sigOf(r.id);
+  if (openId !== r.id) return;
+  const box = $('dSig'); box.textContent = '';
+  if (/^data:image\/png;base64,/.test(s)) { const im = new Image(); im.className = 'sig'; im.src = s; box.appendChild(im); } else box.textContent = 'אין חתימה';
+}
+async function doPdf(r) { say('מכין PDF…'); try { await HoursExport.pdf(toD(r), await sigOf(r.id)); say('ה-PDF ירד'); } catch (e) { say(e.message || 'יצירת ה-PDF נכשלה'); } }
+function doXls(r) { try { HoursExport.xls(toD(r)); } catch (e) { say(e.message); } }
+
+$('list').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const r = reports.find(x => x.id == b.closest('tr').dataset.id); if (!r) return;
+  const a = b.dataset.a;
+  if (a === 'view') view(r);
+  else if (a === 'pdf') doPdf(r);
+  else if (a === 'xls') doXls(r);
+  else if (a === 'del') {
+    if (b.dataset.c !== '1') { b.dataset.c = '1'; b.textContent = 'לאשר מחיקה?'; setTimeout(() => { b.dataset.c = ''; b.textContent = 'מחיקה'; }, 3500); return; }
+    const { error } = await client.from('hours_reports').delete().eq('id', r.id);
+    if (error) say('המחיקה נכשלה: ' + error.message); else { say('הדוח נמחק'); load(); }
+  }
+});
+$('dPdf').addEventListener('click', () => { const r = reports.find(x => x.id === openId); if (r) doPdf(r); });
+$('dXls').addEventListener('click', () => { const r = reports.find(x => x.id === openId); if (r) doXls(r); });
+$('dClose').addEventListener('click', () => $('dlg').close());
+
+$('allXls').addEventListener('click', () => {
+  if (!window.XLSX) { say('ספריית ה-Excel לא נטענה'); return; }
+  const latest = reports.filter(r => !r.old);
+  if (!latest.length) { say('אין דוחות בחודש הזה'); return; }
+  const mon = MON[$('month').value - 1], yr = $('year').value;
+  const S = [['ריכוז דוחות שעות — ' + mon + ' ' + yr], [], ['שם העובד/ת', 'ת.ז.', 'מוסד', 'קבלן מבצע', 'ימי עבודה', 'סה״כ שעות', 'נשלח']];
+  latest.forEach(r => S.push([r.employee_name, r.tz || '', r.institution || '', r.contractor || '', r.work_days, +(r.total_minutes / 60).toFixed(2), new Date(r.submitted_at).toLocaleString('he-IL')]));
+  S.push(['סה״כ', '', '', '', latest.reduce((s, r) => s + r.work_days, 0), +(latest.reduce((s, r) => s + r.total_minutes, 0) / 60).toFixed(2), '']);
+  const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
+  const ws = XLSX.utils.aoa_to_sheet(S); ws['!cols'] = [{ wch: 22 }, { wch: 12 }, { wch: 20 }, { wch: 20 }, { wch: 10 }, { wch: 10 }, { wch: 18 }];
+  XLSX.utils.book_append_sheet(wb, ws, 'ריכוז');
+  const used = new Set(['ריכוז']);
+  latest.forEach(r => {
+    let n = r.employee_name.replace(/[\\\/\?\*\[\]:]/g, '').slice(0, 28) || 'עובד'; let k = n, i = 2;
+    while (used.has(k)) k = n.slice(0, 25) + ' ' + i++;
+    used.add(k); XLSX.utils.book_append_sheet(wb, HoursExport.sheet(toD(r)), k);
+  });
+  XLSX.writeFile(wb, `ריכוז-דוחות-שעות-${mon}-${yr}.xlsx`);
+});
+['month', 'year'].forEach(id => $(id).addEventListener('change', load));
+$('q').addEventListener('input', render);
+$('showOld').addEventListener('change', render);
+$('refresh').addEventListener('click', load);
+$('out').addEventListener('click', () => client.auth.signOut());
+
+$('login').addEventListener('submit', async e => {
+  e.preventDefault(); $('lmsg').textContent = 'מתחבר…';
+  const { error } = await client.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pass').value });
+  $('lmsg').textContent = error ? 'ההתחברות נכשלה: ' + error.message : '';
+});
+
+async function onSession(session) {
+  if (!session) { $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('who').textContent = ''; return; }
+  $('login').classList.add('hidden');
+  const { data: ok } = await client.rpc('is_hours_admin');
+  $('who').textContent = session.user.email;
+  if (!ok) { $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('lmsg').textContent = 'למשתמש הזה אין הרשאת צפייה בדוחות השעות.'; await client.auth.signOut(); return; }
+  $('app').classList.remove('hidden'); load();
+}
+
+if (!isConfigured) { $('who').textContent = 'Supabase לא מוגדר'; }
+else {
+  try {
+    ({ client } = await loadSupabase());
+    client.auth.onAuthStateChange((_e, s) => { setTimeout(() => onSession(s), 0); });
+  } catch (e) { $('who').textContent = 'אין חיבור לשרת: ' + e.message; }
+}
+</script>
+</body>
+</html>
