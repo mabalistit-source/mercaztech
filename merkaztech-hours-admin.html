@@ -121,14 +121,14 @@ const now = new Date();
 $('month').innerHTML = MON.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
 $('month').value = now.getMonth() + 1; $('year').value = now.getFullYear();
 
-const toD = r => ({ mon: MON[r.month - 1], year: r.year, name: r.employee_name, tz: r.tz || '', inst: r.institution || '', contr: r.contractor || '', mgr: r.manager_name || '', notes: r.notes || '',
+const toD = r => ({ mon: MON[r.month - 1], year: r.year, name: r.employee_name, tz: r.tz || '', inst: r.institution || '', contr: r.contractor || '', mgr: r.manager_name || '', dept: r.department || '', city: r.city || '', sigOk: true, notes: r.notes || '',
   total: fmt(r.total_minutes) + ' (' + (r.total_minutes / 60).toFixed(2) + ')', days: r.work_days ? r.work_days + ' ימי עבודה' : '', rows: Array.isArray(r.rows) ? r.rows : [] });
 const keyOf = r => (r.tz || '').trim() || r.employee_name.trim().toLowerCase();
 
 async function load() {
   $('list').innerHTML = `<tr><td colspan="7" class="empty">טוען…</td></tr>`;
   const { data, error } = await client.from('hours_reports')
-    .select('id,employee_name,tz,institution,contractor,month,year,total_minutes,work_days,rows,manager_name,notes,submitted_at')
+    .select('id,employee_name,tz,institution,contractor,month,year,total_minutes,work_days,rows,manager_name,department,city,notes,submitted_at')
     .eq('year', +$('year').value).eq('month', +$('month').value).order('submitted_at', { ascending: false });
   if (error) { $('list').innerHTML = `<tr><td colspan="7" class="empty">שגיאה בטעינה: ${esc(error.message)}</td></tr>`; return; }
   const seen = new Set();
@@ -159,7 +159,7 @@ async function view(r) {
   $('dBody').innerHTML = `<div class="meta"><div><span>ת.ז.</span>${esc(D.tz)}</div><div><span>מוסד</span>${esc(D.inst)}</div><div><span>קבלן מבצע</span>${esc(D.contr)}</div><div><span>סה״כ</span><b>${esc(D.total)}</b> · ${esc(D.days)}</div></div>
    <div style="overflow-x:auto"><table class="dt"><thead><tr><th>תאריך</th><th>יום</th><th>משעה</th><th>עד שעה</th><th>סה״כ</th><th>חתימה</th><th>הערות</th></tr></thead><tbody>
    ${D.rows.map(x => `<tr class="${x.we ? 'we' : ''}"><td>${esc(x.d)}</td><td>${esc(x.w)}</td><td>${esc(x.f)}</td><td>${esc(x.t)}</td><td><b>${esc(x.sum)}</b></td><td>${x.s ? '✓' : ''}</td><td style="text-align:start">${esc(x.n)}</td></tr>`).join('')}</tbody></table></div>
-   <div class="meta" style="margin-top:14px"><div><span>מנהל/ת המוסד</span>${esc(D.mgr)}</div><div><span>חתימה</span><div id="dSig" class="msg">טוען…</div></div></div>
+   <div class="meta" style="margin-top:14px;align-items:end"><div><span>מנהל/ת</span>${esc(D.mgr)}<br><span>אגף/מחלקה</span>${esc(D.dept)}<br>${esc(D.city)}</div><div><span>חתימה</span><div id="dSig" class="msg">טוען…</div></div><div><span>חותמת</span>${(st => st ? `<img class="sig" src="${st}" alt="חותמת">` : '—')(HoursExport.stamp(D.mgr, D.dept, D.city))}</div></div>
    ${D.notes ? `<p><span class="msg">הערות:</span><br>${esc(D.notes)}</p>` : ''}`;
   $('dlg').showModal();
   const s = await sigOf(r.id);

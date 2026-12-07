@@ -80,7 +80,15 @@ tfoot td{background:var(--soft);font-weight:800;border-top:1.5px solid var(--ink
 
 <style>
 .sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:26px;padding-top:18px;border-top:2px solid var(--ink)}
-.pad{position:relative;border:1.5px dashed var(--line);border-radius:6px;height:120px;background:var(--soft);touch-action:none}
+.mgrf{display:flex;flex-direction:column;gap:10px}
+.sh{font-size:17px}
+i{color:#c62828;font-style:normal}
+.stampbox{position:relative;height:150px;border:1.5px dashed var(--line);border-radius:6px;background:#fff;display:grid;place-items:center;padding:8px}
+.stampbox img{max-width:100%;max-height:100%;display:none}
+.stampbox.on img{display:block}.stampbox.on span{display:none}
+.stampbox span{font-size:13px;color:#5d6670;text-align:center;padding:0 12px}
+.need{border-color:#c62828!important;border-style:solid!important}
+.pad{position:relative;border:1.5px dashed var(--line);border-radius:6px;height:150px;background:var(--soft);touch-action:none}
 .pad canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 .pad span{position:absolute;inset:auto 10px 8px auto;font-size:13px;color:var(--mute);pointer-events:none}
 textarea{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:10px;min-height:90px;resize:vertical}
@@ -94,9 +102,17 @@ button.p{background:var(--ink);color:var(--paper)}
 @media print{body{background:#fff}.sheet{box-shadow:none;margin:0;max-width:none;padding:0}.bar,.sm,.pad span,.note{display:none}.scroll{overflow:visible}table{min-width:0;font-size:11px}td,td input{height:22px;font-size:11px}}
 </style>
   <section class="sign">
-    <label class="f">שם מנהל/ת המוסד<input id="mgr"></label>
-    <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);font-weight:500">חתימה וחותמת
-      <div class="pad"><canvas id="pad"></canvas><span>חתמו כאן באצבע או בעכבר</span></div>
+    <div class="mgrf">
+      <b class="sh">אישור מנהל/ת</b>
+      <label class="f"><span>שם מנהל/ת <i>*</i></span><input id="mgr" autocomplete="off"></label>
+      <label class="f"><span>שם אגף / מחלקה <i>*</i></span><input id="dept" autocomplete="off"></label>
+      <label class="f">רשות<input id="city" value="עיריית אשדוד" autocomplete="off"></label>
+    </div>
+    <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);font-weight:500">חותמת (נוצרת אוטומטית מהשורות)
+      <div class="stampbox"><img id="stampImg" alt="חותמת המנהל/ת"><span id="stampEmpty">החותמת תופיע כאן אחרי מילוי שם המנהל/ת והאגף</span></div>
+    </div>
+    <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);font-weight:500"><span>חתימה ידנית של המנהל/ת <i>*</i></span>
+      <div class="pad" id="padBox"><canvas id="pad"></canvas><span>חתימה כאן באצבע או בעכבר</span></div>
       <button class="sm" id="clr" type="button">ניקוי חתימה</button>
     </div>
   </section>
@@ -130,7 +146,7 @@ const now=new Date();
 $('month').innerHTML=MON.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
 $('month').value=st.month??now.getMonth();
 $('year').value=st.year??now.getFullYear();
-const fields=['name','tz','inst','contr','mgr','notes'];
+const fields=['name','tz','inst','contr','mgr','dept','city','notes'];
 fields.forEach(f=>{if(st[f]!=null)$(f).value=st[f]});
 st.rows=st.rows||{};
 
@@ -187,7 +203,7 @@ $('fillw').addEventListener('click',()=>{
 $('reset').addEventListener('click',e=>{
   const b=e.currentTarget;
   if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='ללחוץ שוב לאישור';setTimeout(()=>{b.dataset.c='';b.textContent='ניקוי הטופס'},3000);return}
-  st.rows[rkey()]={};['mgr','notes'].forEach(f=>$(f).value='');clearPad();build();save();b.dataset.c='';b.textContent='ניקוי הטופס';say('הטבלה נוקתה');
+  st.rows[rkey()]={};['mgr','dept','notes'].forEach(f=>$(f).value='');drawStamp();clearPad();build();save();b.dataset.c='';b.textContent='ניקוי הטופס';say('הטבלה נוקתה');
 });
 $('copy').addEventListener('click',async()=>{
   const L=[`דו״ח שעות לחודש ${MON[$('month').value]} ${$('year').value}`,`שם העובד/ת: ${$('name').value}   ת.ז.: ${$('tz').value}`,`שם המוסד: ${$('inst').value}   קבלן מבצע: ${$('contr').value}`,'','תאריך | יום | משעה | עד שעה | סה״כ | חתימה | הערות'];
@@ -199,22 +215,33 @@ $('copy').addEventListener('click',async()=>{
 
 function collect(){
   const rows=[...$('rows').rows].map(tr=>({d:tr.cells[0].textContent,w:tr.cells[1].textContent,f:tr.querySelector('[data-k=f]').value,t:tr.querySelector('[data-k=t]').value,sum:tr.cells[4].textContent,s:tr.querySelector('[data-k=s]').checked,n:tr.querySelector('[data-k=n]').value,we:tr.classList.contains('we')}));
-  return {mon:MON[$('month').value],year:$('year').value,name:$('name').value,tz:$('tz').value,inst:$('inst').value,contr:$('contr').value,mgr:$('mgr').value,notes:$('notes').value,total:$('total').textContent,days:$('days').textContent,rows};
+  return {mon:MON[$('month').value],year:$('year').value,name:$('name').value,tz:$('tz').value,inst:$('inst').value,contr:$('contr').value,mgr:$('mgr').value,dept:$('dept').value,city:$('city').value,sigOk:!!img,notes:$('notes').value,total:$('total').textContent,days:$('days').textContent,rows};
 }
-$('pdf').addEventListener('click',async()=>{say('מכין PDF…');try{await HoursExport.pdf(collect(),img);say('ה-PDF ירד')}catch(e){say(e.message||'יצירת ה-PDF נכשלה')}});
+function approvalOk(){
+  const miss=[];
+  [['mgr','שם המנהל/ת'],['dept','שם האגף/מחלקה']].forEach(([id,l])=>{const bad=!$(id).value.trim();$(id).classList.toggle('need',bad);if(bad)miss.push(l)});
+  $('padBox').classList.toggle('need',!img);if(!img)miss.push('חתימה ידנית');
+  if(miss.length){say('חסר: '+miss.join(', '));$('padBox').scrollIntoView({behavior:'smooth',block:'center'});return false}
+  return true;
+}
+function drawStamp(){const u=HoursExport.stamp($('mgr').value,$('dept').value,$('city').value);$('stampImg').src=u||'';$('stampImg').closest('.stampbox').classList.toggle('on',!!u)}
+['mgr','dept','city'].forEach(id=>$(id).addEventListener('input',()=>{drawStamp();$(id).classList.remove('need')}));
+try{document.fonts.ready.then(drawStamp)}catch(_){}
+$('pdf').addEventListener('click',async()=>{if(!approvalOk())return;say('מכין PDF…');try{await HoursExport.pdf(collect(),img);say('ה-PDF ירד')}catch(e){say(e.message||'יצירת ה-PDF נכשלה')}});
 $('xls').addEventListener('click',()=>{try{HoursExport.xls(collect());say('קובץ ה-Excel ירד')}catch(e){say(e.message||'ההורדה נכשלה')}});
 $('send').addEventListener('click',async e=>{
   const b=e.currentTarget,D=collect();
   if(!D.name.trim()){say('צריך למלא שם עובד/ת לפני השליחה');$('name').focus();return}
   const filled=D.rows.filter(r=>r.f||r.t||r.s||r.n);
   if(!filled.length){say('הטבלה ריקה — אין מה לשלוח');return}
+  if(!approvalOk())return;
   if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='ללחוץ שוב לאישור השליחה';setTimeout(()=>{b.dataset.c='';b.textContent='שליחה למנהלת'},4000);return}
   b.dataset.c='';b.disabled=true;b.textContent='שולח…';
   try{
     const {loadSupabase}=await import('./merkaztech-supabase.js');
     const {client}=await loadSupabase();
     const totalMin=D.rows.reduce((s,r)=>s+(mins(r.f,r.t)||0),0);
-    const {error}=await client.rpc('submit_hours_report',{p_name:D.name,p_tz:D.tz,p_institution:D.inst,p_contractor:D.contr,p_month:+$('month').value+1,p_year:+D.year,p_total_minutes:totalMin,p_work_days:D.rows.filter(r=>mins(r.f,r.t)).length,p_rows:D.rows,p_manager:D.mgr,p_notes:D.notes,p_signature:img||''});
+    const {error}=await client.rpc('submit_hours_report',{p_name:D.name,p_tz:D.tz,p_institution:D.inst,p_contractor:D.contr,p_month:+$('month').value+1,p_year:+D.year,p_total_minutes:totalMin,p_work_days:D.rows.filter(r=>mins(r.f,r.t)).length,p_rows:D.rows,p_manager:D.mgr,p_department:D.dept,p_city:D.city,p_notes:D.notes,p_signature:img||''});
     if(error)throw error;
     st.sent=st.sent||{};st.sent[rkey()]=new Date().toLocaleString('he-IL');try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}
     showSent();say('הדו״ח נשלח למנהלת ✓');
@@ -229,7 +256,7 @@ function clearPad(){cx.clearRect(0,0,cv.width,cv.height);img=null;try{delete st.
 const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);cx.beginPath();cx.moveTo(...pos(e))});
 cv.addEventListener('pointermove',e=>{if(!drawing)return;cx.lineTo(...pos(e));cx.stroke()});
-const end=()=>{if(!drawing)return;drawing=false;img=cv.toDataURL();st.sig=img;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const end=()=>{if(!drawing)return;drawing=false;img=cv.toDataURL();$('padBox').classList.remove('need');st.sig=img;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 cv.addEventListener('pointerup',end);cv.addEventListener('pointerleave',end);
 $('clr').addEventListener('click',clearPad);
 img=st.sig||null;

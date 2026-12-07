@@ -63,3 +63,4 @@
 
 הקמה חד-פעמית: ב-Supabase → **SQL Editor → New query**, להדביק את כל `supabase-hours-schema.sql` וללחוץ **Run**.
 רק מי שהמייל שלו מופיע בטבלה `hours_admins` (בקובץ מוגדר `mabalistit@gmail.com`) יכול לראות דוחות. המשתמש צריך להתקיים ב-**Authentication → Users**.
+עדכון חותמת (דצמבר 2026): להריץ פעם אחת גם את `supabase-hours-stamp.sql` — מוסיף אגף/מחלקה ורשות, ומחייב שם מנהל/ת, אגף וחתימה ידנית בשליחה.
