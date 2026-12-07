@@ -12,7 +12,7 @@
     if (!window.jspdf || !window.html2canvas) throw new Error('ספריית ה-PDF לא נטענה — בדקו חיבור לאינטרנט');
     const pv = document.createElement('div');
     pv.style.cssText = 'position:fixed;top:0;left:-10000px;width:794px;background:#fff;color:#000;font:13px/1.35 Heebo,Arial,sans-serif;direction:rtl;padding:36px 40px';
-    pv.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px"><b style="font-size:22px">דו״ח שעות חודשי</b><span style="font-size:15px">לחודש: <b>${esc(D.mon)} ${esc(D.year)}</b></span></div>
+    pv.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px"><span style="display:flex;align-items:center;gap:12px"><img src="./hours-logo.jpg" style="height:70px"><b style="font-size:22px">דו״ח שעות חודשי</b></span><span style="font-size:15px">לחודש: <b>${esc(D.mon)} ${esc(D.year)}</b></span></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-bottom:10px;font-size:13px">
     <div>שם העובד/ת: <b>${esc(D.name)}</b></div><div>ת.ז.: <b>${esc(D.tz)}</b></div>
     <div>שם המוסד: <b>${esc(D.inst)}</b></div><div>שם הקבלן המבצע: <b>${esc(D.contr)}</b></div></div>
@@ -24,6 +24,7 @@
     ${D.notes ? `<div style="margin-top:12px;white-space:pre-wrap">הערות: ${esc(D.notes)}</div>` : ''}`;
     if (sig && /^data:image\/png;base64,/.test(sig)) { const im = new Image(); im.style.height = '62px'; im.src = sig; pv.querySelector('div[style*="height:64px"]').appendChild(im); await im.decode().catch(() => {}); }
     document.body.appendChild(pv);
+    await Promise.all([...pv.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
     try {
       const c = await html2canvas(pv, { scale: 2, backgroundColor: '#fff' });
       const doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });

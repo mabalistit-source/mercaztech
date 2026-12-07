@@ -23,7 +23,8 @@ input,select,textarea,button{font:inherit;color:inherit}
 <body>
 <style>
 .sheet{max-width:1000px;margin:clamp(12px,3vw,32px) auto;background:var(--paper);padding:clamp(18px,4vw,44px);border-radius:6px;box-shadow:0 1px 2px #0002,0 8px 30px #0001}
-.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:20px}
+.logo{width:clamp(64px,10vw,96px);height:auto;border-radius:6px;background:#fff}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:20px}
 h1{font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0;font-weight:800}
 .per{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 18px;margin-bottom:22px}
@@ -35,7 +36,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:none;border
 </style>
 <main class="sheet" id="sheet">
   <div class="top">
-    <h1>דו״ח שעות חודשי</h1>
+    <div style="display:flex;align-items:center;gap:14px"><img src="./hours-logo.jpg" alt="י.מ. הברקות נדלן בע״מ" class="logo"><h1>דו״ח שעות חודשי</h1></div>
     <div class="per">
       <label for="month" style="font-size:14px;color:var(--mute)">לחודש</label>
       <select id="month"></select>
@@ -47,7 +48,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:none;border
     <label class="f">שם העובד/ת<input id="name" autocomplete="name"></label>
     <label class="f">ת.ז.<input id="tz" inputmode="numeric" maxlength="9"></label>
     <label class="f">שם המוסד<input id="inst" value="מרכז טכנולוגי"></label>
-    <label class="f">שם הקבלן המבצע<input id="contr"></label>
+    <label class="f">שם הקבלן המבצע<input id="contr" value="י.מ. הברקות נדלן בע״מ"></label>
   </div>
   <p class="note">על טופס זה ניתן לדווח על מוסד אחד בלבד. השעות מחושבות אוטומטית לפי ״משעה״ ו״עד שעה״.</p>
 
