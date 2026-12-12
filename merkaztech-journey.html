@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המסע של המרכז הטכנולוגי</title>
+<meta name="claude:search" content="משחק טריוויה אינטראקטיבי בעברית על מרכז טכנולוגי עירוני ועל הצמיחה שלו. השחקן עונה על שאלות בחירה, בחירה מרובה ומחוונים, ומתקדם במסלול שבו מונה התלמידים גדל. נגמר בתעודה עם הניקוד. דומה לחידון טריוויה או משחק מסע.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0b3a64,#071d33);--card:light-dark(#ffffff,#10263f);--ink:light-dark(#10223a,#eaf2fb);--mut:light-dark(#4b5d73,#9fb3c8);--sea:#4fb3e8;--acc:#ff7a1a;--ok:#1f9d61;--bad:#d6402b;--line:light-dark(#dbe4ee,#25405e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Secular One",Heebo,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{color:#fff;padding:22px 16px 8px;max-width:760px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(30px,6vw,46px)}
+header p{margin:4px 0 0;color:#cfe6f7}
+.ctr{text-align:center;background:rgba(255,255,255,.1);border-radius:14px;padding:8px 14px}
+.ctr b{display:block;font:400 30px/1 "Secular One";color:var(--acc)}
+.ctr small{color:#cfe6f7;font-size:13px}
+.road{position:relative;height:56px;margin:14px 0 4px;overflow:hidden}
+.road svg{width:100%;height:100%;display:block}
+.bus{position:absolute;top:6px;transition:inset-inline-start .6s;inset-inline-start:0}
+.pts{display:flex;justify-content:space-between;color:#cfe6f7;font-size:13px}
+</style>
+<header>
+  <div class="top">
+    <div>
+      <h1>המסע של המרכז הטכנולוגי</h1>
+      <p>המרכז הטכנולוגי אשדוד – הבית לקידום תלמידי המחר</p>
+    </div>
+    <div class="ctr"><b id="stu">100</b><small>תלמידים במרכז</small></div>
+  </div>
+  <div class="road" id="road">
+    <svg viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q150 10 300 36 T600 26" fill="none" stroke="#4fb3e8" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/></svg>
+    <svg class="bus" id="bus" width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="2" y="4" width="40" height="18" rx="5" fill="#ff7a1a"/><rect x="6" y="8" width="8" height="6" rx="1.5" fill="#fff"/><rect x="17" y="8" width="8" height="6" rx="1.5" fill="#fff"/><rect x="28" y="8" width="8" height="6" rx="1.5" fill="#fff"/><circle cx="11" cy="24" r="4" fill="#10223a"/><circle cx="33" cy="24" r="4" fill="#10223a"/></svg>
+  </div>
+  <div class="pts"><span>לפני שנתיים</span><span id="score">0 נקודות</span><span>היום</span></div>
+</header>
+
+<style>
+main{max-width:760px;margin:10px auto 40px;padding:0 16px}
+.card{background:var(--card);border-radius:20px;padding:24px 20px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.tag{display:inline-block;background:var(--sea);color:#062038;font-weight:700;font-size:13px;border-radius:99px;padding:2px 12px;margin-bottom:10px}
+.card h2{font-size:clamp(23px,4.5vw,30px);margin-bottom:14px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.o{min-height:52px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:10px 14px;text-align:start;font-weight:500;transition:border-color .15s,background .15s}
+.o:hover:not(:disabled){border-color:var(--sea)}
+.o.sel{border-color:var(--sea);background:color-mix(in srgb,var(--sea) 15%,transparent)}
+.o.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.o.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.o:disabled{cursor:default}
+.go{margin-top:18px;min-height:48px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;padding:10px 26px;font-size:17px}
+.go:disabled{opacity:.4;cursor:default}
+.fb{margin-top:16px;border-inline-start:5px solid var(--ok);padding:10px 14px;border-radius:8px;background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.fb.x{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,transparent)}
+.fb b{display:block;margin-bottom:2px}
+.fb q{color:var(--mut);font-style:italic}
+.sl{margin:26px 0 6px}
+.sl output{display:block;text-align:center;font:400 44px/1 "Secular One";color:var(--acc);margin-bottom:12px}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:13px}
+.sent{font-size:clamp(19px,3.6vw,23px);line-height:1.6;margin-bottom:16px}
+.gap{display:inline-block;min-width:90px;border-bottom:3px solid var(--acc);text-align:center;color:var(--acc);font-weight:800}
+.mrow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:10px;align-items:center;margin-bottom:12px}
+.mrow>span{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .o{min-height:44px;padding:6px 12px}
+@media(max-width:520px){.mrow{grid-template-columns:1fr}}
+.cert{text-align:center;border:3px double var(--sea);border-radius:18px;padding:26px 16px}
+.cert h2{font-size:clamp(30px,6vw,42px)}
+.big{font:400 64px/1 "Secular One";color:var(--acc);margin:10px 0}
+.sig{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;color:var(--mut);font-size:14px;margin-top:14px}
+.closing{font-size:19px;font-weight:700;margin:16px auto 0;max-width:34em}
+.note{color:#cfe6f7;font-size:13px;text-align:center;margin-top:14px}
+</style>
+<main>
+  <div class="card" id="card" aria-live="polite"></div>
+</main>
+
+<canvas id="conf" style="position:fixed;inset:0;pointer-events:none;width:100%;height:100%"></canvas>
+
+<script>
+{
+const Q=[
+ {t:'slider',tag:'נקודת ההתחלה',q:'כמה תלמידים פקדו את המרכז הטכנולוגי בשנה, לפני שנתיים?',min:0,max:2000,step:50,a:100,tol:150,
+  ex:'רק כ-100 תלמידים בשנה. המקום היה בעל פוטנציאל שעוד לא מומש.'},
+ {t:'mc',tag:'נקודת ההתחלה',q:'על מה התבססה הפעילות במרכז באותם ימים?',o:['השכרת כיתות ומעבדות מחשבים','קורסי ערב למבוגרים','חוגי ספורט ואומנות','תערוכות מדע לקהל הרחב'],a:0,
+  ex:'מאז המרכז הפך למוקד פעילות חינוכי וטכנולוגי משמעותי.'},
+ {t:'slider',tag:'הצמיחה',q:'וכמה תלמידים משרת המרכז היום בשנה?',min:0,max:3000,step:50,a:1700,tol:250,
+  ex:'מעל 1,700 תלמידים בשנה.'},
+ {t:'mc',tag:'הצמיחה',q:'פי כמה גדל מספר התלמידים במרכז בתוך שנתיים?',o:['פי 2','פי 5','פי 10','פי 17'],a:3,
+  ex:'מכ-100 תלמידים ליותר מ-1,700 – פי 17 בתוך שנתיים בלבד.'},
+ {t:'mc',tag:'המגמות',q:'אילו שלוש מגמות טכנולוגיות פועלות במרכז?',o:['חשמל, מכונות וביוטכנולוגיה','רובוטיקה, אדריכלות ותקשורת','מחשבים, צילום ותעופה','כימיה, פיזיקה ואסטרונומיה'],a:0,
+  ex:'לכל מגמה ראש מגמה משלה, והן הלב של הלמידה הקבועה במרכז.'},
+ {t:'mc',tag:'המגמות',q:'כמה בתי ספר על-יסודיים מאשדוד מגיעים למרכז מדי שבוע, כחלק מהשעות הקבועות של המגמות?',o:['3','7','12','20'],a:1,
+  ex:'שבעה בתי ספר על-יסודיים מאשדוד, וגם בתי ספר מהאזור.'},
+ {t:'multi',tag:'שותפויות',q:'עם אילו גופים יש למרכז שיתופי פעולה? בחרו את כל התשובות הנכונות',
+  o:['בית החולים אסותא','נמל אשדוד','אלתא','נתיבי איילון','צה"ל','מכללת סמי שמעון','מכון לגידול פינגווינים','תחנת חלל על הירח','להקת קרקס נודדת'],a:[0,1,2,3,4,5],
+  ex:'שותפים מהתעשייה, מהאקדמיה ומהמגזר הציבורי – ועוד.'},
+ {t:'mc',tag:'שותפויות',q:'איזה מהשותפים של המרכז מגיע מהאקדמיה?',o:['נמל אשדוד','מכללת סמי שמעון','אלתא','נתיבי איילון'],a:1,
+  ex:'מכללת סמי שמעון היא הנציגה האקדמית בין השותפים.'},
+ {t:'mc',tag:'העשרה',q:'כמה מפגשים לתלמידי יסודי וחטיבות ביניים מתקיימים במרכז בשנה?',o:['כ-20','כ-50','מעל 150','כ-1,000'],a:2,
+  ex:'מעל 150 מפגשים לאורך שנת הלימודים, לחשיפה למגמות הטכנולוגיות.'},
+ {t:'mc',tag:'העשרה',q:'מכמה בתי ספר שונים מגיעים התלמידים למפגשים האלה?',o:['כ-5','כ-15','כ-40','כ-100'],a:1,
+  ex:'תלמידים מכ-15 בתי ספר יסודיים וחטיבות ביניים.'},
+ {t:'multi',tag:'העשרה',q:'אילו סוגי פעילויות מתקיימים במרכז לתלמידים ולמורים? בחרו את כל התשובות הנכונות',o:['ימי עיון','מפגשי למידה מקצועיים','האקתונים','פעילויות העשרה','טורניר כדורגל','ירידי מכירות'],a:[0,1,2,3],
+  ex:'לתלמידים ולמורים מאשדוד והסביבה.'},
+ {t:'mc',tag:'העצמה',q:'במרכז פועלת פעילות ייעודית להעצמת נערות. באילו מגמות הן לומדות?',o:['ביוטכנולוגיה ורפואה','הנדסת חשמל והנדסת מכונות','אמנות ועיצוב','מדעי המחשב בלבד'],a:1,
+  ex:'המטרה: לחזק את תחושת המסוגלות שלהן ולעודד אותן להצליח בתחומים הטכנולוגיים.'},
+ {t:'mc',tag:'העצמה',q:'אילו תוכניות נוספות מתקיימות במרכז?',o:['"ניצנים" ונבחרת FIRST','אולימפיאדת שחמט','מקהלה עירונית','תוכנית חילופי סטודנטים'],a:0,
+  ex:'תוכנית "ניצנים" ונבחרת FIRST הן חלק מהעשייה במרכז.'}
+];
+const card=document.getElementById('card'),stu=document.getElementById('stu'),bus=document.getElementById('bus'),scoreEl=document.getElementById('score');
+let i=0,score=0,cur=null,shownStu=100;
+const fmt=n=>n.toLocaleString('he-IL');
+function setProgress(){
+  const p=i/Q.length;
+  bus.style.insetInlineStart=`calc((100% - 44px) * ${p})`;
+  const target=Math.round(100+1600*p);
+  const from=shownStu,t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/700);shownStu=Math.round(from+(target-from)*k);stu.textContent=fmt(shownStu);if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+  scoreEl.textContent=score+' נקודות';
+}
+function start(){
+  card.innerHTML=`<span class="tag">ברוכים הבאים</span><h2>כמה טוב אתם מכירים את המרכז הטכנולוגי אשדוד?</h2>
+  <p>לפני שנתיים המרכז היה מקום עם פוטנציאל שלא מומש. היום הוא מוקד חינוכי וטכנולוגי לאלפי תלמידים. ${Q.length} תחנות לאורך הדרך יספרו את הסיפור. כל תשובה נכונה מקדמת את האוטובוס – ומוסיפה תלמידים למרכז.</p>
+  <button class="go" id="go">יוצאים לדרך</button>`;
+  card.querySelector('#go').onclick=()=>{i=0;score=0;setProgress();show()};
+}
+function show(){
+  cur=Q[i];const n=`<span class="tag">תחנה ${i+1} מתוך ${Q.length} · ${cur.tag}</span>`;
+  let body='';
+  if(cur.t==='mc'||cur.t==='multi')body=`<h2>${cur.q}</h2><div class="opts">${cur.o.map((o,k)=>`<button class="o" data-k="${k}">${o}</button>`).join('')}</div>`;
+  if(cur.t==='blank')body=`<h2>השלימו את המשפט</h2><p class="sent">${cur.pre} <span class="gap" id="gap">?</span> ${cur.post}</p><div class="opts">${cur.o.map((o,k)=>`<button class="o" data-k="${k}">${o}</button>`).join('')}</div>`;
+  if(cur.t==='slider'){const mid=Math.round((cur.min+cur.max)/2/cur.step)*cur.step;body=`<h2>${cur.q}</h2><div class="sl"><output id="sv">${fmt(mid)}</output><input type="range" id="rg" min="${cur.min}" max="${cur.max}" step="${cur.step}" value="${mid}" aria-label="הניחוש שלך"><div class="ends"><span>${fmt(cur.min)}</span><span>${fmt(cur.max)}</span></div></div>`}
+  if(cur.t==='match')body=`<h2>${cur.q}</h2>${cur.rows.map((r,ri)=>`<div class="mrow"><span>${r}</span><div class="chips" data-r="${ri}">${cur.o.map((o,k)=>`<button class="o" data-k="${k}">${o}</button>`).join('')}</div></div>`).join('')}`;
+  card.innerHTML=n+body+`<button class="go" id="ok" ${cur.t==='slider'?'':'disabled'}>בדיקה</button><div id="fb"></div>`;
+  const ok=card.querySelector('#ok');
+  if(cur.t==='slider'){const rg=card.querySelector('#rg'),sv=card.querySelector('#sv');rg.oninput=()=>sv.textContent=fmt(+rg.value)}
+  if(cur.t==='mc'||cur.t==='blank')card.querySelectorAll('.opts .o').forEach(b=>b.onclick=()=>{card.querySelectorAll('.opts .o').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ok.disabled=false;const g=card.querySelector('#gap');if(g)g.textContent=b.textContent});
+  if(cur.t==='multi')card.querySelectorAll('.opts .o').forEach(b=>b.onclick=()=>{b.classList.toggle('sel');ok.disabled=!card.querySelector('.o.sel')});
+  if(cur.t==='match')card.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('.o').forEach(b=>b.onclick=()=>{c.querySelectorAll('.o').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ok.disabled=card.querySelectorAll('.chips .sel').length<cur.rows.length}));
+  ok.onclick=check;
+}
+function check(){
+  let pts=0,max=10,right=false;
+  const btns=[...card.querySelectorAll('.opts .o')];
+  if(cur.t==='mc'||cur.t==='blank'){const s=+card.querySelector('.o.sel').dataset.k;right=s===cur.a;pts=right?10:0;btns.forEach((b,k)=>{if(k===cur.a)b.classList.add('good');else if(k===s)b.classList.add('no')})}
+  if(cur.t==='multi'){let c=0;btns.forEach((b,k)=>{const want=cur.a.includes(k),got=b.classList.contains('sel');if(want===got)c++;if(want)b.classList.add('good');else if(got)b.classList.add('no')});pts=Math.round(10*c/btns.length);right=c===btns.length}
+  if(cur.t==='slider'){const v=+card.querySelector('#rg').value,d=Math.abs(v-cur.a);pts=d<=cur.tol?10:Math.max(0,Math.round(10-10*(d-cur.tol)/(cur.max/2)));right=d<=cur.tol;card.querySelector('#rg').disabled=true;card.querySelector('#sv').textContent=`${fmt(v)} ← ${fmt(cur.a)}`}
+  if(cur.t==='match'){let c=0;card.querySelectorAll('.chips').forEach((ch,ri)=>{const s=+ch.querySelector('.sel').dataset.k;if(s===cur.a[ri])c++;ch.querySelectorAll('.o').forEach((b,k)=>{if(k===cur.a[ri])b.classList.add('good');else if(k===s)b.classList.add('no')})});pts=Math.round(10*c/cur.rows.length);right=c===cur.rows.length}
+  card.querySelectorAll('.o').forEach(b=>b.disabled=true);
+  score+=pts;
+  const head=right?['בול!','מדויק!','נכון מאוד!','בדיוק כך!'][i%4]:(pts>0?`כמעט! ${pts} נקודות`:'לא בדיוק');
+  card.querySelector('#fb').innerHTML=`<div class="fb ${right?'':'x'}"><b>${head}</b>${cur.ex}</div>`;
+  const ok=card.querySelector('#ok');ok.textContent=i<Q.length-1?'לתחנה הבאה':'לתעודה';ok.disabled=false;
+  ok.onclick=()=>{i++;setProgress();i<Q.length?show():end();card.scrollIntoView({block:'start',behavior:'smooth'})};
+  ok.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function end(){
+  const pct=Math.round(100*score/(Q.length*10));
+  const msg=pct>=85?'אתם מכירים את המרכז מקרוב – מגיע לכם תואר שגרירי המרכז.':pct>=60?'הכרות טובה! יש עוד כמה הפתעות שמחכות לכם במרכז.':'עכשיו אתם יודעים הרבה יותר על המרכז – בואו לבקר!';
+  card.innerHTML=`<div class="cert"><span class="tag">סיימתם את המסע</span><h2>מומחי המרכז הטכנולוגי</h2><p>המרכז הטכנולוגי אשדוד</p>
+  <div class="big">${score}/${Q.length*10}</div><p>${msg}</p>
+  <p class="closing">מ-100 ל-1,700 תלמידים בשנתיים בלבד – הבית לקידום תלמידי המחר.</p>
+  <button class="go" id="again">לשחק שוב</button></div>`;
+  card.querySelector('#again').onclick=()=>{i=0;score=0;setProgress();show()};
+  confetti();
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=document.getElementById('conf'),cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#ff7a1a','#4fb3e8','#ffffff','#ffd23f'];
+  const P=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,v:2+Math.random()*3,r:Math.random()*6.3,s:5+Math.random()*6,c:cols[Math.random()*4|0]}));
+  let f=0;const draw=()=>{cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y+=p.v;p.r+=.08;cx.save();cx.translate(p.x+Math.sin(p.r)*12,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});if(++f<260)requestAnimationFrame(draw);else cx.clearRect(0,0,cv.width,cv.height)};draw();
+}
+start();
+}
+</script>
+</body>
+</html>
