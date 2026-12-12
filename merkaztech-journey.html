@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>המסע של המרכז הטכנולוגי</title>
-<meta name="claude:search" content="משחק טריוויה אינטראקטיבי בעברית על מרכז טכנולוגי עירוני ועל הצמיחה שלו. השחקן עונה על שאלות בחירה, בחירה מרובה ומחוונים, ומתקדם במסלול שבו מונה התלמידים גדל. נגמר בתעודה עם הניקוד. דומה לחידון טריוויה או משחק מסע.">
+<meta name="claude:search" content="משחק טריוויה אינטראקטיבי בעברית על מרכז טכנולוגי עירוני ועל הצמיחה שלו. השחקן עונה על שאלות בחירה, בחירה מרובה, מחוונים ותפזורת מילים, ומתקדם במסלול שבו מונה התלמידים גדל. נגמר בתעודה עם הניקוד. דומה לחידון טריוויה או משחק מסע.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,7 @@ header p{margin:4px 0 0;color:#cfe6f7}
 .ctr b{display:block;font:400 30px/1 "Secular One";color:var(--acc)}
 .ctr small{color:#cfe6f7;font-size:13px}
 .road{position:relative;height:56px;margin:14px 0 4px;overflow:hidden}
-.road svg{width:100%;height:100%;display:block}
+.road svg{width:100%;height:100%;display:block}.road svg.bus{width:44px;height:30px}
 .bus{position:absolute;top:6px;transition:inset-inline-start .6s;inset-inline-start:0}
 .pts{display:flex;justify-content:space-between;color:#cfe6f7;font-size:13px}
 </style>
@@ -76,6 +76,16 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips .o{min-height:44px;padding:6px 12px}
 @media(max-width:520px){.mrow{grid-template-columns:1fr}}
+.ws{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;max-width:440px;margin:6px auto 0}
+.ws span{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,var(--sea) 10%,transparent);font:700 clamp(15px,4.4vw,21px)/1 Heebo;cursor:pointer;transition:background .15s,transform .15s}
+.ws span.on{background:var(--acc);color:#fff;transform:scale(1.08)}
+.ws span.f{color:#fff}
+.ws span.miss{outline:2px dashed var(--bad)}
+.words{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;margin:12px 0 4px}
+.words b{font-weight:700;padding:2px 10px;border-radius:99px;border:2px solid var(--line)}
+.words b.f{text-decoration:line-through;color:#fff;border-color:transparent}
+.wshint{color:var(--mut);font-size:14px;text-align:center;margin:0}
+.pop{animation:pop .5s}@keyframes pop{50%{transform:scale(1.25)}}
 .cert{text-align:center;border:3px double var(--sea);border-radius:18px;padding:26px 16px}
 .cert h2{font-size:clamp(30px,6vw,42px)}
 .big{font:400 64px/1 "Secular One";color:var(--acc);margin:10px 0}
@@ -109,6 +119,8 @@ const Q=[
   ex:'שותפים מהתעשייה, מהאקדמיה ומהמגזר הציבורי – ועוד.'},
  {t:'mc',tag:'שותפויות',q:'איזה מהשותפים של המרכז מגיע מהאקדמיה?',o:['נמל אשדוד','מכללת סמי שמעון','אלתא','נתיבי איילון'],a:1,
   ex:'מכללת סמי שמעון היא הנציגה האקדמית בין השותפים.'},
+ {t:'search',tag:'בונוס · תפזורת',q:'מצאו בתפזורת את המילים מעולם המרכז',w:['חשמל','מכונות','ניצנים','האקתון','אסותא','אלתא','נמל','אשדוד','מעבדה'],
+  ex:'כל המילים לקוחות מהעשייה במרכז: מגמות, תוכניות, פעילויות ושותפים.'},
  {t:'mc',tag:'העשרה',q:'כמה מפגשים לתלמידי יסודי וחטיבות ביניים מתקיימים במרכז בשנה?',o:['כ-20','כ-50','מעל 150','כ-1,000'],a:2,
   ex:'מעל 150 מפגשים לאורך שנת הלימודים, לחשיפה למגמות הטכנולוגיות.'},
  {t:'mc',tag:'העשרה',q:'מכמה בתי ספר שונים מגיעים התלמידים למפגשים האלה?',o:['כ-5','כ-15','כ-40','כ-100'],a:1,
@@ -144,14 +156,57 @@ function show(){
   if(cur.t==='mc'||cur.t==='multi')body=`<h2>${cur.q}</h2><div class="opts">${cur.o.map((o,k)=>`<button class="o" data-k="${k}">${o}</button>`).join('')}</div>`;
   if(cur.t==='blank')body=`<h2>השלימו את המשפט</h2><p class="sent">${cur.pre} <span class="gap" id="gap">?</span> ${cur.post}</p><div class="opts">${cur.o.map((o,k)=>`<button class="o" data-k="${k}">${o}</button>`).join('')}</div>`;
   if(cur.t==='slider'){const mid=Math.round((cur.min+cur.max)/2/cur.step)*cur.step;body=`<h2>${cur.q}</h2><div class="sl"><output id="sv">${fmt(mid)}</output><input type="range" id="rg" min="${cur.min}" max="${cur.max}" step="${cur.step}" value="${mid}" aria-label="הניחוש שלך"><div class="ends"><span>${fmt(cur.min)}</span><span>${fmt(cur.max)}</span></div></div>`}
+  if(cur.t==='search'){WS=makeGrid(cur.w);window._ws=WS;body=`<h2>${cur.q}</h2><p class="wshint">גררו את האצבע על מילה – או הקישו על האות הראשונה ואז על האחרונה. המילים מופיעות לרוחב, לאורך ובאלכסון.</p><div class="words">${cur.w.map((w,k)=>`<b data-w="${k}">${w}</b>`).join('')}</div><div class="ws" id="ws">${WS.g.flat().map((ch,k)=>`<span data-i="${k}">${ch}</span>`).join('')}</div>`}
   if(cur.t==='match')body=`<h2>${cur.q}</h2>${cur.rows.map((r,ri)=>`<div class="mrow"><span>${r}</span><div class="chips" data-r="${ri}">${cur.o.map((o,k)=>`<button class="o" data-k="${k}">${o}</button>`).join('')}</div></div>`).join('')}`;
-  card.innerHTML=n+body+`<button class="go" id="ok" ${cur.t==='slider'?'':'disabled'}>בדיקה</button><div id="fb"></div>`;
+  card.innerHTML=n+body+`<button class="go" id="ok" ${cur.t==='slider'||cur.t==='search'?'':'disabled'}>${cur.t==='search'?'סיימתי':'בדיקה'}</button><div id="fb"></div>`;
   const ok=card.querySelector('#ok');
   if(cur.t==='slider'){const rg=card.querySelector('#rg'),sv=card.querySelector('#sv');rg.oninput=()=>sv.textContent=fmt(+rg.value)}
   if(cur.t==='mc'||cur.t==='blank')card.querySelectorAll('.opts .o').forEach(b=>b.onclick=()=>{card.querySelectorAll('.opts .o').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ok.disabled=false;const g=card.querySelector('#gap');if(g)g.textContent=b.textContent});
   if(cur.t==='multi')card.querySelectorAll('.opts .o').forEach(b=>b.onclick=()=>{b.classList.toggle('sel');ok.disabled=!card.querySelector('.o.sel')});
   if(cur.t==='match')card.querySelectorAll('.chips').forEach(c=>c.querySelectorAll('.o').forEach(b=>b.onclick=()=>{c.querySelectorAll('.o').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ok.disabled=card.querySelectorAll('.chips .sel').length<cur.rows.length}));
+  if(cur.t==='search')bindSearch(ok);
   ok.onclick=check;
+}
+let WS=null;
+const N=10,COLS=['#1f9d61','#4fb3e8','#ff7a1a','#9b59b6','#e0457b','#16a2a5','#c9a227','#3b6fd8','#d6402b'];
+function makeGrid(words){
+  const D=[[0,1],[1,0],[1,1],[1,-1]],FILL='אבגדהוזחטיכלמנסעפצקרשת';
+  for(let t=0;t<200;t++){
+    const g=Array.from({length:N},()=>Array(N).fill('')),pl=[];let ok=true;
+    for(const w of [...words].sort((a,b)=>b.length-a.length)){
+      let placed=false;
+      for(let a=0;a<300&&!placed;a++){
+        const [dr,dc]=D[Math.random()*D.length|0],r=Math.random()*N|0,c=Math.random()*N|0,L=w.length;
+        const er=r+dr*(L-1),ec=c+dc*(L-1);if(er<0||er>=N||ec<0||ec>=N)continue;
+        let fit=true;for(let k=0;k<L;k++){const x=g[r+dr*k][c+dc*k];if(x&&x!==w[k]){fit=false;break}}
+        if(!fit)continue;const cs=[];for(let k=0;k<L;k++){g[r+dr*k][c+dc*k]=w[k];cs.push((r+dr*k)*N+c+dc*k)}
+        pl[words.indexOf(w)]=cs;placed=true}
+      if(!placed){ok=false;break}}
+    if(!ok)continue;
+    for(const row of g)for(let c=0;c<N;c++)if(!row[c])row[c]=FILL[Math.random()*FILL.length|0];
+    return {g,pl,found:new Set(),done:false}}
+}
+const cell=i=>card.querySelector(`#ws [data-i="${i}"]`);
+function line(a,b){const ar=a/N|0,ac=a%N,br=b/N|0,bc=b%N,dr=Math.sign(br-ar),dc=Math.sign(bc-ac),L=Math.max(Math.abs(br-ar),Math.abs(bc-ac));
+  if(!(ar===br||ac===bc||Math.abs(br-ar)===Math.abs(bc-ac)))return null;const o=[];for(let k=0;k<=L;k++)o.push((ar+dr*k)*N+ac+dc*k);return o}
+function bindSearch(ok){
+  const grid=card.querySelector('#ws');let start=null,sel=[],moved=false,tapStart=null;
+  const paint=()=>{grid.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));sel.forEach(i=>cell(i).classList.add('on'))};
+  const at=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.dataset&&el.dataset.i!=null&&grid.contains(el)?+el.dataset.i:null};
+  const tryWord=cs=>{if(!cs)return false;const s=cs.map(i=>WS.g[i/N|0][i%N]).join(''),r=[...s].reverse().join('');
+    const k=cur.w.findIndex((w,k)=>!WS.found.has(k)&&(w===s||w===r));
+    if(k<0)return false;WS.found.add(k);const col=COLS[k%COLS.length];
+    cs.forEach(i=>{const c=cell(i);c.classList.add('f','pop');c.style.background=col;setTimeout(()=>c.classList.remove('pop'),500)});
+    const b=card.querySelector(`.words [data-w="${k}"]`);b.classList.add('f');b.style.background=col;
+    if(WS.found.size===cur.w.length)setTimeout(()=>ok.click(),600);return true};
+  grid.addEventListener('pointerdown',e=>{if(WS.done)return;const i=at(e);if(i==null)return;e.preventDefault();start=i;moved=false;sel=[i];paint()});
+  grid.addEventListener('pointermove',e=>{if(start==null)return;const i=at(e);if(i==null)return;const l=line(start,i);if(l){if(i!==start)moved=true;sel=l;paint()}});
+  const up=()=>{if(start==null)return;
+    if(moved){tryWord(sel);sel=[];tapStart=null}
+    else if(tapStart==null){tapStart=start;sel=[start]}
+    else{const l=line(tapStart,start);tryWord(l);tapStart=null;sel=[]}
+    start=null;paint()};
+  grid.addEventListener('pointerup',up);grid.addEventListener('pointercancel',()=>{start=null;sel=[];paint()});
 }
 function check(){
   let pts=0,max=10,right=false;
@@ -159,10 +214,11 @@ function check(){
   if(cur.t==='mc'||cur.t==='blank'){const s=+card.querySelector('.o.sel').dataset.k;right=s===cur.a;pts=right?10:0;btns.forEach((b,k)=>{if(k===cur.a)b.classList.add('good');else if(k===s)b.classList.add('no')})}
   if(cur.t==='multi'){let c=0;btns.forEach((b,k)=>{const want=cur.a.includes(k),got=b.classList.contains('sel');if(want===got)c++;if(want)b.classList.add('good');else if(got)b.classList.add('no')});pts=Math.round(10*c/btns.length);right=c===btns.length}
   if(cur.t==='slider'){const v=+card.querySelector('#rg').value,d=Math.abs(v-cur.a);pts=d<=cur.tol?10:Math.max(0,Math.round(10-10*(d-cur.tol)/(cur.max/2)));right=d<=cur.tol;card.querySelector('#rg').disabled=true;card.querySelector('#sv').textContent=`${fmt(v)} ← ${fmt(cur.a)}`}
+  if(cur.t==='search'){const n=WS.found.size;pts=Math.round(10*n/cur.w.length);right=n===cur.w.length;cur.w.forEach((w,k)=>{if(!WS.found.has(k))WS.pl[k].forEach(c=>cell(c).classList.add('miss'))});WS.done=true}
   if(cur.t==='match'){let c=0;card.querySelectorAll('.chips').forEach((ch,ri)=>{const s=+ch.querySelector('.sel').dataset.k;if(s===cur.a[ri])c++;ch.querySelectorAll('.o').forEach((b,k)=>{if(k===cur.a[ri])b.classList.add('good');else if(k===s)b.classList.add('no')})});pts=Math.round(10*c/cur.rows.length);right=c===cur.rows.length}
   card.querySelectorAll('.o').forEach(b=>b.disabled=true);
   score+=pts;
-  const head=right?['בול!','מדויק!','נכון מאוד!','בדיוק כך!'][i%4]:(pts>0?`כמעט! ${pts} נקודות`:'לא בדיוק');
+  const head=cur.t==='search'?(right?'מצאתם את כולן!':`מצאתם ${WS.found.size} מתוך ${cur.w.length} – ${pts} נקודות`):right?['בול!','מדויק!','נכון מאוד!','בדיוק כך!'][i%4]:(pts>0?`כמעט! ${pts} נקודות`:'לא בדיוק');
   card.querySelector('#fb').innerHTML=`<div class="fb ${right?'':'x'}"><b>${head}</b>${cur.ex}</div>`;
   const ok=card.querySelector('#ok');ok.textContent=i<Q.length-1?'לתחנה הבאה':'לתעודה';ok.disabled=false;
   ok.onclick=()=>{i++;setProgress();i<Q.length?show():end();card.scrollIntoView({block:'start',behavior:'smooth'})};
