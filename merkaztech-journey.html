@@ -106,10 +106,10 @@ const Q=[
   ex:'רק כ-100 תלמידים בשנה. המקום היה בעל פוטנציאל שעוד לא מומש.'},
  {t:'mc',tag:'נקודת ההתחלה',q:'על מה התבססה הפעילות במרכז באותם ימים?',o:['השכרת כיתות ומעבדות מחשבים','קורסי ערב למבוגרים','חוגי ספורט ואומנות','תערוכות מדע לקהל הרחב'],a:0,
   ex:'מאז המרכז הפך למוקד פעילות חינוכי וטכנולוגי משמעותי.'},
- {t:'slider',tag:'הצמיחה',q:'וכמה תלמידים משרת המרכז היום בשנה?',min:0,max:3000,step:50,a:1700,over:true,tol:250,
-  ex:'מעל 1,700 תלמידים בשנה.'},
- {t:'mc',tag:'הצמיחה',q:'פי כמה גדל מספר התלמידים במרכז בתוך שנתיים?',o:['פי 2','פי 5','פי 10','פי 17'],a:3,
-  ex:'מכ-100 תלמידים ליותר מ-1,700 – פי 17 בתוך שנתיים בלבד.'},
+ {t:'slider',tag:'הצמיחה',q:'וכמה תלמידים משרת המרכז היום בשנה?',min:0,max:3000,step:50,a:1793,tol:250,
+  ex:'1,793 תלמידים בשנה.'},
+ {t:'mc',tag:'הצמיחה',q:'פי כמה גדל מספר התלמידים במרכז בתוך שנתיים?',o:['פי 2','פי 5','פי 10','כמעט פי 18'],a:3,
+  ex:'מכ-100 תלמידים ל-1,793 – כמעט פי 18 בתוך שנתיים בלבד.'},
  {t:'mc',tag:'המגמות',q:'אילו שלוש מגמות טכנולוגיות פועלות במרכז?',o:['חשמל, מכונות וביוטכנולוגיה','רובוטיקה, אדריכלות ותקשורת','מחשבים, צילום ותעופה','כימיה, פיזיקה ואסטרונומיה'],a:0,
   ex:'לכל מגמה ראש מגמה משלה, והן הלב של הלמידה הקבועה במרכז.'},
  {t:'mc',tag:'המגמות',q:'כמה בתי ספר על-יסודיים מאשדוד מגיעים למרכז מדי שבוע, כחלק מהשעות הקבועות של המגמות?',o:['3','7','12','20'],a:1,
@@ -138,9 +138,9 @@ const fmt=n=>n.toLocaleString('he-IL');
 function setProgress(){
   const p=i/Q.length;
   bus.style.insetInlineStart=`calc((100% - 44px) * ${p})`;
-  const target=Math.round(100+1600*p);
+  const target=Math.round(100+1693*p);
   const from=shownStu,t0=performance.now();
-  const step=t=>{const k=Math.min(1,(t-t0)/700);shownStu=Math.round(from+(target-from)*k);stu.textContent=fmt(shownStu)+(shownStu>=1700?'+\u200e':'');if(k<1)requestAnimationFrame(step)};
+  const step=t=>{const k=Math.min(1,(t-t0)/700);shownStu=Math.round(from+(target-from)*k);stu.textContent=fmt(shownStu);if(k<1)requestAnimationFrame(step)};
   requestAnimationFrame(step);
   scoreEl.textContent=score+' נקודות';
 }
@@ -213,7 +213,7 @@ function check(){
   const btns=[...card.querySelectorAll('.opts .o')];
   if(cur.t==='mc'||cur.t==='blank'){const s=+card.querySelector('.o.sel').dataset.k;right=s===cur.a;pts=right?10:0;btns.forEach((b,k)=>{if(k===cur.a)b.classList.add('good');else if(k===s)b.classList.add('no')})}
   if(cur.t==='multi'){let c=0;btns.forEach((b,k)=>{const want=cur.a.includes(k),got=b.classList.contains('sel');if(want===got)c++;if(want)b.classList.add('good');else if(got)b.classList.add('no')});pts=Math.round(10*c/btns.length);right=c===btns.length}
-  if(cur.t==='slider'){const v=+card.querySelector('#rg').value,d=Math.abs(v-cur.a);pts=d<=cur.tol?10:Math.max(0,Math.round(10-10*(d-cur.tol)/(cur.max/2)));right=d<=cur.tol;card.querySelector('#rg').disabled=true;card.querySelector('#sv').textContent=`${fmt(v)} ← ${cur.over?'מעל ':''}${fmt(cur.a)}`}
+  if(cur.t==='slider'){const v=+card.querySelector('#rg').value,d=Math.abs(v-cur.a);pts=d<=cur.tol?10:Math.max(0,Math.round(10-10*(d-cur.tol)/(cur.max/2)));right=d<=cur.tol;card.querySelector('#rg').disabled=true;card.querySelector('#sv').textContent=`${fmt(v)} ← ${fmt(cur.a)}`}
   if(cur.t==='search'){const n=WS.found.size;pts=Math.round(10*n/cur.w.length);right=n===cur.w.length;cur.w.forEach((w,k)=>{if(!WS.found.has(k))WS.pl[k].forEach(c=>cell(c).classList.add('miss'))});WS.done=true}
   if(cur.t==='match'){let c=0;card.querySelectorAll('.chips').forEach((ch,ri)=>{const s=+ch.querySelector('.sel').dataset.k;if(s===cur.a[ri])c++;ch.querySelectorAll('.o').forEach((b,k)=>{if(k===cur.a[ri])b.classList.add('good');else if(k===s)b.classList.add('no')})});pts=Math.round(10*c/cur.rows.length);right=c===cur.rows.length}
   card.querySelectorAll('.o').forEach(b=>b.disabled=true);
@@ -229,7 +229,7 @@ function end(){
   const msg=pct>=85?'אתם מכירים את המרכז מקרוב – מגיע לכם תואר שגרירי המרכז.':pct>=60?'הכרות טובה! יש עוד כמה הפתעות שמחכות לכם במרכז.':'עכשיו אתם יודעים הרבה יותר על המרכז – בואו לבקר!';
   card.innerHTML=`<div class="cert"><span class="tag">סיימתם את המסע</span><h2>מומחי המרכז הטכנולוגי</h2><p>המרכז הטכנולוגי אשדוד</p>
   <div class="big">${score}/${Q.length*10}</div><p>${msg}</p>
-  <p class="closing">מכ-100 ליותר מ-1,700 תלמידים בשנתיים בלבד – הבית לקידום תלמידי המחר.</p>
+  <p class="closing">מכ-100 ל-1,793 תלמידים בשנתיים בלבד – הבית לקידום תלמידי המחר.</p>
   <button class="go" id="again">לשחק שוב</button></div>`;
   card.querySelector('#again').onclick=()=>{i=0;score=0;setProgress();show()};
   confetti();
