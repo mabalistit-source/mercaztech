@@ -49,7 +49,7 @@ a{color:var(--main)}
 h1{font-size:clamp(4rem,10vw,7.5rem);color:var(--main);line-height:.95}
 .role{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;line-height:1.3;margin:18px 0 30px;max-width:20ch}
 .hero-art{align-self:stretch;position:relative}
-.hero-art svg{position:absolute;inset-block:0;margin-block:auto;right:-30px;width:760px;height:auto;filter:drop-shadow(0 12px 9px rgba(11,79,92,.25))}
+.hero-art>svg{position:absolute;inset-block:0;margin-block:auto;right:-30px;width:760px;height:auto;filter:drop-shadow(0 12px 9px rgba(11,79,92,.25))}
 /* tiles */
 .tile{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1/1.06;border:0;border-radius:14px;padding:0;overflow:hidden}
 .tile svg{width:66%;height:auto;transition:transform .25s}
@@ -189,7 +189,7 @@ footer p{color:#c9d6d9}
  .top .wrap{height:62px}
  .hero .wrap{grid-template-columns:1fr;min-height:0}
  .hero-text{padding-block:44px 14px}
- .hero-art{height:340px}.hero-art svg{width:520px;right:-26px;top:0;bottom:auto;margin:0}
+ .hero-art{height:340px}.hero-art>svg{width:520px;right:-26px;top:0;bottom:auto;margin:0}
  .grid{grid-template-columns:1fr 1fr;gap:30px 14px}.domains{gap:28px 14px;margin-top:36px}
  .item h3{font-size:1.02rem}.item p{font-size:.93rem}
  .domain h3{font-size:1.1rem}
@@ -222,7 +222,7 @@ h1{font-size:clamp(9rem,21vw,16.5rem);line-height:.78;color:var(--sun)}
 .role{font-weight:700;font-size:clamp(1.5rem,2.6vw,2.1rem);margin:34px 0 30px}
 .hero .btn{background:var(--coral);color:var(--ink);min-height:60px;font-size:1.2rem}
 .hero .btn:hover{background:#fff}
-.hero-art svg{filter:none;overflow:visible}
+.hero-art>svg{filter:none;overflow:visible}
 .obj{cursor:pointer;transform-box:fill-box;transform-origin:center;translate:calc(var(--px,0)*var(--d)*1px) calc(var(--py,0)*var(--d)*1px);animation:land .7s cubic-bezier(.3,1.5,.5,1) calc(var(--i)*.09s) backwards}
 .obj.boing{animation:boing .7s cubic-bezier(.3,1.5,.5,1)}
 .bar{transform-box:fill-box;transform-origin:bottom;animation:grow .8s cubic-bezier(.3,1.4,.5,1) .7s backwards}
@@ -278,7 +278,7 @@ h1{font-size:clamp(9rem,21vw,16.5rem);line-height:.78;color:var(--sun)}
 dialog{border-radius:30px}
 /* moving parts: play once in view, again on hover */
 .mv{transform-box:fill-box;transform-origin:center}
-.play .mv,.tile:hover .mv,.domain:hover .mv{animation:var(--a) 1s cubic-bezier(.3,1.3,.5,1) both}
+.play .mv,.tile:hover .mv,.domain:hover .mv,.topics button:hover .mv{animation:var(--a) 1s cubic-bezier(.3,1.3,.5,1) both}
 .play .d1,.tile:hover .d1{animation-delay:.12s}.play .d2,.tile:hover .d2{animation-delay:.24s}
 .spin{--a:spin}.pop{--a:pop;transform-origin:bottom}.grow{--a:grow;transform-origin:bottom}.wave{--a:wave;transform-origin:right}.pull{--a:pull}.write{--a:write}.drop{--a:drop}.shake{--a:shake}.rise{--a:rise}.hop{--a:hop;transform-origin:bottom}.plug{--a:plug}
 @keyframes spin{from{transform:rotate(-540deg)}}
@@ -317,6 +317,50 @@ dialog{border-radius:30px}
 .add{border-color:var(--violet);color:var(--violet)}.add.added{background:var(--violet)}
 .tariff .amount{color:var(--teal)}
 input[type=range],.attach input{accent-color:var(--teal)}
+/* opening: a laptop visitors can click through */
+.hero .wrap{grid-template-columns:5fr 6fr;grid-template-rows:1fr auto auto 1fr;column-gap:40px;align-items:start;min-height:min(640px,calc(100svh - 110px));padding-block:20px 50px}
+h1{font-size:clamp(4.2rem,8.6vw,7.2rem);line-height:.9}
+.hero-text{grid-area:2/1;padding:0}
+.role{margin:20px 0 28px;max-width:19ch}
+.hero .wrap>.btn{grid-area:3/1;justify-self:start}
+.hero-art{grid-area:1/2/5/3;align-self:center;padding:46px 34px 92px}
+.hero-art>svg{inset:0;width:100%;height:100%;margin:0;right:auto}
+.laptop{position:relative}
+.screen{background:#fff;color:var(--ink);border:12px solid var(--ink);border-radius:22px 22px 8px 8px;height:356px;padding:16px 18px;display:flex;flex-direction:column;overflow:hidden}
+.base{height:20px;margin-inline:-26px;background:#24477c;border-radius:4px 4px 18px 18px}
+.base::after{content:"";display:block;width:96px;height:8px;margin:auto;background:var(--ink);border-radius:0 0 8px 8px}
+.ask{font-weight:800;font-size:1.5rem;line-height:1.2;margin-bottom:12px}
+.topics{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.topics button{border:0;border-radius:18px;display:flex;align-items:center;gap:8px;padding:6px 14px;font-weight:800;font-size:1.15rem;line-height:1.15;text-align:start;overflow:hidden;color:var(--ink);transition:scale .15s}
+.topics button:hover{scale:1.03}.topics button:active{scale:.95}
+.topics .c-a{color:#fff}
+.topics svg{width:88px;height:88px;flex:none;margin-inline-start:auto}
+.show{flex:1;display:grid;grid-template-columns:42% 1fr;gap:18px;min-height:0;animation:slide .35s cubic-bezier(.2,.8,.3,1)}
+.show .tile{height:100%;aspect-ratio:auto;border-radius:18px;min-height:0}
+.show .tile svg{width:78%;max-height:92%}
+.show .txt{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.show h3{font-size:1.45rem;line-height:1.15}
+.show p{color:var(--mute)}
+.show .cost{color:var(--teal);font-weight:800}
+.show .more{border:0;background:none;padding:0;min-height:40px;text-align:start;text-decoration:underline;text-underline-offset:4px;color:var(--violet);font-weight:700}
+.show .add{align-self:start;padding:0 18px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.nav button{border:0;background:var(--mist);border-radius:99px;min-height:44px;padding:0 16px;font-weight:700}
+.nav button.next{background:var(--main);color:#fff}
+.nav button,.nav span{white-space:nowrap}
+.nav span{color:var(--mute);font-weight:700}
+@keyframes slide{from{opacity:0;transform:translateX(-46px)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;grid-template-rows:none;min-height:0;padding-block:26px 56px;justify-items:stretch}.hero-text,.hero-art,.hero .wrap>.btn{grid-area:auto}.hero-art{height:auto;width:100%;max-width:560px;justify-self:center}.role{margin-bottom:0;max-width:none}.hero .wrap>.btn{justify-self:center}}
+@media(max-width:680px){
+ h1{font-size:4.4rem}.role{font-size:1.25rem;margin-top:12px}
+ .hero-art{height:auto;padding:26px 8px 70px}
+ .hero-art>svg{width:100%;right:auto;top:0}
+ .screen{border-width:9px;padding:12px;height:322px}.base{margin-inline:-12px;height:16px}
+ .ask{font-size:1.3rem;margin-bottom:9px}
+ .topics button{flex-direction:column;justify-content:center;gap:2px;padding:6px;text-align:center;font-size:1.05rem}.topics svg{width:66px;height:66px;margin:0;order:-1}
+ .nav button{padding:0 13px;font-size:1rem}.nav span{font-size:1rem}
+ .show{gap:12px;grid-template-columns:36% 1fr}.show h3{font-size:1.12rem}.show p{font-size:.95rem;line-height:1.35}.show .add{padding:0 13px;font-size:.98rem}
+}
 @media(prefers-reduced-motion:reduce){*,.play .mv,.tile:hover .mv{animation:none!important}}
 @media print{.top,.filters,.pick,.match-sec,.inq{display:none}}
 </style>
@@ -329,19 +373,19 @@ input[type=range],.attach input{accent-color:var(--teal)}
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap">
-  <div class="hero-text"><h1>שרי<br>חזי</h1><p class="role">מומחית לחדשנות, בינה מלאכותית וטכנולוגיות למידה</p><a class="btn" href="#catalog">לקטלוג ההרצאות והסדנאות</a></div>
-  <div class="hero-art"><svg viewBox="0 0 760 680" aria-hidden="true">
-<path d="M560 470C700 560 640 690 470 650S250 560 300 430 120 300-40 420" fill="none" stroke="#0b1d3f" stroke-width="13" stroke-linecap="round"/>
-<g class="obj" style="--d:.5;--i:0"><g transform="rotate(-13 330 270)"><rect x="110" y="90" width="430" height="290" rx="18" fill="#0b1d3f"/><rect x="128" y="108" width="394" height="254" rx="5" fill="#fff"/>
-<path d="M330 140h160" stroke="#0b2a5b" stroke-width="15" stroke-linecap="round"/><path d="M390 170h100" stroke="#cddbe6" stroke-width="11" stroke-linecap="round"/>
-<rect x="172" y="250" width="56" class="bar" height="84" rx="5" fill="#8b5cf6"/><rect x="246" y="200" width="56" class="bar" height="134" rx="5" fill="#cdb8ff"/><rect x="320" y="276" width="56" class="bar" height="58" rx="5" fill="#5fdbe4"/><rect x="394" y="226" width="56" class="bar" height="108" rx="5" fill="#12a5b4"/>
-<path d="M66 382h518l24 40a12 12 0 0 1-11 18H53a12 12 0 0 1-11-18z" fill="#24477c"/><rect x="266" y="394" width="118" height="24" rx="6" fill="#0b1d3f"/></g></g>
-<g class="obj" style="--d:1.1;--i:1"><g transform="rotate(14 120 520)"><rect x="20" y="410" width="200" height="250" rx="10" fill="#cdb8ff"/><rect x="20" y="410" width="34" height="250" rx="10" fill="#a78bfa"/><rect x="82" y="456" width="106" height="60" rx="5" fill="#fff"/><path d="M172 410v80l-13-13-13 13v-80z" fill="#8b5cf6"/></g></g>
-<g class="obj" style="--d:1.6;--i:2"><g transform="rotate(8 610 130)"><rect x="560" y="60" width="118" height="118" fill="#5fdbe4"/><path d="M585 100h68M585 122h68M585 144h40" stroke="#0b1d3f" stroke-width="7" stroke-linecap="round"/></g></g>
-<g class="obj" style="--d:1.9;--i:3"><g transform="rotate(-9 610 210)"><rect x="586" y="164" width="104" height="104" fill="#12a5b4"/><path d="M614 218l18 18 32-40" fill="none" stroke="#0b1d3f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></g>
-<g class="obj" style="--d:1.4;--i:4"><g transform="rotate(38 500 480)"><path d="M462 440h76l-16 190a22 22 0 0 1-44 0z" fill="#0b1d3f"/><rect x="452" y="420" width="96" height="30" rx="8" fill="#5fdbe4"/><rect x="488" y="490" width="24" height="44" rx="12" fill="#8b5cf6"/><circle cx="500" cy="362" r="68" fill="#c9f2f5"/><clipPath id="mh"><circle cx="500" cy="362" r="68"/></clipPath><g stroke="#0b1d3f" stroke-width="5" fill="none" clip-path="url(#mh)"><path d="M432 326h116M432 362h136M442 398h116M464 306v112M500 294v136M536 306v112"/></g></g></g>
-<g class="obj" style="--d:.9;--i:5"><g><circle cx="330" cy="566" r="66" fill="#fff"/><path d="M272 596l-36 22" stroke="#fff" stroke-width="22" stroke-linecap="round"/><circle cx="330" cy="566" r="50" fill="#24477c"/><path d="M308 552c8-12 34-12 40 2" stroke="#7fe3ea" stroke-width="6" fill="none" stroke-linecap="round"/></g></g>
-</svg></div>
+  <div class="hero-text"><h1>שרי חזי</h1><p class="role">מומחית לחדשנות, בינה מלאכותית וטכנולוגיות למידה</p></div>
+  <div class="hero-art">
+<svg viewBox="0 0 600 540" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+
+<g transform="translate(-60 -6)"><g class="obj" style="--d:1.6;--i:2"><g transform="rotate(8 610 130)"><rect x="560" y="60" width="118" height="118" fill="#5fdbe4"/><path d="M585 100h68M585 122h68M585 144h40" stroke="#0b1d3f" stroke-width="7" stroke-linecap="round"/></g></g></g>
+<g transform="translate(-46 -40)"><g class="obj" style="--d:1.9;--i:3"><g transform="rotate(-9 610 210)"><rect x="586" y="164" width="104" height="104" fill="#12a5b4"/><path d="M614 218l18 18 32-40" fill="none" stroke="#0b1d3f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g transform="translate(-26 -150) scale(.95)"><g class="obj" style="--d:1.1;--i:1"><g transform="rotate(14 120 520)"><rect x="20" y="410" width="200" height="250" rx="10" fill="#cdb8ff"/><rect x="20" y="410" width="34" height="250" rx="10" fill="#a78bfa"/><rect x="82" y="456" width="106" height="60" rx="5" fill="#fff"/><path d="M172 410v80l-13-13-13 13v-80z" fill="#8b5cf6"/></g></g></g>
+<g transform="translate(432 484) scale(.6) rotate(78) translate(-500 -480)"><g class="obj" style="--d:1.4;--i:4"><g transform="rotate(0)"><path d="M462 440h76l-16 190a22 22 0 0 1-44 0z" fill="#0b1d3f"/><rect x="452" y="420" width="96" height="30" rx="8" fill="#5fdbe4"/><rect x="488" y="490" width="24" height="44" rx="12" fill="#8b5cf6"/><circle cx="500" cy="362" r="68" fill="#c9f2f5"/><clipPath id="mh"><circle cx="500" cy="362" r="68"/></clipPath><g stroke="#0b1d3f" stroke-width="5" fill="none" clip-path="url(#mh)"><path d="M432 326h116M432 362h136M442 398h116M464 306v112M500 294v136M536 306v112"/></g></g></g></g>
+<g transform="translate(-111 86) scale(.7)"><g class="obj" style="--d:.9;--i:5"><g><circle cx="330" cy="566" r="66" fill="#fff"/><path d="M272 596l-36 22" stroke="#fff" stroke-width="22" stroke-linecap="round"/><circle cx="330" cy="566" r="50" fill="#24477c"/><path d="M308 552c8-12 34-12 40 2" stroke="#7fe3ea" stroke-width="6" fill="none" stroke-linecap="round"/></g></g></g>
+</svg>
+<div class="laptop"><div class="screen" id="screen" aria-live="polite"></div><div class="base"></div></div>
+</div>
+<a class="btn" href="#catalog">לקטלוג המלא</a>
 </div></section>
 <div class="ribbon" aria-hidden="true"><div id="ribbon"><span>ניהול שינוי</span><i></i><span>בינה מלאכותית</span><i></i><span>מצגות שמחזיקות קהל</span><i></i><span>קורסים אינטראקטיביים</span><i></i><span>מרחבי חדשנות</span><i></i><span>למידה פעילה</span><i></i><span>ניהול שינוי</span><i></i><span>בינה מלאכותית</span><i></i><span>מצגות שמחזיקות קהל</span><i></i><span>קורסים אינטראקטיביים</span><i></i><span>מרחבי חדשנות</span><i></i><span>למידה פעילה</span><i></i><span>ניהול שינוי</span><i></i><span>בינה מלאכותית</span><i></i><span>מצגות שמחזיקות קהל</span><i></i><span>קורסים אינטראקטיביים</span><i></i><span>מרחבי חדשנות</span><i></i><span>למידה פעילה</span><i></i></div></div>
 
@@ -716,7 +760,7 @@ FAQ.forEach(function(pair){
 renderFilters(); renderGrid(); renderSelected(); calc();
 /* life: scroll ribbon, depth on hero objects, tiles that wake up, confetti */
 var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-var svg=document.querySelector(".hero-art svg"), rib=document.getElementById("ribbon");
+var svg=document.querySelector(".hero-art>svg"), rib=document.getElementById("ribbon");
 document.querySelectorAll(".obj").forEach(function(o){
   o.addEventListener("pointerdown",function(){ if(calm) return; o.classList.remove("boing"); o.getBoundingClientRect(); o.classList.add("boing"); });
 });
@@ -737,6 +781,28 @@ function confetti(el,n){
   })(i);
 }
 wakeAll(document);
+/* live screen in the opening */
+var SHORT={a:"ניהול שינוי",b:"מצגות",c:"קורסים",d:"ייעוץ והטמעת AI"}, screenEl=$("screen");
+function screenHome(focus){
+  screenEl.removeAttribute("data-id");
+  screenEl.innerHTML='<p class="ask">על מה נדבר? לחצו ותראו</p><div class="topics"></div>';
+  Object.keys(CATS).forEach(function(k){
+    var b=document.createElement("button"); b.type="button"; b.className="tile-btn c-"+k; b.innerHTML="<span>"+SHORT[k]+"</span>"+art(FACE[k]);
+    b.addEventListener("click",function(){ screenShow(k,0); }); screenEl.lastChild.appendChild(b);
+    if(k===focus) b.focus({preventScroll:true});
+  });
+}
+function screenShow(k,n){
+  var list=ITEMS.filter(function(i){return i.cat===k}), it=list[n];
+  screenEl.dataset.id=it.id;
+  screenEl.innerHTML='<div class="show"><div class="tile play c-'+k+'">'+art(it.id)+'</div><div class="txt"><h3>'+it.title+"</h3><p>"+it.dur+'</p><p class="cost">'+PRICE[it.price]+'</p><button type="button" class="more">במה מדובר?</button><button type="button" class="add"></button></div></div><div class="nav"><button type="button" class="back">לכל הנושאים</button><span>'+(n+1)+" מתוך "+list.length+'</span><button type="button" class="next">הבאה</button></div>';
+  screenEl.querySelector(".more").addEventListener("click",function(){ openItem(it); });
+  screenEl.querySelector(".add").addEventListener("click",function(e){ toggleItem(it); if(state.selected[it.id]) confetti(e.currentTarget,16); });
+  screenEl.querySelector(".back").addEventListener("click",function(){ screenHome(k); });
+  var nx=screenEl.querySelector(".next"); nx.addEventListener("click",function(){ screenShow(k,(n+1)%list.length); }); nx.focus({preventScroll:true});
+  syncButtons();
+}
+screenHome();
 </script>
 </body>
 </html>
