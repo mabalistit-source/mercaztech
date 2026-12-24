@@ -466,7 +466,7 @@ h1{font-size:clamp(4.2rem,8.6vw,7.2rem);line-height:.9}
         <p class="copy-msg" id="copyMsg" role="status"></p>
         <textarea id="inquiryText" readonly aria-label="טקסט הפנייה"></textarea>
         <button class="btn line" type="button" id="copyBtn" style="margin-top:12px" hidden>העתקת הפנייה</button>
-        <p class="privacy">די בטלפון או במייל. הפרטים נשמרים לצורך חזרה אליכם בלבד.</p>
+        <p class="privacy">די בטלפון או במייל. הפרטים נשלחים לשרי לצורך חזרה אליכם בלבד.</p>
       </form>
       <div class="sent" id="sent" tabindex="-1" hidden>
         <h3>הפנייה נשלחה ✓</h3>
@@ -644,6 +644,20 @@ function asText(f){
   if(f.email) l.push("מייל: "+f.email);
   return l.join("\n");
 }
+// שליחה למייל דרך FormSubmit. אחרי ההפעלה אפשר להחליף את הכתובת בכינוי שהם שולחים
+var MAIL_TO=["mabalistit","gmail.com"].join("@");
+async function sendMail(f){
+  var d={_subject:"פנייה חדשה מהקטלוג: "+f.name,_template:"table",_captcha:"false","שם":f.name};
+  if(f.phone){ d["טלפון"]=f.phone; d["וואטסאפ"]="https://wa.me/"+f.phone.replace(/\D/g,"").replace(/^00/,"").replace(/^0/,"972"); }
+  if(f.email){ d["מייל"]=f.email; d._replyto=f.email; }
+  if(f.org) d["ארגון"]=f.org;
+  if(f.items.length) d["פריטים שנבחרו"]=f.items.map(function(i){return i.title+" ("+i.dur+")"}).join(" | ");
+  if(f.estimate) d["חישוב מחיר"]=f.estimate;
+  if(f.msg) d["הודעה"]=f.msg;
+  var r=await fetch("https://formsubmit.co/ajax/"+MAIL_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+  var j=await r.json();
+  if(!r.ok||String(j.success)!=="true") throw new Error(j.message||"mail "+r.status);
+}
 function fieldError(id,text){ $(id).setAttribute("aria-invalid","true"); $(id).focus(); $("copyMsg").textContent=text; }
 $("inquiryForm").addEventListener("input",function(e){ e.target.removeAttribute("aria-invalid"); });
 $("inquiryForm").addEventListener("submit",async function(e){
@@ -659,13 +673,16 @@ $("inquiryForm").addEventListener("submit",async function(e){
   if($("fSite").value) return;
   btn.disabled=true; btn.textContent="שולח…";
   try{
-    var send=(async function(){
+    var toDb=(async function(){
       var client=(await (await import("./merkaztech-supabase.js")).loadSupabase()).client;
       var r=await client.rpc("submit_catalog_inquiry",{p_name:f.name,p_org:f.org,p_phone:f.phone,p_email:f.email,p_message:f.msg,
         p_items:f.items.map(function(i){return i.title}),p_estimate:f.estimate});
       if(r.error) throw r.error;
     })();
-    await Promise.race([send,new Promise(function(_,no){setTimeout(function(){no(new Error("timeout"))},20000)})]);
+    toDb.catch(function(e){ console.warn("db",e); });
+    var toMail=sendMail(f); toMail.catch(function(e){ console.warn("mail",e); });
+    // די באחד מהם: המייל לשרי או השמירה במרחב הניהול
+    await Promise.race([Promise.any([toMail,toDb]),new Promise(function(_,no){setTimeout(function(){no(new Error("timeout"))},20000)})]);
     $("sentText").textContent="תודה, "+f.name+". שרי תחזור אליכם "+(f.phone?"לטלפון "+"\u2066"+f.phone+"\u2069":"למייל "+f.email)+".";
     $("inquiryForm").hidden=true; $("sent").hidden=false; $("sent").focus(); confetti($("sent"),50);
     state.selected={}; $("attachCalc").checked=false; syncButtons(); renderSelected();
