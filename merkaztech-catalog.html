@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#1fa6bf">
 <link rel="icon" href="data:,">
 <title>קטלוג תכניות לימוד תשפ״ז — המרכז הטכנולוגי אשדוד</title>
-<meta name="description" content="40 סדנאות, מעבדות ותכניות לכיתות ד׳ עד י״ב: ביוטכנולוגיה, הנדסת מכונות, הנדסת חשמל, יזמות ו־STEM.">
+<meta name="description" content="39 סדנאות, מעבדות ותכניות לכיתות ה׳ עד י״ב: ביוטכנולוגיה, הנדסת מכונות, הנדסת חשמל, יזמות ו־STEM.">
 <meta property="og:title" content="קטלוג תכניות לימוד תשפ״ז — המרכז הטכנולוגי אשדוד">
-<meta property="og:description" content="בחרו כיתה, גלו מה מתאים לה ושלחו פנייה. 40 סדנאות, מעבדות ותכניות.">
+<meta property="og:description" content="בחרו כיתה, גלו מה מתאים לה ושלחו פנייה. 39 סדנאות, מעבדות ותכניות.">
 <meta property="og:image" content="https://mabalistit-source.github.io/mercaztech/merkaztech-catalog/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -167,7 +167,7 @@ footer img{height:54px;width:auto}
  h1{font-size:clamp(3rem,14.5vw,5rem)}
  .stage{order:3;margin-top:22px;max-width:480px;align-self:center}
  .ask{margin-top:22px}.ask>p{font-size:1.15rem}
- .grades{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.grades button{width:100%;height:auto;aspect-ratio:1;min-height:0;font-size:1rem;border-width:1.5px}
+ .grades{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.grades button{width:100%;height:auto;aspect-ratio:1;min-height:0;font-size:1rem;border-width:1.5px}
  .ask .btn{width:100%}
  .vision .wrap{grid-template-columns:1fr}.vision img{width:86vw}
  .bar .wrap{gap:8px;padding-block:8px}.chips{overflow-x:auto;scrollbar-width:none;margin-inline:-22px;padding-inline:22px;max-width:100vw}
@@ -262,16 +262,16 @@ footer img{height:54px;width:auto}
 <script>
 "use strict";
 var $=function(i){return document.getElementById(i)}, P=PROGRAMS, T=TRACKS;
-var GN={4:"ד׳",5:"ה׳",6:"ו׳",7:"ז׳",8:"ח׳",9:"ט׳",10:"י׳",11:"י״א",12:"י״ב"};
+var GN={5:"ה׳",6:"ו׳",7:"ז׳",8:"ח׳",9:"ט׳",10:"י׳",11:"י״א",12:"י״ב"};
 var st={g:0,len:"all",q:"",sel:[]};
 var GROUP=15;
 function img(p){return "./merkaztech-catalog/"+p.id+".webp"}
 function nis(n){return n.toLocaleString("he-IL")+" ₪"}
 function grades(p){var a=p.g[0],b=p.g[p.g.length-1];return "כיתות "+GN[a]+"–"+GN[b]}
 function meets(p){return p.sText||(p.s===1?"מפגש אחד":p.s===2?"שני מפגשים":p.s+" מפגשים")}
-function unit(p){return p.unit==="student"?"לתלמיד":p.unit==="box"?"לקופסה, לפחות "+p.min+" לבית ספר":"לתכנית, עד 15 תלמידים"}
-function cost(p,n){return p.unit==="student"?p.price*n:p.unit==="box"?p.price*p.min:p.price*Math.ceil(n/GROUP)}
-function costNote(p,n){var k=Math.ceil(n/GROUP);return p.unit==="student"?nis(p.price)+" × "+n+(n===1?" תלמיד":" תלמידים"):p.unit==="box"?p.min+" קופסאות × "+nis(p.price):k===1?"קבוצה אחת":k+" קבוצות × "+nis(p.price)}
+function unit(p){return p.unit==="student"?"לתלמיד":"לתכנית, עד 15 תלמידים"}
+function cost(p,n){return p.unit==="student"?p.price*n:p.price*Math.ceil(n/GROUP)}
+function costNote(p,n){var k=Math.ceil(n/GROUP);return p.unit==="student"?nis(p.price)+" × "+n+(n===1?" תלמיד":" תלמידים"):k===1?"קבוצה אחת":k+" קבוצות × "+nis(p.price)}
 function countText(n){return n===1?"תכנית אחת":n+" תכניות"}
 
 /* hero: the brain, and what the chosen grade can do */
@@ -298,7 +298,7 @@ function stage(){
   $("heroGo").textContent=!st.g?"לכל "+n+" התכניות":n===1?"לתכנית לכיתה "+GN[st.g]:"ל־"+n+" התכניות לכיתה "+GN[st.g];
 }
 function gradeBtns(box,all){
-  (all?[0]:[]).concat([4,5,6,7,8,9,10,11,12]).forEach(function(g){
+  (all?[0]:[]).concat([5,6,7,8,9,10,11,12]).forEach(function(g){
     var b=document.createElement("button");b.type="button";b.dataset.g=g;b.textContent=g?GN[g]:"כל הכיתות";if(g)b.setAttribute("aria-label","כיתה "+GN[g]);
     b.onclick=function(){st.g=(!all&&st.g===g)?0:g;sync()};box.appendChild(b);
   });
@@ -329,7 +329,7 @@ function render(){
     s.innerHTML='<div class="tab"><h2>'+T[k].name+"</h2><span aria-label=\""+countText(l.length)+'">'+l.length+"</span></div><div><p>"+T[k].line+'</p><div class="grid"></div></div>';
     l.forEach(function(p){
       var a=document.createElement("article");a.className="item";
-      a.innerHTML='<div class="pic"><img src="'+img(p)+'" alt="" loading="lazy"></div><h3><button type="button">'+p.title+"</button></h3><p>"+p.short+'</p><p class="meta">'+grades(p)+" · "+meets(p)+'</p><div class="foot"><div class="price"><b>'+nis(p.price)+"</b><small>"+(p.unit==="student"?"לתלמיד":p.unit==="box"?"לקופסה":"לקבוצה")+'</small></div><button type="button" class="add" data-id="'+p.id+'"></button></div>';
+      a.innerHTML='<div class="pic"><img src="'+img(p)+'" alt="" loading="lazy"></div><h3><button type="button">'+p.title+"</button></h3><p>"+p.short+'</p><p class="meta">'+grades(p)+" · "+meets(p)+'</p><div class="foot"><div class="price"><b>'+nis(p.price)+"</b><small>"+(p.unit==="student"?"לתלמיד":"לקבוצה")+'</small></div><button type="button" class="add" data-id="'+p.id+'"></button></div>';
       a.querySelector("h3 button").onclick=function(){show(p)};a.querySelector(".add").onclick=function(){toggle(p)};
       s.querySelector(".grid").appendChild(a);
     });
