@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>המרכז הטכנולוגי אשדוד – הצגה לוועדת חינוך</title>
+<style>
+@font-face{font-family:Karantina;src:url(merkaztech-committee/karantina-he.woff2) format('woff2');font-weight:700;unicode-range:U+0590-05FF,U+200C-200F,U+FB1D-FB4F;font-display:block}
+@font-face{font-family:Karantina;src:url(merkaztech-committee/karantina-la.woff2) format('woff2');font-weight:700;unicode-range:U+0000-00FF,U+2010-2027,U+2060;font-display:block}
+@font-face{font-family:Heebo;src:url(merkaztech-committee/heebo-he.woff2) format('woff2');font-weight:100 900;unicode-range:U+0590-05FF,U+200C-200F,U+FB1D-FB4F;font-display:block}
+@font-face{font-family:Heebo;src:url(merkaztech-committee/heebo-la.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+2010-2027,U+2060;font-display:block}
+section{background:#060607;color:#0A0A0B;font-family:'Heebo',Arial,sans-serif;font-size:32px;line-height:1.4;padding:0;}
+h1,h2,h3,p{margin:0;position:absolute;text-align:right;}
+h1,h2,h3{font-family:'Karantina','Heebo',Arial,sans-serif;font-weight:700;line-height:.76;}
+h1{font-size:360px;}h2{font-size:200px;}h3{font-size:64px;line-height:.9;}
+.k{font-family:'Karantina','Heebo',Arial,sans-serif;font-weight:700;line-height:.76;}
+.b{font-size:30px;font-weight:500;line-height:1.35;}
+.l{font-size:40px;font-weight:700;line-height:1.3;}
+.s{font-size:24px;font-weight:500;line-height:1.35;}
+.c{text-align:center;}
+.w{color:#FFFFFF;}.y{color:#FFC800;}.r{color:#E8132A;}.g{color:#3B4048;}
+.set{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;}
+.bar{position:absolute;}
+@keyframes zoom{from{transform:scale(1.07);}to{transform:scale(1);}}
+@keyframes rise{from{opacity:0;transform:translateY(90px);}to{opacity:1;transform:translateY(0px);}}
+@keyframes slam{from{opacity:0;transform:scale(1.35);}to{opacity:1;transform:scale(1);}}
+@keyframes slide{from{opacity:0;transform:translateX(260px);}to{opacity:1;transform:translateX(0px);}}
+@keyframes slideL{from{opacity:0;transform:translateX(-260px);}to{opacity:1;transform:translateX(0px);}}
+@keyframes draw{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+.zoom{animation:zoom 2.6s cubic-bezier(.16,1,.3,1) both;}
+.rise{animation:rise .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 100ms + 250ms);}
+.slam{animation:slam .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 100ms + 250ms);}
+.slide{animation:slide .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 100ms + 250ms);}
+.slideL{animation:slideL .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 100ms + 250ms);}
+.draw{transform-origin:right center;animation:draw .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 100ms + 250ms);}
+.fragment{opacity:0;transform:scale(1.35);transition:opacity .4s,transform .7s cubic-bezier(.16,1,.3,1);}
+.fragment.visible{opacity:1;transform:scale(1);}
+a{color:#0A0A0B;}
+
+html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:manipulation}
+#st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;direction:rtl;background:#000}
+section{position:absolute;inset:0;overflow:hidden;visibility:hidden} section.on,section.out{visibility:visible} section.on{z-index:2} section.out{z-index:1} section.over{z-index:3}
+section:not(.on) *{animation:none!important} iframe{border:0;pointer-events:none} video.set{display:block}
+#ui{position:fixed;left:12px;bottom:12px;z-index:9;display:flex;gap:6px;direction:ltr;opacity:0;transition:opacity .3s;font:600 15px Heebo,Arial,sans-serif} #ui.v{opacity:1}
+#ui button,#ui span{min-width:44px;height:44px;border:0;border-radius:22px;background:rgba(20,20,22,.72);color:#fff;font:inherit;padding:0 12px;cursor:pointer} #ui span{display:grid;place-items:center;cursor:default} #ui button:focus-visible{outline:3px solid #FFC800}
+@media (prefers-reduced-motion:reduce){section *{animation-duration:1ms!important;animation-delay:0ms!important}}
+</style></head><body><main id="st">
+<section id="cover" dir="rtl" lang="he" data-transition="push" data-transition-style="uncover left 900ms" style="background:#E6E9EC">
+<video class="set" src="merkaztech-committee/brain_loop.mp4" poster="merkaztech-committee/brain_poster.jpg" aria-label="מוח בתוך נורת זכוכית, בנוי מארבעה חלקים בצהוב, אדום, ירוק וכחול" muted playsinline preload="auto" loop></video>
+<img src="merkaztech-committee/ashdod-logo-wide.png" alt="לוגו עיריית אשדוד" style="position:absolute;left:1544px;top:60px;width:248px;height:134px;object-fit:contain">
+<h1 class=" slide" style="left:1092px;top:185px;width:700px;font-size:385px;--i:0.0;">המרכז</h1>
+<h1 class=" slide" style="left:1092px;top:461px;width:700px;font-size:243px;--i:1.5;">הטכנולוגי</h1>
+<h1 class=" slide" style="left:1092px;top:621px;width:700px;font-size:331px;--i:3.0;">אשדוד</h1>
+<p class="l rise" style="left:1342px;top:888px;width:450px;font-size:34px;--i:6;">התלמידים מספרים מה הם בונים כאן- <a href="https://mabalistit-source.github.io/mercaztech/merkaztech-tour.html">סיור קצר</a></p>
+<p class="s rise" style="left:1342px;top:988px;width:450px;font-size:26px;--i:7;">ועדת חינוך · שרי חזי, מנהלת המרכז</p>
+<img src="merkaztech-committee/qr-tour.png" alt="קוד לסריקה: סיור קצר במרכז" class="rise" style="position:absolute;left:1152px;top:892px;width:144px;height:144px;object-fit:contain;--i:7;">
+
+</section>
+<section id="vision" dir="rtl" lang="he" data-transition="push" data-transition-style="push left 700ms" style="background:#2F3FF0">
+<img class="set zoom" src="merkaztech-committee/vision.jpg" alt="גשר קשת מכרום שחוצה את השקופית">
+<template class="live" data-style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style><canvas id="c" width="1920" height="1080"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)'),S=Math.sin,K=Math.cos,PI=Math.PI,X=Math.max,N=Math.min;let t=0,st=null;
+const h=i=>{let x=S(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function glow(x,y,r,col,a){if(a<=0||r<=0)return;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.18,`rgba(${col},${a*.9})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
+function dot(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function at(P,u){let L=0,l=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);l.push(d);L+=d}let d=u*L;for(let i=0;i<l.length;i++){if(d<=l[i]||i==l.length-1){const k=N(1,d/l[i]);return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]}d-=l[i]}}
+const A=u=>[170+1580*u,690-640*(1-(2*u-1)**2)];
+function draw(){g.globalCompositeOperation='lighter';
+for(let k=0;k<4;k++){const u=1-((t*.13+k/4)%1);for(let j=0;j<26;j++){const v=N(1,u+j*.0045),p=A(v);glow(p[0],p[1],34-j,'150,190,255',(1-j/26)*.55)}}
+for(let k=0;k<11;k++){const q=(t*.42+h(k)*5)%3;if(q<1){const u=Math.round(h(k+Math.floor((t*.42+h(k)*5)/3)*13)*22+.5)/24,p=A(u),y=p[1]+(690-p[1])*q*q;for(let j=0;j<8;j++)glow(p[0],X(p[1],y-j*7),15-j,'190,215,255',(1-j/8)*.8*(1-q*.4))}}
+for(let k=0;k<7;k++){const x=1980-((t*230+k*300)%2100);for(let j=0;j<14;j++)glow(x+j*9,690,20-j,k%3==0?'255,200,0':k%3==1?'255,90,60':'160,255,190',(1-j/14)*.75)}}
+function loop(n){if(st===null)st=n;t=R.matches?3:(n-st)/1000;g.clearRect(0,0,1920,1080);g.globalCompositeOperation='source-over';draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);R.addEventListener('change',()=>{});
+</script></template>
+<p class="l w rise" style="left:1392px;top:64px;width:400px;font-size:40px;--i:0;">החזון שלנו</p>
+<h2 class="c w rise" style="left:560px;top:186px;width:800px;font-size:140px;--i:2;">גשר שמחבר בין</h2>
+<h2 class="c w slide" style="left:970px;top:360px;width:600px;font-size:214px;--i:4;">חדשנות<br>טכנולוגית</h2>
+<h2 class="c w slideL" style="left:350px;top:360px;width:600px;font-size:214px;--i:4;">למצוינות<br>חינוכית</h2>
+<h3 class="w rise" style="left:1412px;top:752px;width:380px;font-size:72px;--i:7;">לומדים דרך עשייה</h3>
+<p class="b w rise" style="left:1412px;top:824px;width:380px;font-size:29px;--i:7.5;">״מגרש משחקים״ פתוח לניסוי, ליצירה ולחקירה, בלמידה מבוססת פרויקטים</p>
+<h3 class="w rise" style="left:984px;top:752px;width:380px;font-size:72px;--i:8;">צומחים כבני אדם</h3>
+<p class="b w rise" style="left:984px;top:824px;width:380px;font-size:29px;--i:8.5;">פתרון בעיות ועבודת צוות מחזקים את הביטחון האישי</p>
+<h3 class="w rise" style="left:556px;top:752px;width:380px;font-size:72px;--i:9;">פותחים הזדמנויות</h3>
+<p class="b w rise" style="left:556px;top:824px;width:380px;font-size:29px;--i:9.5;">שיתופי פעולה עם התעשייה ושוויון הזדמנויות לכל תלמיד</p>
+<h3 class="w rise" style="left:128px;top:752px;width:380px;font-size:72px;--i:10;">מתפתחים מבפנים</h3>
+<p class="b w rise" style="left:128px;top:824px;width:380px;font-size:29px;--i:10.5;">פיתוח מקצועי בתוך הבית, לצוות המרכז ולצוותי החינוך</p>
+
+</section>
+<section id="org" dir="rtl" lang="he" data-transition="fade" data-transition-style="circle 800ms" style="background:#E6E9EC">
+<img class="set zoom" src="merkaztech-committee/org.jpg" alt="עץ מבנה כמו מובייל: לוחית שחורה למעלה, שתי לוחיות לבנות מתחתיה ושלושה דיסקים בצהוב, אדום וירוק">
+<template class="live" data-style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style><canvas id="c" width="1920" height="1080"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)'),S=Math.sin,K=Math.cos,PI=Math.PI,X=Math.max,N=Math.min;let t=0,st=null;
+const h=i=>{let x=S(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function glow(x,y,r,col,a){if(a<=0||r<=0)return;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.18,`rgba(${col},${a*.9})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
+function dot(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function at(P,u){let L=0,l=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);l.push(d);L+=d}let d=u*L;for(let i=0;i<l.length;i++){if(d<=l[i]||i==l.length-1){const k=N(1,d/l[i]);return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]}d-=l[i]}}
+const W=[[[960,235],[960,396],[1040,400],[1080,410]],[[960,235],[960,396],[880,400],[840,410]],[[960,235],[960,556],[1240,530],[1420,540],[1510,560],[1510,598]],[[960,235],[960,598]],[[960,235],[960,556],[680,530],[500,540],[410,560],[410,598]]],Q=['#0a0a0b','#0a0a0b','#FFC800','#F0182B','#19B34A'];
+function draw(){for(let k=0;k<5;k++)for(let m=0;m<2;m++){const u=((t*.3+k*.09+m*.5)%1);for(let j=9;j>=0;j--){const p=at(W[k],X(0,u-j*.012));g.globalAlpha=(1-j/10)*N(1,(1-u)*8,u*12);dot(p[0],p[1],10-j*.7,j?Q[k]:'#fff');if(!j){g.lineWidth=4;g.strokeStyle=Q[k];g.stroke()}}}g.globalAlpha=1;
+[[1510,'255,255,255'],[960,'255,255,255'],[410,'255,255,255']].forEach((d,i)=>{const a=t*.9+i*2.1;g.lineCap='round';for(let j=0;j<16;j++){g.strokeStyle=`rgba(${d[1]},${(1-j/16)*.95})`;g.lineWidth=9-j*.4;g.beginPath();g.arc(d[0],800,208,a-j*.05-.06,a-j*.05);g.stroke()}
+const w=(t*.35+i/3)%1;g.strokeStyle=['rgba(255,200,0,','rgba(240,24,43,','rgba(25,179,74,'][i]+(1-w)*.5+')';g.lineWidth=5*(1-w)+1;g.beginPath();g.arc(d[0],800,214+w*62,0,7);g.stroke()})}
+function loop(n){if(st===null)st=n;t=R.matches?3:(n-st)/1000;g.clearRect(0,0,1920,1080);g.globalCompositeOperation='source-over';draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);R.addEventListener('change',()=>{});
+</script></template>
+<h2 class=" slide" style="left:1272px;top:56px;width:520px;font-size:132px;--i:0;">הצוות שמוביל<br>את המרכז</h2>
+<h3 class="w c rise" style="left:720px;top:98px;width:480px;font-size:70px;--i:2;">שרי חזי</h3>
+<p class="b c w rise" style="left:720px;top:163px;width:480px;font-size:27px;--i:2.5;">מנהלת המרכז</p>
+<h3 class=" c rise" style="left:1110px;top:358px;width:440px;font-size:70px;--i:4;">אורפז לואי</h3>
+<p class="b c  rise" style="left:1110px;top:423px;width:440px;font-size:27px;--i:4.5;">מנהלת אדמיניסטרטיבית</p>
+<h3 class=" c rise" style="left:370px;top:358px;width:440px;font-size:70px;--i:5;">יצחק אפריאט</h3>
+<p class="b c  rise" style="left:370px;top:423px;width:440px;font-size:27px;--i:5.5;">מנהל לוגיסטי</p>
+<h3 class=" c rise" style="left:1330px;top:690px;width:360px;font-size:76px;--i:6;">אולגה ללוש</h3>
+<p class="b c  rise" style="left:1330px;top:762px;width:360px;font-size:27px;--i:6.5;">ראש מגמת<br>חשמל ואלקטרוניקה</p>
+<p class="b c  rise" style="left:1330px;top:846px;width:360px;font-size:26px;--i:7;line-height:1.32"><b>שמעון סטשבסקי</b>, טכנאי</p>
+<h3 class="w c rise" style="left:780px;top:672px;width:360px;font-size:76px;--i:7;">בר יצחקי</h3>
+<p class="b c w rise" style="left:780px;top:744px;width:360px;font-size:27px;--i:7.5;">ראש מגמת הנדסת מכונות</p>
+<p class="b c w rise" style="left:780px;top:791px;width:360px;font-size:26px;--i:8;line-height:1.32"><b>שמעון סטשבסקי</b>, טכנאי<br><b>מיטל קרין</b>, מדריכה<br><b>אלי אביסרה</b>, מדריך</p>
+<h3 class=" c rise" style="left:230px;top:690px;width:360px;font-size:76px;--i:8;">ד״ר לנה משניק</h3>
+<p class="b c  rise" style="left:230px;top:762px;width:360px;font-size:27px;--i:8.5;">ראש מגמת<br>ביוטכנולוגיה</p>
+<p class="b c  rise" style="left:230px;top:846px;width:360px;font-size:26px;--i:9;line-height:1.32"><b>מקסים אוברצ׳וק</b>, לבורנט</p>
+
+</section>
+<section id="question" dir="rtl" lang="he" data-transition="fade" style="background:#060607">
+<div class="bar" style="left:0px;top:0px;width:1920px;height:1080px;background:#060607"></div>
+<template class="live" data-style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style><canvas id="c" width="1920" height="1080"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)'),S=Math.sin,K=Math.cos,PI=Math.PI,X=Math.max,N=Math.min;let t=0,st=null;
+const h=i=>{let x=S(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function glow(x,y,r,col,a){if(a<=0||r<=0)return;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.18,`rgba(${col},${a*.9})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
+function dot(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function at(P,u){let L=0,l=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);l.push(d);L+=d}let d=u*L;for(let i=0;i<l.length;i++){if(d<=l[i]||i==l.length-1){const k=N(1,d/l[i]);return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]}d-=l[i]}}
+const C=[[473,710],[442,694],[463,742],[483,680],[418,718],[500,736],[447,660],[434,760],[516,690],[402,686],[488,770],[481,644],[397,746],[533,726],[415,646],[450,790],[524,656],[374,706],[522,772],[456,620],[401,781],[554,697],[380,654],[482,807],[510,622],[361,741],[556,754],[419,611],[423,813],[559,658],[351,681],[522,807],[480,595],[366,783],[580,720],[377,620],[461,834],[544,617],[333,722],[563,788],[437,582],[390,822],[589,675],[340,648],[508,838],[512,582],[334,770],[595,752],[388,587],[430,851],[579,626],[314,692],[556,823],[465,560],[354,818],[613,702],[341,612],[481,864],[549,581],[306,745],[599,789],[410,557],[393,858],[611,646],[305,655],[538,857],[502,548],[319,802],[628,738],[355,575],[447,882],[587,592],[285,712],[591,828],[443,534],[353,853],[636,677],[307,614],[509,885],[543,547],[288,775],[632,779],[379,542],[406,889],[622,614],[274,671],[571,865],[483,519],[314,836],[654,716],[320,574],[471,906],[585,557],[264,738],[625,822],[414,515],[361,886],[653,647],[274,626],[541,898]],r=10.00;const s=document.createElement('canvas');s.width=s.height=64;const G=s.getContext('2d'),q=G.createRadialGradient(24,17,1,32,32,31);q.addColorStop(0,'#fff6cf');q.addColorStop(.16,'#ffd637');q.addColorStop(.6,'#f0ac00');q.addColorStop(1,'#6b4300');G.fillStyle=q;G.beginPath();G.arc(32,32,31,0,7);G.fill();
+function draw(){const w=(t*.25)%1;g.globalCompositeOperation='lighter';glow(460,710,330,'255,190,0',.07+.04*S(t*1.4));g.globalCompositeOperation='source-over';
+C.forEach((p,i)=>{const dx=p[0]-460,dy=p[1]-710,d=Math.hypot(dx,dy),b=1+.05*S(t*1.5-d*.022),pp=X(0,1-Math.abs(d/260-w*1.5)*7),z=r*(1+.35*pp),x=460+dx*b+S(t*1.1+i)*2.4,y=710+dy*b+K(t*1.3+i*2)*2.4;g.drawImage(s,x-z,y-z,2*z,2*z)})}
+function loop(n){if(st===null)st=n;t=R.matches?3:(n-st)/1000;g.clearRect(0,0,1920,1080);g.globalCompositeOperation='source-over';draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);R.addEventListener('change',()=>{});
+</script></template>
+<h2 class="w slide" style="left:732px;top:76px;width:1060px;font-size:262px;--i:0;">כמה תלמידים<br>למדו במרכז<br>לפני שנתיים?</h2>
+<p class="k y fragment" data-fragment-index="1" style="left:1092px;top:716px;width:700px;font-size:380px">כ־100</p>
+<p class="l w fragment" data-fragment-index="1" style="left:792px;top:926px;width:310px;font-size:40px">לפני שנתיים</p>
+
+</section>
+<section id="boom" dir="rtl" lang="he" data-transition="push" data-transition-style="cover top 800ms" style="background:#060607">
+<video class="set" src="merkaztech-committee/boom_v.mp4" poster="merkaztech-committee/boom_poster.jpg" aria-label="המספר 1,793 בנוי מ־1,793 כדורים; מאה מהם צהובים" muted playsinline preload="auto"></video>
+<template class="live" data-style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style><canvas id="c" width="1920" height="1080"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)'),S=Math.sin,K=Math.cos,PI=Math.PI,X=Math.max,N=Math.min;let t=0,st=null;
+const h=i=>{let x=S(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function glow(x,y,r,col,a){if(a<=0||r<=0)return;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.18,`rgba(${col},${a*.9})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
+function dot(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function at(P,u){let L=0,l=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);l.push(d);L+=d}let d=u*L;for(let i=0;i<l.length;i++){if(d<=l[i]||i==l.length-1){const k=N(1,d/l[i]);return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]}d-=l[i]}}
+const T=[[783,684],[196,702],[1154,613],[278,524],[1659,202],[1525,506],[711,202],[1237,434],[1247,774],[1123,309],[1556,702],[804,542],[299,167],[1567,220],[1721,488],[969,506],[278,381],[1185,702],[1092,363],[1711,720],[1288,238],[1062,524],[1721,238],[804,220],[814,167],[1103,167],[1567,399],[206,149],[876,274],[1659,631],[1608,434],[1608,220],[1247,524],[763,649],[855,738],[1196,720],[1463,149],[1165,702],[845,256],[1628,113],[866,220],[1350,524],[319,309],[1165,381],[1134,470],[1154,327],[536,720],[804,470],[670,167],[907,363],[1494,95],[1237,470],[1103,702],[1360,363],[1340,363],[557,863],[299,774],[752,202],[897,524],[289,363],[763,756],[1360,434],[247,256],[1453,738],[1670,434],[1175,470],[1659,452],[505,774],[773,559],[1587,220],[824,684],[1288,702],[855,559],[1082,131],[1443,649],[278,274],[814,381],[1649,470],[886,184],[752,381],[1711,434],[278,95],[773,595],[1113,434],[773,167],[1031,399],[1608,363],[1319,184],[1484,399],[1268,738],[237,345],[721,220],[1731,149],[1185,417],[1330,631],[319,631],[299,595],[309,720],[247,542],[814,95],[289,327],[814,666],[1237,113],[1278,292],[1134,113],[1092,506],[763,184],[1051,256],[299,95],[1587,184],[721,434],[1268,95],[845,542],[732,131],[1350,417],[330,149],[1690,256],[1639,202],[1257,256],[1072,256],[1340,184],[1680,309],[1371,631],[289,399],[1113,756],[1680,524],[1731,327],[701,220],[1226,702],[557,827],[1082,345],[1649,113],[1299,113],[185,220],[866,720],[1639,488],[309,684],[763,149],[1154,149],[1597,774],[237,666],[783,184],[1701,595],[1597,524],[886,613],[928,363],[289,470],[783,577],[814,559],[309,506],[1618,524],[1330,274],[876,666],[897,559],[319,524],[1226,524],[1062,666],[1299,613],[1113,149],[1649,649],[763,470],[1196,149],[299,274],[1288,774],[866,434],[814,524],[824,149],[1268,417],[1618,666],[1268,381],[361,452],[1360,720],[1185,774],[1731,506],[536,756],[804,684],[1731,577],[1309,702],[876,345],[855,309],[1082,774],[1092,399],[258,631],[1556,381],[1525,220],[1288,559],[1484,149],[763,434],[1196,434],[1309,488],[350,149],[185,756],[1628,506],[536,863],[1319,220],[1659,666],[1711,470],[938,202],[309,470],[258,167],[1360,649],[1278,756],[1515,738],[330,113],[567,774],[1103,666],[1175,684],[1639,631],[1505,184],[794,559],[1082,309],[773,131],[340,202],[969,470],[1639,774],[1587,113],[1494,702],[392,720],[268,256],[1031,649],[1670,542],[1268,167],[907,113],[1247,202],[299,345],[1041,738],[1505,506],[1330,774],[1216,756],[804,720]],Y=[[845,113],[938,488],[1494,702],[1731,399],[680,220],[1371,524],[1649,613],[1587,220],[247,434],[1639,595],[1309,774],[876,452],[866,577],[1556,381],[897,274],[1340,684],[309,434],[1257,184],[1618,95],[1505,470],[804,613],[1165,131],[1721,345],[340,702],[536,720],[866,506],[505,774],[1567,149],[1031,220],[1062,631],[1340,363],[814,595],[1742,488],[1567,470],[1556,202],[824,613],[1701,631],[1113,363],[886,434],[845,756],[340,488],[1494,488],[794,381],[330,149],[1072,506],[1701,381],[1711,220],[1690,292],[917,488],[1031,327],[1577,167],[1278,363],[1556,738],[1608,613],[206,149],[227,720],[876,309],[1123,381],[1536,738],[278,595],[711,167],[309,506],[1175,470],[361,417],[350,363],[350,684],[1041,274],[855,202],[845,577],[1494,774],[1123,702],[227,684],[1340,756],[1639,631],[196,774],[1237,220],[1340,327],[824,434],[330,327],[1257,113],[1597,595],[1608,756],[1360,399],[299,95],[1453,774],[1123,524],[526,774],[1618,738],[917,238],[268,506],[1618,417],[1309,631],[1237,756],[670,167],[824,506],[1309,666],[1268,238],[1082,774],[1371,274],[845,363]];function draw(){const e=N(1,X(0,t-4.4));if(!e)return;g.globalCompositeOperation='lighter';
+T.forEach((p,i)=>{const q=(t*.5+h(i)*6)%6;if(q<1){const a=S(q*PI)*e,z=26*a;g.strokeStyle=`rgba(255,255,255,${a})`;g.lineWidth=2.4;g.beginPath();g.moveTo(p[0]-z,p[1]-4);g.lineTo(p[0]+z,p[1]-4);g.moveTo(p[0],p[1]-z-4);g.lineTo(p[0],p[1]+z-4);g.stroke();glow(p[0],p[1]-4,18*a,'200,220,255',a)}});
+const w=((t*420)%3200)-400;T.forEach(p=>{const k=X(0,1-Math.abs(p[0]+p[1]*.4-w)/150);glow(p[0],p[1],26,'210,225,255',k*.32*e)});
+Y.forEach((p,i)=>glow(p[0],p[1],34,'255,190,0',(.22+.22*S(t*2+i*.6))*e))}
+function loop(n){if(st===null)st=n;t=R.matches?3:(n-st)/1000;g.clearRect(0,0,1920,1080);g.globalCompositeOperation='source-over';draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);R.addEventListener('change',()=>{});
+</script></template>
+<h2 class="w rise" style="left:1192px;top:904px;width:600px;font-size:130px;--i:26;">היום</h2>
+<p class="b w rise" style="left:560px;top:922px;width:640px;font-size:32px;--i:28;">כל כדור הוא השתתפות אחת בפעילות במרכז</p>
+
+</section>
+<section id="tracks" dir="rtl" lang="he" data-transition="push" data-transition-style="push left 700ms" style="background:#E6E9EC">
+<video class="set" src="merkaztech-committee/tracks_v.mp4" poster="merkaztech-committee/tracks.jpg" aria-label="תרשים עמודות תלת־ממדי: חשמל 586, מכונות 712, ביוטכנולוגיה 478, מערכות תקשורת 17" muted playsinline preload="auto" loop></video>
+<template class="live" data-style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style><canvas id="c" width="1920" height="1080"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)'),S=Math.sin,K=Math.cos,PI=Math.PI,X=Math.max,N=Math.min;let t=0,st=null;
+const h=i=>{let x=S(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function glow(x,y,r,col,a){if(a<=0||r<=0)return;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.18,`rgba(${col},${a*.9})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
+function dot(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function at(P,u){let L=0,l=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);l.push(d);L+=d}let d=u*L;for(let i=0;i<l.length;i++){if(d<=l[i]||i==l.length-1){const k=N(1,d/l[i]);return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]}d-=l[i]}}
+function draw(){for(let k=0;k<4;k++){const q=(t*.45+k/4)%1,r=60+q*230;g.strokeStyle=`rgba(10,59,255,${(1-q)*.75})`;g.lineWidth=7*(1-q)+1;g.lineCap='round';for(const m of[0,PI]){g.beginPath();g.arc(240,846,r,m-.62,m+.62);g.stroke()}}
+const u=(t*.3)%1.6;for(let k=0;k<9;k++){const q=(t*.9+h(k))%1,a=-PI/2+(h(k+Math.floor(t*.9+h(k))*3)-.5)*2.6;g.globalAlpha=1-q;dot(1650+K(a)*q*150,565+S(a)*q*120+q*q*60,6*(1-q)+1,k%2?'#FFC800':'#fff');g.globalAlpha=1}}
+function loop(n){if(st===null)st=n;t=R.matches?3:(n-st)/1000;g.clearRect(0,0,1920,1080);g.globalCompositeOperation='source-over';draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);R.addEventListener('change',()=>{});
+</script></template>
+<h2 class=" slide" style="left:892px;top:64px;width:900px;font-size:220px;--i:0;">המגמות במרכז</h2>
+<h3 class="c  fragment" data-fragment-index="1" style="left:1460px;top:610px;width:440px;font-size:66px;">חשמל, בקרה ואנרגיה</h3>
+<p class="k c  fragment" data-fragment-index="1" style="left:1460px;top:680px;width:440px;font-size:220px;">586</p>
+<p class="b c  fragment" data-fragment-index="1" style="left:1460px;top:850px;width:440px;font-size:28px;">השתתפויות</p>
+<p class="b c  fragment" data-fragment-index="1" style="left:1460px;top:890px;width:440px;font-size:29px;font-weight:700">2,398 שעות · 13 בתי ספר</p>
+<h3 class="c w fragment" data-fragment-index="2" style="left:980px;top:502px;width:440px;font-size:66px;">מכונות ורובוטיקה</h3>
+<p class="k c w fragment" data-fragment-index="2" style="left:980px;top:572px;width:440px;font-size:220px;">712</p>
+<p class="b c w fragment" data-fragment-index="2" style="left:980px;top:742px;width:440px;font-size:28px;">השתתפויות</p>
+<p class="b c w fragment" data-fragment-index="2" style="left:980px;top:782px;width:440px;font-size:29px;font-weight:700">1,910.5 שעות · 17 בתי ספר</p>
+<h3 class="c  fragment" data-fragment-index="3" style="left:500px;top:703px;width:440px;font-size:66px;">ביוטכנולוגיה</h3>
+<p class="k c  fragment" data-fragment-index="3" style="left:500px;top:773px;width:440px;font-size:220px;">478</p>
+<p class="b c  fragment" data-fragment-index="3" style="left:500px;top:943px;width:440px;font-size:28px;">השתתפויות</p>
+<p class="b c  fragment" data-fragment-index="3" style="left:500px;top:983px;width:440px;font-size:29px;font-weight:700">244.5 שעות · 15 בתי ספר</p>
+<h3 class="c  fragment" data-fragment-index="4" style="left:20px;top:434px;width:440px;font-size:66px;">מערכות תקשורת</h3>
+<p class="k c  fragment" data-fragment-index="4" style="left:20px;top:504px;width:440px;font-size:220px;">17</p>
+<p class="b c  fragment" data-fragment-index="4" style="left:20px;top:674px;width:440px;font-size:28px;">השתתפויות</p>
+<p class="b c  fragment" data-fragment-index="4" style="left:20px;top:714px;width:440px;font-size:29px;font-weight:700">210 שעות · בית ספר אחד</p>
+<p class="s g rise" style="left:128px;top:72px;width:680px;font-size:24px;--i:9;">גובה כל עמודה תואם למספר ההשתתפויות. בית ספר יכול להשתתף ביותר ממגמה אחת. מקור: תכניות העבודה, 2026</p>
+
+</section>
+<section id="reach" dir="rtl" lang="he" data-transition="fade" data-transition-style="blinds 900ms" style="background:#E6E9EC">
+<video class="set" src="merkaztech-committee/reach_v.mp4" poster="merkaztech-committee/reach.jpg" aria-label="ארבעה מספרים תלת־ממדיים, גובה כל אחד לפי ערכו: 442 יסודי, 177 חטיבת ביניים, 950 תיכון, 109 הנדסאים" muted playsinline preload="auto" loop></video>
+<h2 class=" slide" style="left:732px;top:60px;width:1060px;font-size:236px;--i:0;">מי לומד במרכז:</h2>
+<h2 class=" slide" style="left:1152px;top:278px;width:640px;font-size:150px;--i:1.5;">מהיסודי ועד<br>ההנדסאים</h2>
+<h3 class="c rise" style="left:1425px;top:884px;width:300px;font-size:56px;--i:4.0;">יסודי</h3>
+<h3 class="c rise" style="left:1081px;top:884px;width:300px;font-size:56px;--i:5.5;">חטיבת ביניים</h3>
+<h3 class="c rise" style="left:517px;top:884px;width:300px;font-size:84px;--i:7.0;">תיכון</h3>
+<h3 class="c rise" style="left:0px;top:884px;width:300px;font-size:56px;--i:8.5;">הנדסאים י״ג–י״ד</h3>
+<p class="s g rise" style="left:392px;top:984px;width:1400px;font-size:24px;--i:10;">גובה כל מספר תואם לערכו (השתתפויות). בנוסף: 115 בנבחרות ובתכניות ללא שיוך לשכבה, ו־41 אנשי צוותי חינוך. מקור: תכניות העבודה, 2026</p>
+
+</section>
+<section id="special" dir="rtl" lang="he" data-transition="push" data-transition-style="cover top 800ms" style="background:#0DBBC6">
+<video class="set" src="merkaztech-committee/fitx_v.mp4" poster="merkaztech-committee/fitx.jpg" aria-label="שלוש צורות שונות, משושה, גל וגלגל שיניים, וכל אחת מתאימה בדיוק לשקע שלה" muted playsinline preload="auto" loop></video>
+<h3 class=" rise" style="left:892px;top:64px;width:900px;font-size:72px;--i:0;">חינוך מיוחד · פעילות STEM מותאמת</h3>
+<h1 class="w slide" style="left:108px;top:146px;width:1684px;font-size:238px;--i:1.5;">חליפה מותאמת לכל בי״ס</h1>
+<h2 class="c fragment" data-fragment-index="1" style="left:1300px;top:880px;width:480px;font-size:150px;">גוונים</h2>
+<h2 class="c fragment" data-fragment-index="2" style="left:720px;top:880px;width:480px;font-size:150px;">גלים</h2>
+<h2 class="c fragment" data-fragment-index="3" style="left:140px;top:880px;width:480px;font-size:150px;">עלומים</h2>
+
+</section>
+<section id="student" dir="rtl" lang="he" data-transition="fade" data-transition-style="zoom black 900ms" style="background:#F5B32E">
+<img class="set zoom" src="merkaztech-committee/bulb.jpg" alt="נורת זכוכית ענקית עם ברק מתכתי בפנים וכבל שחור מתפתל">
+<template class="live" data-style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style><canvas id="c" width="1920" height="1080"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)'),S=Math.sin,K=Math.cos,PI=Math.PI,X=Math.max,N=Math.min;let t=0,st=null;
+const h=i=>{let x=S(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function glow(x,y,r,col,a){if(a<=0||r<=0)return;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.18,`rgba(${col},${a*.9})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
+function dot(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function at(P,u){let L=0,l=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);l.push(d);L+=d}let d=u*L;for(let i=0;i<l.length;i++){if(d<=l[i]||i==l.length-1){const k=N(1,d/l[i]);return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]}d-=l[i]}}
+const B=[545,335];
+function bolt(x,y,X2,Y2,s,w,a){g.strokeStyle=`rgba(255,255,255,${a})`;g.lineWidth=w;g.lineJoin='round';g.beginPath();g.moveTo(x,y);for(let i=1;i<9;i++){const k=i/9;g.lineTo(x+(X2-x)*k+(h(s+i)-.5)*46,y+(Y2-y)*k+(h(s+i+40)-.5)*46)}g.lineTo(X2,Y2);g.stroke()}
+function draw(){const p=.55+.25*S(t*2.1)+.1*S(t*5.3);g.globalCompositeOperation='lighter';glow(B[0],B[1],420,'255,214,90',.38*p);glow(B[0],B[1],190,'255,240,190',.5*p);
+for(let k=0;k<3;k++){const T=t*.8+k/3,s=Math.floor(T),q=T-s;if(q<.55){const a=h(s*7+k)*6.283,r=215;bolt(B[0]+(h(s+k)-.5)*110,B[1]+(h(s+k+9)-.5)*110,B[0]+K(a)*r,B[1]+S(a)*r*.95,s*31+k*100+Math.floor(q*9),5*(1-q),S(q/.55*PI))}}
+g.globalCompositeOperation='source-over';for(let k=0;k<16;k++){const q=(t*.22+h(k))%1,x=B[0]+(h(k+20)-.5)*760+S(t+k)*22,y=900-q*860;g.globalAlpha=S(q*PI)*.9;dot(x,y,3+h(k+5)*6,k%2?'#fff':'#FFF2B0')}g.globalAlpha=1}
+function loop(n){if(st===null)st=n;t=R.matches?3:(n-st)/1000;g.clearRect(0,0,1920,1080);g.globalCompositeOperation='source-over';draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);R.addEventListener('change',()=>{});
+</script></template>
+<h3 class=" rise" style="left:892px;top:84px;width:900px;font-size:64px;--i:0;">מה בניתי במגמת חשמל- תכנית מהנדסי המחר</h3>
+<h1 class=" slide" style="left:892px;top:182px;width:900px;font-size:400px;--i:1.5;">אריאל<br>סבהט</h1>
+<p class="l rise" style="left:892px;top:806px;width:900px;font-size:40px;--i:4;">תלמידת בי״ס אריאל · כיתה ו׳</p>
+<div class="bar draw" style="left:1492px;top:884px;width:300px;height:6px;background:#0A0A0B;--i:5"></div>
+<h3 class=" rise" style="left:1492px;top:904px;width:300px;font-size:48px;--i:5.5;">מה מסקרן בהתנסות זו</h3>
+<p class="b  rise" style="left:1492px;top:955px;width:300px;font-size:26px;--i:6;">שיתוף אישי</p>
+<div class="bar draw" style="left:1160px;top:884px;width:300px;height:6px;background:#0A0A0B;--i:6"></div>
+<h3 class=" rise" style="left:1160px;top:904px;width:300px;font-size:48px;--i:6.5;">ככה זה עובד</h3>
+<p class="b  rise" style="left:1160px;top:955px;width:300px;font-size:26px;--i:7;">הדגמה חיה של מה שבניתי במרכז</p>
+<div class="bar draw" style="left:828px;top:884px;width:300px;height:6px;background:#0A0A0B;--i:7"></div>
+<h3 class=" rise" style="left:828px;top:904px;width:300px;font-size:48px;--i:7.5;">מה לא עבד, ואיך פתרתי</h3>
+
+</section>
+<section id="mech" dir="rtl" lang="he" data-transition="push" data-transition-style="cube left 900ms" style="background:#EE1328">
+<video class="set" src="merkaztech-committee/planet_loop.mp4" poster="merkaztech-committee/planet_poster.jpg" aria-label="מערכת גלגלי שיניים: גלגל אחד במרכז מניע ארבעה גלגלים סביבו" muted playsinline preload="auto" loop></video>
+<h2 class="w slide" style="left:1212px;top:68px;width:580px;font-size:84px;--i:0;line-height:.86">מכונות ורובוטיקה:<br>מהרעיון למודל עובד</h2>
+<p class="k w slam" style="left:1212px;top:214px;width:580px;font-size:430px;--i:2;">פי 4</p>
+<p class="l w rise" style="left:1212px;top:548px;width:580px;font-size:36px;--i:4;">מתיכון אחד לארבעה תיכונים במגמה</p>
+<div class="bar draw" style="left:1232px;top:624px;width:560px;height:6px;background:#FFFFFF;--i:5"></div>
+<h3 class="w rise" style="left:1232px;top:644px;width:560px;font-size:50px;--i:5.5;">שני תיכונים חדשים מספטמבר</h3>
+<p class="b w rise" style="left:1232px;top:697px;width:560px;font-size:26px;--i:6;">מקיף י״א ואורט ימי הצטרפו למקיף י׳ (שנפתח בשנת תשפ״ו) ולמקיף א׳</p>
+<div class="bar draw" style="left:1232px;top:780px;width:560px;height:6px;background:#FFFFFF;--i:6"></div>
+<h3 class="w rise" style="left:1232px;top:800px;width:560px;font-size:50px;--i:6.5;">שתי נבחרות רובוטיקה עירוניות</h3>
+<p class="b w rise" style="left:1232px;top:853px;width:560px;font-size:26px;--i:7;">נבחרות FLL ו־FTC מתכננות ובונות רובוט במרכז</p>
+<div class="bar draw" style="left:1232px;top:908px;width:560px;height:6px;background:#FFFFFF;--i:7"></div>
+<h3 class="w rise" style="left:1232px;top:928px;width:560px;font-size:50px;--i:7.5;">מתחילים כבר ביסודי</h3>
+<p class="b w rise" style="left:1232px;top:981px;width:560px;font-size:26px;--i:8;">חיתוך לייזר, הדפסת תלת־ממד ותכנות בכיתות ה׳–ו׳</p>
+
+</section>
+<section id="daniel" dir="rtl" lang="he" data-transition="fade" data-transition-style="clock 900ms" style="background:#E6E9EC">
+<video class="set" src="merkaztech-committee/kart_v.mp4" poster="merkaztech-committee/kart.jpg" aria-label="קארט מרוץ עם שלדת כרום, מושב שחור וחלקי מרכב אדומים" muted playsinline preload="auto" loop></video>
+<template class="live" data-style="position:absolute;left:0px;top:0px;width:1920px;height:1080px"><!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style><canvas id="c" width="1920" height="1080"></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)'),S=Math.sin,K=Math.cos,PI=Math.PI,X=Math.max,N=Math.min;let t=0,st=null;
+const h=i=>{let x=S(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function glow(x,y,r,col,a){if(a<=0||r<=0)return;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.18,`rgba(${col},${a*.9})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
+function dot(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function at(P,u){let L=0,l=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);l.push(d);L+=d}let d=u*L;for(let i=0;i<l.length;i++){if(d<=l[i]||i==l.length-1){const k=N(1,d/l[i]);return[P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k]}d-=l[i]}}
+function draw(){g.lineCap='round';for(let k=0;k<16;k++){const q=(t*(.35+h(k)*.5)+h(k+30))%1,L=160+h(k+9)*300,x=2050-q*2700,y=k%4?975+h(k+3)*90:90+h(k+3)*110;if(k%4==0&&x>380)continue;const G=g.createLinearGradient(x,0,x+L,0);G.addColorStop(0,k%2?'rgba(232,19,42,.8)':'rgba(10,10,11,.55)');G.addColorStop(1,'rgba(232,19,42,0)');g.strokeStyle=G;g.lineWidth=3+h(k+5)*6;g.beginPath();g.moveTo(x,y);g.lineTo(x+L,y);g.stroke()}}
+function loop(n){if(st===null)st=n;t=R.matches?3:(n-st)/1000;g.clearRect(0,0,1920,1080);g.globalCompositeOperation='source-over';draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);R.addEventListener('change',()=>{});
+</script></template>
+<h3 class=" rise" style="left:892px;top:72px;width:900px;font-size:74px;--i:0;">מהמרכז אל מסלול הקארטינג</h3>
+<h1 class="r slide" style="left:672px;top:140px;width:1120px;font-size:308px;--i:1.5;">דניאל פרסיץ</h1>
+<p class="l rise" style="left:1092px;top:408px;width:700px;font-size:38px;--i:4;">מקיף י׳ · מגמת מכונות · שכבת י״א</p>
+<div class="bar draw" style="left:1232px;top:512px;width:560px;height:6px;background:#0A0A0B;--i:5"></div>
+<h3 class=" rise" style="left:1232px;top:532px;width:560px;font-size:46px;--i:5.5;">מה בנינו ומה אנחנו לומדים היום?</h3>
+<p class="b  rise" style="left:1232px;top:581px;width:560px;font-size:28px;--i:6;">והתפקיד שלי בצוות</p>
+<div class="bar draw" style="left:1232px;top:672px;width:560px;height:6px;background:#0A0A0B;--i:6"></div>
+<h3 class=" rise" style="left:1232px;top:692px;width:560px;font-size:46px;--i:6.5;">מה הערך המוסף בעיניי בללמוד במרכז</h3>
+<p class="b  rise" style="left:1232px;top:741px;width:560px;font-size:28px;--i:7;">חוויה אישית</p>
+<div class="bar draw" style="left:1232px;top:832px;width:560px;height:6px;background:#0A0A0B;--i:7"></div>
+<h3 class=" rise" style="left:1232px;top:852px;width:560px;font-size:46px;--i:7.5;">המבט מהבית</h3>
+<p class="b  rise" style="left:1232px;top:901px;width:560px;font-size:28px;--i:8;">אמא של דניאל מספרת</p>
+
+</section>
+<section id="bio" dir="rtl" lang="he" data-transition="push" data-transition-style="uncover right 800ms" style="background:#00A535">
+<video class="set" src="merkaztech-committee/dna_loop.mp4" poster="merkaztech-committee/dna_poster.jpg" aria-label="סליל DNA ענק מכרום ולבן" muted playsinline preload="auto" loop></video>
+<h2 class=" slide" style="left:792px;top:76px;width:1000px;font-size:170px;--i:0;">פרויקטי מחקר<br>במגמת ביוטכנולוגיה</h2>
+<h3 class=" rise" style="left:1292px;top:366px;width:500px;font-size:120px;--i:3;">פוטוליאז</h3>
+<p class="b rise" style="left:1292px;top:476px;width:500px;font-size:29px;--i:4;">פרויקט מחקרי העוסק באנזים הפוטוליאז, המסוגל לזהות ולתקן נזקי DNA הנגרמים מקרינת UV, תוך היכרות עם מנגנוני תיקון DNA</p>
+<h3 class=" rise" style="left:732px;top:366px;width:500px;font-size:120px;--i:5;">קריספר</h3>
+<p class="b rise" style="left:732px;top:476px;width:500px;font-size:29px;--i:6;">פרויקט יישומי העוסק בטכנולוגיית עריכת הגנים CRISPR⁠-⁠Cas9, המאפשרת לבצע שינויים ממוקדים בחומר התורשתי, תוך התנסות בטכניקות מתקדמות של הנדסה גנטית במעבדה</p>
+<img src="merkaztech-committee/lab.jpg" alt="שלוש תלמידות בחלוקים וכפפות עובדות עם פיפטה במעבדה" class="slide" style="position:absolute;left:1232px;top:712px;width:688px;height:308px;object-fit:cover;--i:5;">
+<img src="merkaztech-committee/petri.png" alt="צלחת פטרי עם מושבות חיידקים לבנות וכחולות" class="slam" style="position:absolute;left:822px;top:734px;width:320px;height:320px;object-fit:contain;--i:7;">
+<p class="s rise" style="left:1292px;top:1030px;width:500px;font-size:24px;--i:8;">ראש המגמה: ד״ר לנה משניק</p>
+
+</section>
+<section id="next" dir="rtl" lang="he" data-transition="fade" data-transition-style="diamond 900ms" style="background:#F8481F">
+<video class="set" src="merkaztech-committee/four_v.mp4" poster="merkaztech-committee/four.jpg" aria-label="ארבעה עצמים: כובע אקדמי, צלחת מכ״ם, קסדת מהנדסים ושבב אלקטרוני" muted playsinline preload="auto" loop></video>
+<h2 class=" slide" style="left:792px;top:44px;width:1000px;font-size:184px;--i:0;">ועוד קורה במרכז</h2>
+<h3 class="c fragment" data-fragment-index="1" style="left:1400px;top:772px;width:400px;font-size:84px;">חיבור לאקדמיה</h3>
+<p class="b c fragment" data-fragment-index="1" style="left:1410px;top:852px;width:380px;font-size:28px;">30 תלמידי מכונות בחנו פרויקטים של סטודנטים במכללת סמי שמעון</p>
+<h3 class="c fragment" data-fragment-index="2" style="left:950px;top:772px;width:400px;font-size:84px;">חיבור לתעשייה</h3>
+<p class="b c fragment" data-fragment-index="2" style="left:960px;top:852px;width:380px;font-size:28px;">שבוע למידה במגמת חשמל: מרכז הניסויים של נתיבי איילון, אלתא, הרצאות ופעילות במערכת SMART GRID</p>
+<h3 class="c fragment" data-fragment-index="3" style="left:500px;top:772px;width:400px;font-size:84px;">תכנית מהנדסת</h3>
+<p class="b c fragment" data-fragment-index="3" style="left:510px;top:852px;width:380px;font-size:28px;">העצמה לבנות י׳–י״ב בחשמל ובמכונות: 10 מפגשים מעשיים, החל מפברואר</p>
+<h3 class="c fragment" data-fragment-index="4" style="left:70px;top:772px;width:400px;font-size:84px;">אלקטרוניקה</h3>
+<p class="b c fragment" data-fragment-index="4" style="left:80px;top:852px;width:380px;font-size:28px;">מגמה רביעית, בלימוד מלא מתשפ״ח</p>
+
+</section>
+<section id="discuss" dir="rtl" lang="he" data-transition="push" data-transition-style="cover left 900ms" style="background:#6F25F5">
+<video class="set" src="merkaztech-committee/ask_v.mp4" poster="merkaztech-committee/ask.jpg" aria-label="סימן שאלה ענק משכבות כרום, צהוב, אדום, ירוק וכחול" muted playsinline preload="auto" loop></video>
+<h1 class="w slam" style="left:792px;top:64px;width:1000px;font-size:500px;--i:0;">שאלות</h1>
+<h2 class="y slide" style="left:792px;top:458px;width:1000px;font-size:118px;--i:2;">כמה אתה מכיר את המרכז?</h2>
+<img src="merkaztech-committee/qr-game.png" alt="קוד לסריקה: משחק הטריוויה על המרכז" class="rise" style="position:absolute;left:1372px;top:588px;width:420px;height:420px;object-fit:contain;--i:4;">
+
+</section>
+<section id="invite" dir="rtl" lang="he" data-transition="fade" style="background:#E6E9EC">
+<video class="set" src="merkaztech-committee/brain_v.mp4" poster="merkaztech-committee/brain_open.jpg" aria-label="מוח בתוך נורה נפתח לארבעה חלקים צבעוניים ואור נדלק במרכז" muted playsinline preload="auto" loop></video>
+<img src="merkaztech-committee/ashdod-logo-wide.png" alt="לוגו עיריית אשדוד" style="position:absolute;left:1544px;top:60px;width:248px;height:134px;object-fit:contain">
+<h1 class=" slide" style="left:992px;top:196px;width:800px;font-size:440px;--i:4;">בואו<br>לבקר</h1>
+<p class="l rise" style="left:992px;top:920px;width:800px;font-size:42px;--i:7;">סיור במרכז בזמן פעילות, עם התלמידים</p>
+<p class="s rise" style="left:692px;top:986px;width:1100px;font-size:26px;--i:8;">שרי חזי, מנהלת המרכז הטכנולוגי אשדוד · הבית לקידום תלמידי המחר</p>
+
+</section>
+</main>
+<nav id="ui" class="v"><button id="p" aria-label="השקף הקודם">‹</button><span id="n"></span><button id="x" aria-label="השקף הבא">›</button><button id="f" aria-label="מסך מלא">⛶</button></nav>
+<script>
+const T={"cover": "push uncover left 900ms", "vision": "push push left 700ms", "org": "fade circle 800ms", "question": "fade", "boom": "push cover top 800ms", "tracks": "push push left 700ms", "reach": "fade blinds 900ms", "special": "push cover top 800ms", "student": "fade zoom black 900ms", "mech": "push cube left 900ms", "daniel": "fade clock 900ms", "bio": "push uncover right 800ms", "next": "fade diamond 900ms", "discuss": "push cover left 900ms", "invite": "fade"},st=document.getElementById('st'),S=[...st.children],ui=document.getElementById('ui'),$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)');
+let c=-1,step=0,lock=0,h;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}addEventListener('resize',fit);fit();
+const frs=s=>[...new Set([...s.querySelectorAll('.fragment')].map(e=>+e.dataset.fragmentIndex))].sort((a,b)=>a-b);
+function paint(){const s=S[c],f=frs(s);s.querySelectorAll('.fragment').forEach(e=>e.classList.toggle('visible',f.indexOf(+e.dataset.fragmentIndex)<step));$('n').textContent=(c+1)+' / '+S.length}
+function wake(s){s.querySelectorAll('template.live').forEach(t=>{const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.style.cssText=t.dataset.style;f.srcdoc=t.innerHTML;f.className='lv';f.title='';f.setAttribute('aria-hidden','true');t.after(f)});s.querySelectorAll('video').forEach(v=>{try{v.currentTime=0}catch(e){}if(calm.matches){if(!v.loop)v.currentTime=99;return}v.play().catch(()=>{})})}
+function rest(s){s.classList.remove('out','over');s.querySelectorAll('.lv').forEach(f=>f.remove());s.querySelectorAll('video').forEach(v=>v.pause())}
+const E='cubic-bezier(.7,0,.2,1)';
+function move(a,b,w,back){const d=back?-1:1,o={duration:850,easing:E,fill:'both'},go=(e,k,q)=>e.animate(k,{...o,...q});
+if(/circle|clock/.test(w))return go(b,[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}]);
+if(/diamond/.test(w))return go(b,[{clipPath:'polygon(50% 50%,50% 50%,50% 50%,50% 50%)'},{clipPath:'polygon(50% -60%,160% 50%,50% 160%,-60% 50%)'}]);
+if(/blinds/.test(w))return go(b,[{clipPath:'inset(0 50% 0 50%)'},{clipPath:'inset(0 0% 0 0%)'}]);
+if(/zoom/.test(w))return go(b,[{transform:'scale(.2)',opacity:0},{transform:'scale(1)',opacity:1}]);
+if(/cube/.test(w)){go(a,[{transform:'perspective(2600px) translateX(0) rotateY(0)'},{transform:`perspective(2600px) translateX(${100*d}%) rotateY(${60*d}deg)`}]);return go(b,[{transform:`perspective(2600px) translateX(${-100*d}%) rotateY(${-60*d}deg)`},{transform:'perspective(2600px) translateX(0) rotateY(0)'}])}
+if(/top/.test(w))return go(b,[{transform:`translateY(${-100*d}%)`},{transform:'none'}]);
+if(/push/.test(w)){if(!/cover/.test(w))go(a,[{transform:'none'},{transform:`translateX(${100*d}%)`}]);return go(b,[{transform:`translateX(${-100*d}%)`},{transform:'none'}])}
+return go(b,[{opacity:0},{opacity:1}],{duration:300})}
+function show(i,back){if(i<0||i>=S.length||i==c||lock)return;const a=S[c],b=S[i],w=back?T[b.id]:a?T[a.id]:'';c=i;step=back?99:0;b.classList.add('on','over');wake(b);paint();if(back)step=frs(b).length;history.replaceState(null,'','#'+(i+1));
+const n=S[i+1];n&&n.querySelectorAll('video').forEach(v=>v.load&&v.readyState<2&&v.load());
+if(!a){b.classList.remove('over');return}a.classList.remove('on');a.classList.add('out');lock=1;const done=()=>{if(!lock)return;lock=0;[a,b].forEach(e=>e.getAnimations().forEach(x=>x.cancel()));rest(a);b.classList.remove('over')};
+if(calm.matches)return done();move(a,b,w,back).onfinish=done;setTimeout(done,1200)}
+function next(){if(lock)return;if(step<frs(S[c]).length){step++;paint()}else show(c+1)}
+function prev(){if(lock)return;if(step>0&&frs(S[c]).length){step--;paint()}else show(c-1,1)}
+function full(){const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const q=e.requestFullscreen||e.webkitRequestFullscreen;q&&q.call(e)}}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(['ArrowRight','ArrowDown','PageDown'].includes(k)||((k==' '||k=='Enter')&&e.target.tagName!='BUTTON'&&e.target.tagName!='A')){e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}else if(k=='Home')show(0,1);else if(k=='End')show(S.length-1);else if(k=='f'||k=='F'||k=='כ')full()});
+let X=null,sw=0;addEventListener('touchstart',e=>{X=e.touches.length==1?e.touches[0].clientX:null},{passive:true});addEventListener('touchend',e=>{if(X===null)return;const d=e.changedTouches[0].clientX-X;if(Math.abs(d)>50){sw=Date.now();d>0?next():prev()}},{passive:true});
+st.addEventListener('click',e=>{if(e.target.closest('a')||Date.now()-sw<500)return;next()});$('p').onclick=prev;$('x').onclick=next;$('f').onclick=full;
+const wk=()=>{ui.classList.add('v');document.body.style.cursor='';clearTimeout(h);h=setTimeout(()=>{ui.classList.remove('v');document.body.style.cursor='none'},2500)};['pointermove','pointerdown'].forEach(x=>addEventListener(x,wk));ui.addEventListener('focusin',wk);wk();
+document.fonts.ready.then(()=>show(Math.min(S.length,Math.max(1,parseInt(location.hash.slice(1))||1))-1));
+</script></body></html>
