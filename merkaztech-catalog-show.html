@@ -10,10 +10,13 @@
 <meta property="og:title" content="קטלוג תכניות לימוד תשפ״ז – המרכז הטכנולוגי אשדוד">
 <meta property="og:description" content="41 סדנאות ותכניות ליסודי, לחטיבה ולתיכון.">
 <meta property="og:image" content="https://mabalistit-source.github.io/mercaztech/merkaztech-catalog-show/og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;800&family=Frank+Ruhl+Libre:wght@300;400&display=swap">
 <style>
+@font-face{font-family:'Noto Sans Hebrew';font-weight:100 900;src:url(./merkaztech-catalog-show/noto-he.woff2) format('woff2');unicode-range:U+590-5ff,U+20aa,U+200e-200f;font-display:block}
+@font-face{font-family:'Noto Sans Hebrew';font-weight:100 900;src:url(./merkaztech-catalog-show/noto-la.woff2) format('woff2');unicode-range:U+0-ff,U+2013-203a;font-display:block}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:300;src:url(./merkaztech-catalog-show/frank-he.woff2) format('woff2');unicode-range:U+590-5ff,U+20aa,U+200e-200f;font-display:block}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:300;src:url(./merkaztech-catalog-show/frank-la.woff2) format('woff2');unicode-range:U+0-ff,U+2013-203a;font-display:block}
+/* phones enlarge text on their own; on fixed slides that pushes text over text */
+html,#stage,#stage *{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
 @font-face{font-family:'Merkaz Display';src:url(./merkaztech-catalog-show/MerkazDisplay.woff2) format('woff2');font-display:block}
 :root { --ink:#0b0b0f; --silver:#dde1e4; --paper:#f4f5f6; --cobalt:#1230ff; --lime:#c6ff2b; --red:#ff3b14; --amber:#ffb21a; }
 body { font-family:'Noto Sans Hebrew', Arial, sans-serif; font-weight:400; color:#0b0b0f; }
@@ -926,7 +929,12 @@ $('view').addEventListener('touchend',function(e){if(x0===null||(window.visualVi
 $('view').addEventListener('click',function(){if(matchMedia('(hover:hover)').matches&&!String(getSelection()))go(cur+1)});
 addEventListener('resize',fit);addEventListener('hashchange',function(){go((parseInt(location.hash.slice(1),10)||1)-1)});
 addEventListener('beforeprint',function(){S.forEach(function(s){st.appendChild(s)});S.forEach(function(s,i){warm(i)})});
-fit();go((parseInt(location.hash.slice(1),10)||1)-1);
+/* undo a phone or in-app browser "larger text" setting: slides have fixed positions */
+function steady(){
+  var d=document.createElement('p');d.textContent='א';d.style.cssText='position:absolute;visibility:hidden;font-size:100px;line-height:1;white-space:nowrap';st.appendChild(d);
+  var z=d.offsetHeight/100,c=parseFloat(getComputedStyle(d).fontSize)/100;d.remove();if(!(z>1.01)||!(c>0))return;
+  [].slice.call(st.querySelectorAll('h1,h2,h3,p')).map(function(e){return[e,parseFloat(getComputedStyle(e).fontSize)/c/z]}).forEach(function(a){a[0].style.fontSize=a[1]+'px'})}
+steady();fit();go((parseInt(location.hash.slice(1),10)||1)-1);
 </script>
 </body>
 </html>
