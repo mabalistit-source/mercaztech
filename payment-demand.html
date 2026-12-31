@@ -25,8 +25,8 @@ body{margin:0;font-family:Assistant,Arial,"Helvetica Neue",sans-serif;background
 .step-head h2{font-family:Fredoka,Assistant,sans-serif;font-size:25px;margin:0;color:var(--navy)}
 .step-desc{color:var(--muted);margin:0 58px 8px;font-size:16px}
 label{display:block;font-weight:700;margin:16px 0 7px;color:var(--navy)}
-input,textarea{display:block;width:100%;max-width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;font-size:18px;font-family:inherit;background:#fbfcfd;color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s}
-input:focus,textarea:focus{outline:none;border-color:var(--teal2);background:#fff;box-shadow:0 0 0 4px rgba(20,163,173,.16)}
+input,textarea,select{display:block;width:100%;max-width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;font-size:18px;font-family:inherit;background:#fbfcfd;color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal2);background:#fff;box-shadow:0 0 0 4px rgba(20,163,173,.16)}
 .field{width:100%;min-width:0}
 .grid2{display:grid;grid-template-columns:1fr;gap:0}
 @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr;gap:18px}}
@@ -41,6 +41,13 @@ button:active{transform:scale(.98)}
 .hint{color:var(--muted);font-size:16px;line-height:1.55;margin:8px 0 0}
 #preview{background:var(--sky);border:1px dashed #9fc6d1;border-radius:14px;padding:12px 16px;color:var(--navy);font-weight:600}
 #preview:empty{display:none}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.mode-tabs button{background:#fff;color:var(--navy);border:2px solid var(--line);padding:14px 10px}
+.mode-tabs button.active{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(14,124,134,.3)}
+.mode-panel{display:none}
+.mode-panel.active{display:block}
+.date-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.date-chips span{background:#fff;border:1px solid #bcd9e2;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700;color:var(--navy)}
 #status{font-weight:700;color:var(--teal)}
 .meeting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:#fbf9f2;font-weight:600}
 .meeting button{flex:0 0 auto;padding:8px 16px;font-size:16px;background:#f7e3e3;color:#8a2b2b;border-radius:10px}
@@ -92,24 +99,49 @@ th{background:#dceaf2;color:var(--navy)}
 
   <section class="card" aria-label="מפגשים">
     <div class="step-head"><span class="step-num">2</span><h2>המפגשים</h2></div>
-    <p class="step-desc">הוספה מהירה של סדרה שבועית: בוחרים את תאריך המפגש הראשון וכמה מפגשים יש, והמערכת מוסיפה מפגש כל שבוע, באותו יום בשבוע.</p>
-    <div class="grid2">
-      <div class="field">
-        <label for="firstDate">תאריך המפגש הראשון</label>
-        <input id="firstDate" type="date">
-      </div>
-      <div class="field">
-        <label for="count">כמה מפגשים?</label>
-        <input id="count" type="number" min="1" max="60" value="10" inputmode="numeric">
-      </div>
-    </div>
+    <p class="step-desc">שתי דרכים להוסיף מפגשים: ידנית, תאריך אחד בכל פעם, או אוטומטית לפי כמות ומחזוריות. כמות המפגשים בטבלת התמחור מחושבת לבד מהמפגשים שנוספו.</p>
     <div class="field">
       <label for="programName">שם התוכנית למפגשים (לא חובה)</label>
       <input id="programName" type="text" placeholder="למשל: טכנוקופטר">
       <p class="hint">אם תשאירי ריק, המפגשים ייקראו פשוט ״מפגש 1״, ״מפגש 2״ וכן הלאה.</p>
     </div>
-    <p id="preview" class="hint" aria-live="polite"></p>
-    <button id="addWeekly" class="primary" type="button">הוסיפי מפגשים שבועיים</button>
+    <div class="mode-tabs" role="tablist" aria-label="אופן הוספת מפגשים">
+      <button id="tabManual" type="button" class="active">הוספה ידנית</button>
+      <button id="tabAuto" type="button">הוספה אוטומטית</button>
+    </div>
+
+    <div id="panelManual" class="mode-panel active">
+      <div class="field">
+        <label for="manualDate">תאריך המפגש</label>
+        <input id="manualDate" type="date">
+      </div>
+      <button id="addManual" class="primary" type="button">הוסיפי את המפגש</button>
+      <p class="hint">אפשר להוסיף כך כמה מפגשים שרוצים, אחד אחרי השני, בכל תאריך.</p>
+    </div>
+
+    <div id="panelAuto" class="mode-panel">
+      <div class="grid2">
+        <div class="field">
+          <label for="count">כמה מפגשים?</label>
+          <input id="count" type="number" min="1" max="60" value="10" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="firstDate">תאריך המפגש הראשון</label>
+          <input id="firstDate" type="date">
+        </div>
+      </div>
+      <div class="field">
+        <label for="recurrence">מחזוריות המפגשים</label>
+        <select id="recurrence">
+          <option value="weekly" selected>כל שבוע, באותו יום בשבוע</option>
+          <option value="biweekly">כל שבועיים, באותו יום בשבוע</option>
+          <option value="monthly">כל חודש, באותו תאריך בחודש</option>
+        </select>
+      </div>
+      <div id="preview" class="hint" aria-live="polite"></div>
+      <button id="addAuto" class="primary" type="button">הוסיפי את המפגשים</button>
+    </div>
+
     <div id="meetingList"></div>
   </section>
 
@@ -165,16 +197,40 @@ const fmtDate=d=>d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',yea
 const fmtDay=d=>d.toLocaleDateString('he-IL',{weekday:'long'});
 const fmtMoney=n=>Number(n||0).toLocaleString('he-IL',{maximumFractionDigits:2})+' ₪';
 
-function preview(){
-  const v=$('firstDate').value, c=Math.max(1,parseInt($('count').value||'1',10));
-  if(!v){$('preview').textContent='';return;}
+function autoDates(){
+  const v=$('firstDate').value;
+  if(!v)return[];
+  const c=Math.min(60,Math.max(1,parseInt($('count').value||'1',10)));
+  const rec=$('recurrence').value;
   const first=new Date(v+'T12:00:00');
-  const last=new Date(first); last.setDate(last.getDate()+7*(c-1));
+  const dates=[];
+  for(let i=0;i<c;i++){
+    const d=new Date(first);
+    if(rec==='weekly')d.setDate(d.getDate()+7*i);
+    else if(rec==='biweekly')d.setDate(d.getDate()+14*i);
+    else{const day=first.getDate();d.setDate(1);d.setMonth(d.getMonth()+i);
+      const lastDay=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+      d.setDate(Math.min(day,lastDay));}
+    dates.push(d);
+  }
+  return dates;
+}
+const recLabel={weekly:'כל שבוע',biweekly:'כל שבועיים',monthly:'כל חודש'};
+function preview(){
+  const dates=autoDates();
+  if(!dates.length){$('preview').innerHTML='';$('addAuto').textContent='הוסיפי את המפגשים';return;}
+  const rec=$('recurrence').value;
+  $('preview').innerHTML='ייווצרו '+dates.length+' מפגשים, '+recLabel[rec]+', מ־'+fmtDate(dates[0])+' עד '+fmtDate(dates[dates.length-1])+':'+
+    '<div class="date-chips">'+dates.map(d=>'<span>'+fmtDate(d)+'</span>').join('')+'</div>';
+  $('addAuto').textContent='הוסיפי '+dates.length+' מפגשים';
+}
+function meetingTitle(m,i){return m.name?m.name+' · מפגש '+(i+1):'מפגש '+(i+1);}
+function addMeetings(dates){
   const name=$('programName').value.trim();
-  const firstName=name?name+' · מפגש 1':'מפגש 1';
-  const lastName=name?name+' · מפגש '+c:'מפגש '+c;
-  $('preview').textContent='ייווספו '+c+' מפגשים, כל '+fmtDay(first)+', מ־'+fmtDate(first)+' עד '+fmtDate(last)+'. הראשון ייקרא ״'+firstName+'״ והאחרון ״'+lastName+'״.';
-  $('addWeekly').textContent='הוסיפי '+c+' מפגשים שבועיים';
+  dates.forEach(d=>meetings.push({date:d,name:name}));
+  meetings.sort((a,b)=>a.date-b.date);
+  $('status').textContent=dates.length===1?'המפגש נוסף. סך הכול '+meetings.length+' מפגשים.':'נוספו '+dates.length+' מפגשים. סך הכול '+meetings.length+' מפגשים.';
+  render();
 }
 
 function render(){
@@ -184,11 +240,11 @@ function render(){
   const prog=$('program').value.trim()||$('programName').value.trim();
   $('docIntro').textContent=prog?('להלן דרישת תשלום עבור תוכנית '+prog+' במרכז הטכנולוגי אשדוד.'):'להלן דרישת תשלום עבור פעילות במרכז הטכנולוגי אשדוד.';
   $('meetingList').innerHTML=meetings.map((m,i)=>
-    '<div class="meeting"><span>'+(i+1)+'. '+m.title+' — '+fmtDate(m.date)+', '+fmtDay(m.date)+'</span>'+
+    '<div class="meeting"><span>'+(i+1)+'. '+meetingTitle(m,i)+' — '+fmtDate(m.date)+', '+fmtDay(m.date)+'</span>'+
     '<button type="button" data-remove="'+i+'">הסירי</button></div>').join('');
   document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{meetings.splice(+b.dataset.remove,1);render();});
   $('docMeetings').innerHTML=meetings.length?meetings.map((m,i)=>
-    '<tr><td>'+(i+1)+'</td><td>'+fmtDate(m.date)+'</td><td>'+fmtDay(m.date)+'</td><td>'+m.title+'</td></tr>').join('')
+    '<tr><td>'+(i+1)+'</td><td>'+fmtDate(m.date)+'</td><td>'+fmtDay(m.date)+'</td><td>'+meetingTitle(m,i)+'</td></tr>').join('')
     :'<tr><td colspan="4">טרם נוספו מפגשים</td></tr>';
   $('priceProgram').textContent=prog||'—';
   $('priceCount').textContent=meetings.length;
@@ -199,19 +255,23 @@ function render(){
   $('docDue').textContent=$('due').value.trim();
 }
 
-$('addWeekly').onclick=()=>{
-  const v=$('firstDate').value;
-  if(!v){$('status').textContent='בחרי קודם את תאריך המפגש הראשון.';return;}
-  const c=Math.min(60,Math.max(1,parseInt($('count').value||'1',10)));
-  const name=$('programName').value.trim();
-  const start=meetings.length;
-  for(let i=0;i<c;i++){
-    const d=new Date(v+'T12:00:00'); d.setDate(d.getDate()+7*i);
-    meetings.push({date:d,title:name?name+' · מפגש '+(start+i+1):'מפגש '+(start+i+1)});
-  }
-  meetings.sort((a,b)=>a.date-b.date);
-  $('status').textContent='נוספו '+c+' מפגשים.';
-  render();
+function setMode(auto){
+  $('tabManual').classList.toggle('active',!auto);
+  $('tabAuto').classList.toggle('active',auto);
+  $('panelManual').classList.toggle('active',!auto);
+  $('panelAuto').classList.toggle('active',auto);
+}
+$('tabManual').onclick=()=>setMode(false);
+$('tabAuto').onclick=()=>setMode(true);
+$('addManual').onclick=()=>{
+  const v=$('manualDate').value;
+  if(!v){$('status').textContent='בחרי קודם את תאריך המפגש.';return;}
+  addMeetings([new Date(v+'T12:00:00')]);
+};
+$('addAuto').onclick=()=>{
+  const dates=autoDates();
+  if(!dates.length){$('status').textContent='בחרי קודם את תאריך המפגש הראשון.';return;}
+  addMeetings(dates);
 };
 
 $('copyBtn').onclick=async()=>{
@@ -351,7 +411,7 @@ $('pdfBtn').onclick=async()=>{
   }
 };
 
-['to','subject','program','amount','firstDate','count','programName','payMethod','due']
+['to','subject','program','amount','manualDate','firstDate','count','recurrence','programName','payMethod','due']
   .forEach(id=>$(id).addEventListener('input',render));
 render();
 </script>
