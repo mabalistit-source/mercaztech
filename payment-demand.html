@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דרישת תשלום — המרכז הטכנולוגי אשדוד</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",sans-serif;background:#f4f1e8;color:#1d2b3a}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+h1{font-size:22px;text-align:center;margin:8px 0 16px}
+.card{background:#fff;border:1px solid #ddd6c4;border-radius:14px;padding:16px;margin-bottom:16px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #c9c2ae;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
+.field{width:100%}
+button{cursor:pointer;border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;font-family:inherit}
+.primary{background:#0e7c86;color:#fff;width:100%;margin-top:14px}
+.secondary{background:#eef3f4;color:#14535a;border:1px solid #bcd4d8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.actions button{flex:1;min-width:150px}
+.hint{color:#5b6b78;font-size:14px;line-height:1.5}
+.meeting{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid #e3ddca;border-radius:10px;margin-top:8px;background:#fbf9f2}
+.meeting button{padding:6px 12px;background:#f3e2e2;color:#8a2b2b}
+#doc{background:#fff;padding:28px 24px;border:1px solid #ddd6c4;border-radius:14px;line-height:1.7}
+.logo{text-align:center}
+.logo img{max-width:170px;height:auto}
+.center{text-align:center}
+.subject{text-align:center;font-weight:700;text-decoration:underline;font-size:18px;margin:18px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1px solid #9fb6c4;padding:8px;text-align:right}
+th{background:#dceaf2}
+.total td{background:#fff3a6;font-weight:700}
+.sign{margin-top:28px}
+.footer{text-align:center;color:#444;margin-top:34px;font-size:14px}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  #doc{border:0;border-radius:0;padding:10mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="no-print">דרישות תשלום — המרכז הטכנולוגי</h1>
+
+  <section class="card no-print" aria-label="פרטי הדרישה">
+    <label for="to">לכבוד</label>
+    <input id="to" type="text" placeholder="למשל: מועצה אזורית שפיר / בית ספר …">
+    <label for="subject">נושא / הנדון</label>
+    <input id="subject" type="text" placeholder="למשל: דרישת תשלום עבור תוכנית STEM">
+    <label for="program">תוכנית</label>
+    <input id="program" type="text" placeholder="למשל: טכנוקופטר">
+    <label for="amount">סכום כולל (₪)</label>
+    <input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="למשל: 7398">
+  </section>
+
+  <section class="card no-print" aria-label="מפגשים">
+    <h2 style="margin:0 0 6px;font-size:18px">הוספה מהירה — סדרה שבועית</h2>
+    <p class="hint">בוחרים את תאריך המפגש הראשון וכמה מפגשים יש, והמערכת מוסיפה מפגש כל שבוע, באותו יום בשבוע.</p>
+    <div class="field">
+      <label for="firstDate">תאריך המפגש הראשון</label>
+      <input id="firstDate" type="date">
+    </div>
+    <div class="field">
+      <label for="count">כמה מפגשים?</label>
+      <input id="count" type="number" min="1" max="60" value="10" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="programName">שם התוכנית למפגשים (לא חובה)</label>
+      <input id="programName" type="text" placeholder="למשל: טכנוקופטר">
+      <p class="hint">אם תשאירי ריק, המפגשים ייקראו פשוט ״מפגש 1״, ״מפגש 2״ וכן הלאה.</p>
+    </div>
+    <p id="preview" class="hint" aria-live="polite"></p>
+    <button id="addWeekly" class="primary" type="button">הוסיפי מפגשים שבועיים</button>
+    <div id="meetingList"></div>
+  </section>
+
+  <section class="card no-print" aria-label="תשלום">
+    <label for="payMethod">אופן התשלום</label>
+    <textarea id="payMethod" rows="3">התשלום יתבצע דרך יוזמות חינוכיות לפקודת עיריית אשדוד / תשלומי הורים</textarea>
+    <label for="due">מועד תשלום</label>
+    <input id="due" type="text" value="יש להעביר אישור העברת תשלום עד 30 יום לפני תחילת הפעילות">
+    <div class="actions">
+      <button id="copyBtn" class="secondary" type="button">העתקת טקסט לשליחה</button>
+      <button id="printBtn" class="secondary" type="button">הדפסה / הורדה כ־PDF</button>
+    </div>
+    <p id="status" class="hint" aria-live="polite"></p>
+  </section>
+
+  <article id="doc" aria-label="מסמך דרישת תשלום">
+    <div class="logo"><img src="ashdod-logo.png" alt="לוגו עיריית אשדוד"></div>
+    <p class="center" style="margin:4px 0"><strong>מינהל החינוך</strong><br>המרכז הטכנולוגי</p>
+    <p>לכבוד<br><span id="docTo">—</span></p>
+    <p>שלום רב,</p>
+    <p class="subject" id="docSubject">הנדון: דרישת תשלום</p>
+    <p id="docIntro"></p>
+    <h3>טבלת מפגשים</h3>
+    <table>
+      <thead><tr><th>מס׳</th><th>תאריך</th><th>יום</th><th>מפגש</th></tr></thead>
+      <tbody id="docMeetings"><tr><td colspan="4">טרם נוספו מפגשים</td></tr></tbody>
+    </table>
+    <h3>טבלת תמחור</h3>
+    <table>
+      <thead><tr><th>תוכנית</th><th>כמות מפגשים סך הכול</th><th>סכום סך הכול</th></tr></thead>
+      <tbody>
+        <tr><td id="priceProgram">—</td><td id="priceCount">0</td><td id="priceAmount">0 ₪</td></tr>
+        <tr class="total"><td>סה״כ לתשלום</td><td id="totalCount">0</td><td id="totalAmount">0 ₪</td></tr>
+      </tbody>
+    </table>
+    <p id="docPay"></p>
+    <p id="docDue"></p>
+    <p class="sign">בברכה,<br><strong>שרי חזי</strong><br>מנהלת</p>
+    <p class="footer">המרכז הטכנולוגי — הבית לקידום תלמידי המחר<br>עיריית אשדוד, מינהל החינוך</p>
+  </article>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const meetings=[];
+const fmtDate=d=>d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'numeric'});
+const fmtDay=d=>d.toLocaleDateString('he-IL',{weekday:'long'});
+const fmtMoney=n=>Number(n||0).toLocaleString('he-IL',{maximumFractionDigits:2})+' ₪';
+
+function preview(){
+  const v=$('firstDate').value, c=Math.max(1,parseInt($('count').value||'1',10));
+  if(!v){$('preview').textContent='';return;}
+  const first=new Date(v+'T12:00:00');
+  const last=new Date(first); last.setDate(last.getDate()+7*(c-1));
+  const name=$('programName').value.trim();
+  const firstName=name?name+' · מפגש 1':'מפגש 1';
+  const lastName=name?name+' · מפגש '+c:'מפגש '+c;
+  $('preview').textContent='ייווספו '+c+' מפגשים, כל '+fmtDay(first)+', מ־'+fmtDate(first)+' עד '+fmtDate(last)+'. הראשון ייקרא ״'+firstName+'״ והאחרון ״'+lastName+'״.';
+  $('addWeekly').textContent='הוסיפי '+c+' מפגשים שבועיים';
+}
+
+function render(){
+  preview();
+  $('docTo').textContent=$('to').value.trim()||'—';
+  $('docSubject').textContent='הנדון: '+($('subject').value.trim()||'דרישת תשלום');
+  const prog=$('program').value.trim()||$('programName').value.trim();
+  $('docIntro').textContent=prog?('להלן דרישת תשלום עבור תוכנית '+prog+' במרכז הטכנולוגי אשדוד.'):'להלן דרישת תשלום עבור פעילות במרכז הטכנולוגי אשדוד.';
+  $('meetingList').innerHTML=meetings.map((m,i)=>
+    '<div class="meeting"><span>'+(i+1)+'. '+m.title+' — '+fmtDate(m.date)+', '+fmtDay(m.date)+'</span>'+
+    '<button type="button" data-remove="'+i+'">הסירי</button></div>').join('');
+  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{meetings.splice(+b.dataset.remove,1);render();});
+  $('docMeetings').innerHTML=meetings.length?meetings.map((m,i)=>
+    '<tr><td>'+(i+1)+'</td><td>'+fmtDate(m.date)+'</td><td>'+fmtDay(m.date)+'</td><td>'+m.title+'</td></tr>').join('')
+    :'<tr><td colspan="4">טרם נוספו מפגשים</td></tr>';
+  $('priceProgram').textContent=prog||'—';
+  $('priceCount').textContent=meetings.length;
+  $('totalCount').textContent=meetings.length;
+  $('priceAmount').textContent=fmtMoney($('amount').value);
+  $('totalAmount').textContent=fmtMoney($('amount').value);
+  $('docPay').textContent=$('payMethod').value.trim();
+  $('docDue').textContent=$('due').value.trim();
+}
+
+$('addWeekly').onclick=()=>{
+  const v=$('firstDate').value;
+  if(!v){$('status').textContent='בחרי קודם את תאריך המפגש הראשון.';return;}
+  const c=Math.min(60,Math.max(1,parseInt($('count').value||'1',10)));
+  const name=$('programName').value.trim();
+  const start=meetings.length;
+  for(let i=0;i<c;i++){
+    const d=new Date(v+'T12:00:00'); d.setDate(d.getDate()+7*i);
+    meetings.push({date:d,title:name?name+' · מפגש '+(start+i+1):'מפגש '+(start+i+1)});
+  }
+  meetings.sort((a,b)=>a.date-b.date);
+  $('status').textContent='נוספו '+c+' מפגשים.';
+  render();
+};
+
+$('copyBtn').onclick=async()=>{
+  const text=$('doc').innerText;
+  try{await navigator.clipboard.writeText(text);$('status').textContent='הטקסט הועתק, אפשר להדביק בוואטסאפ או במייל.';}
+  catch(e){$('status').textContent='ההעתקה לא הצליחה בדפדפן הזה. אפשר להשתמש בהדפסה / הורדה כ־PDF.';}
+};
+$('printBtn').onclick=()=>window.print();
+
+['to','subject','program','amount','firstDate','count','programName','payMethod','due']
+  .forEach(id=>$(id).addEventListener('input',render));
+render();
+</script>
+</body>
+</html>
