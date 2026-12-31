@@ -49,6 +49,13 @@ button:active{transform:scale(.98)}
 .date-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .date-chips span{background:#fff;border:1px solid #bcd9e2;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700;color:var(--navy)}
 #status{font-weight:700;color:var(--teal)}
+.recent-item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:#fbf9f2}
+.recent-item .r-to{font-weight:800;color:var(--navy);font-size:19px}
+.recent-item .r-meta{color:var(--muted);font-size:16px;margin-top:2px}
+.recent-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media(min-width:640px){.recent-actions{grid-template-columns:1fr 1fr 1fr}}
+.recent-actions button{padding:10px 12px;font-size:16px}
+.recent-actions .del{background:#f7e3e3;color:#8a2b2b;border:2px solid #eec9c9}
 .meeting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:#fbf9f2;font-weight:600}
 .meeting button{flex:0 0 auto;padding:8px 16px;font-size:16px;background:#f7e3e3;color:#8a2b2b;border-radius:10px}
 .doc-title{display:flex;align-items:center;gap:14px;margin:26px 4px 12px}
@@ -158,6 +165,12 @@ th{background:#dceaf2;color:var(--navy)}
     </div>
     <p id="status" class="hint" aria-live="polite"></p>
     <button id="savePdfBtn" class="primary" type="button" style="display:none">שמירת ה־PDF המוכן</button>
+  </section>
+
+  <section class="card" aria-label="דרישות אחרונות">
+    <div class="step-head"><span class="step-num">↺</span><h2>דרישות אחרונות</h2></div>
+    <p class="step-desc">10 הדרישות האחרונות שהוצאת נשמרות כאן, בדפדפן הזה. אפשר לפתוח שוב לעריכה, לשכפל או למחוק.</p>
+    <div id="recentList"></div>
   </section>
 
   <div class="doc-title"><h2>המסמך הרשמי</h2><span class="bar"></span></div>
@@ -274,9 +287,81 @@ $('addAuto').onclick=()=>{
   addMeetings(dates);
 };
 
+// שמירת 10 הדרישות האחרונות שהוצאו, מקומית בדפדפן הזה בלבד.
+const RECENT_KEY='mercaztech-payment-demands-v1';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function collectDemand(){
+  return {
+    to:$('to').value,subject:$('subject').value,program:$('program').value,
+    amount:$('amount').value,programName:$('programName').value,
+    payMethod:$('payMethod').value,due:$('due').value,
+    meetings:meetings.map(m=>({date:m.date.getFullYear()+'-'+String(m.date.getMonth()+1).padStart(2,'0')+'-'+String(m.date.getDate()).padStart(2,'0'),name:m.name||''}))
+  };
+}
+function loadRecent(){
+  try{const arr=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]');return Array.isArray(arr)?arr.slice(0,10):[];}
+  catch(e){return[];}
+}
+function saveRecent(){
+  try{
+    const demand=collectDemand();
+    const fingerprint=JSON.stringify(demand);
+    const list=loadRecent().filter(r=>JSON.stringify(r.demand)!==fingerprint);
+    list.unshift({id:Date.now(),issuedAt:new Date().toISOString(),demand:demand});
+    localStorage.setItem(RECENT_KEY,JSON.stringify(list.slice(0,10)));
+    renderRecent();
+  }catch(e){/* אחסון חסום בדפדפן: הדרישה עצמה לא נפגעת */}
+}
+function applyDemand(demand){
+  $('to').value=demand.to||'';$('subject').value=demand.subject||'';
+  $('program').value=demand.program||'';$('amount').value=demand.amount||'';
+  $('programName').value=demand.programName||'';
+  if(demand.payMethod)$('payMethod').value=demand.payMethod;
+  if(demand.due)$('due').value=demand.due;
+  meetings.length=0;
+  (demand.meetings||[]).forEach(m=>{if(m.date)meetings.push({date:new Date(m.date+'T12:00:00'),name:m.name||''});});
+  meetings.sort((a,b)=>a.date-b.date);
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderRecent(){
+  const list=loadRecent();
+  if(!list.length){
+    $('recentList').innerHTML='<p class="hint">עדיין אין דרישות שמורות. הדרישה הבאה שתורידי כ־PDF או תעתיקי לשליחה תישמר כאן.</p>';
+    return;
+  }
+  $('recentList').innerHTML=list.map((r,i)=>{
+    const d=r.demand||{};
+    const when=r.issuedAt?new Date(r.issuedAt).toLocaleString('he-IL',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+    return '<div class="recent-item"><div class="r-to">'+esc(d.to||'ללא נמען')+'</div>'+
+      '<div class="r-meta">'+esc(d.subject||'דרישת תשלום')+' · '+esc(fmtMoney(d.amount))+' · '+(d.meetings?d.meetings.length:0)+' מפגשים'+(when?' · הוצאה ב־'+esc(when):'')+'</div>'+
+      '<div class="recent-actions">'+
+      '<button type="button" class="secondary" data-open="'+i+'">פתיחה לעריכה</button>'+
+      '<button type="button" class="secondary" data-dup="'+i+'">שכפול</button>'+
+      '<button type="button" class="del" data-del="'+i+'">מחיקה</button>'+
+      '</div></div>';
+  }).join('');
+  $('recentList').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+    const r=loadRecent()[+b.dataset.open];if(!r)return;
+    applyDemand(r.demand);
+    $('status').textContent='הדרישה נפתחה לעריכה עם כל הנתונים.';
+  });
+  $('recentList').querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{
+    const r=loadRecent()[+b.dataset.dup];if(!r)return;
+    applyDemand(r.demand);
+    $('status').textContent='הדרישה שוכפלה. ערכי ושלחי, והעותק החדש יישמר ברשימה.';
+  });
+  $('recentList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    const list2=loadRecent();list2.splice(+b.dataset.del,1);
+    try{localStorage.setItem(RECENT_KEY,JSON.stringify(list2));}catch(e){}
+    renderRecent();
+    $('status').textContent='הדרישה נמחקה מהרשימה.';
+  });
+}
+
 $('copyBtn').onclick=async()=>{
   const text=$('doc').innerText;
-  try{await navigator.clipboard.writeText(text);$('status').textContent='הטקסט הועתק, אפשר להדביק בוואטסאפ או במייל.';}
+  try{await navigator.clipboard.writeText(text);saveRecent();$('status').textContent='הטקסט הועתק, אפשר להדביק בוואטסאפ או במייל. הדרישה נשמרה בדרישות האחרונות.';}
   catch(e){$('status').textContent='ההעתקה לא הצליחה בדפדפן הזה. אפשר להוריד את המסמך כ־PDF.';}
 };
 
@@ -302,6 +387,7 @@ $('savePdfBtn').onclick=async()=>{
   if(!pendingPdf)return;
   try{
     const how=await deliverFile(pendingPdf.blob,pendingPdf.name);
+    saveRecent();
     $('savePdfBtn').style.display='none';
     $('status').textContent=how==='shared'
       ?'ה־PDF מוכן. בחרי בגיליון השיתוף: שמירה בקבצים, וואטסאפ או מייל.'
@@ -393,6 +479,7 @@ $('pdfBtn').onclick=async()=>{
     blob=await makePdfBlob();
     if(!blob||blob.size<5000)throw new Error('קובץ ה־PDF נוצר ריק. נסי שוב.');
     const how=await deliverFile(blob,fileBase()+'.pdf');
+    saveRecent();
     $('status').textContent=how==='shared'
       ?'ה־PDF מוכן. בחרי בגיליון השיתוף: שמירה בקבצים, וואטסאפ או מייל.'
       :'קובץ ה־PDF הורד. אפשר לשלוח אותו בוואטסאפ או במייל.';
@@ -414,6 +501,7 @@ $('pdfBtn').onclick=async()=>{
 ['to','subject','program','amount','manualDate','firstDate','count','recurrence','programName','payMethod','due']
   .forEach(id=>$(id).addEventListener('input',render));
 render();
+renderRecent();
 </script>
 </body>
 </html>
