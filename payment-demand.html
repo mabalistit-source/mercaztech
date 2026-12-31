@@ -156,7 +156,8 @@ th{background:#dceaf2;color:var(--navy)}
   </article>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const meetings=[];
@@ -259,6 +260,40 @@ async function deliverFile(blob,name){
   downloadBlob(blob,name);
   return 'downloaded';
 }
+async function makePdfBlob(){
+  if(typeof html2canvas==='undefined'||!(window.jspdf&&window.jspdf.jsPDF))throw new Error('ספריית יצירת ה־PDF לא נטענה. בדקי חיבור לאינטרנט ונסי שוב.');
+  render();
+  const clone=$('doc').cloneNode(true);
+  clone.removeAttribute('id');
+  clone.style.cssText='width:794px;max-width:794px;margin:0 auto;background:#fff;color:#16283a;border:0;border-radius:0;box-shadow:none;padding:36px 42px;font-size:18px;line-height:1.75;transform:none;';
+  const holder=document.createElement('div');
+  holder.setAttribute('aria-hidden','true');
+  holder.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;direction:rtl;';
+  holder.appendChild(clone);
+  document.body.appendChild(holder);
+  try{
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    await Promise.all([...clone.querySelectorAll('img')].map(img=>img.complete&&img.naturalWidth?Promise.resolve():new Promise(res=>{img.onload=res;img.onerror=res;})));
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    const canvas=await html2canvas(clone,{scale:2,useCORS:true,backgroundColor:'#ffffff',width:794,windowWidth:900,scrollX:0,scrollY:0});
+    if(!canvas.width||!canvas.height)throw new Error('צילום המסמך נכשל. נסי שוב.');
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    const pageW=210,pageH=297,margin=8,imgW=pageW-margin*2;
+    const imgH=canvas.height*imgW/canvas.width;
+    const img=canvas.toDataURL('image/jpeg',0.98);
+    let y=margin,remaining=imgH;
+    pdf.addImage(img,'JPEG',margin,y,imgW,imgH);
+    remaining-=pageH-margin*2;
+    while(remaining>0){
+      y-=pageH-margin*2;
+      pdf.addPage();
+      pdf.addImage(img,'JPEG',margin,y,imgW,imgH);
+      remaining-=pageH-margin*2;
+    }
+    return pdf.output('blob');
+  }finally{holder.remove();}
+}
 $('pdfBtn').onclick=async()=>{
   const btn=$('pdfBtn');
   btn.disabled=true;btn.textContent='מכינה PDF…';
@@ -266,29 +301,14 @@ $('pdfBtn').onclick=async()=>{
   $('savePdfBtn').style.display='none';pendingPdf=null;
   let blob=null;
   try{
-    if(typeof html2pdf==='undefined')throw new Error('ספריית יצירת ה־PDF לא נטענה. בדקי חיבור לאינטרנט ונסי שוב.');
-    const clone=$('doc').cloneNode(true);
-    clone.style.width='760px';clone.style.maxWidth='760px';clone.style.border='0';
-    clone.style.borderRadius='0';clone.style.boxShadow='none';clone.style.padding='28px 30px';
-    const holder=document.createElement('div');
-    holder.style.position='fixed';holder.style.top='0';holder.style.right='-10000px';
-    holder.style.background='#fff';holder.appendChild(clone);document.body.appendChild(holder);
-    try{
-      blob=await html2pdf().set({
-        margin:[10,10,10,10],
-        filename:fileBase()+'.pdf',
-        image:{type:'jpeg',quality:0.98},
-        html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},
-        jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
-      }).from(clone).outputPdf('blob');
-    }finally{holder.remove();}
-    if(!blob||!blob.size)throw new Error('קובץ ה־PDF נוצר ריק. נסי שוב.');
+    blob=await makePdfBlob();
+    if(!blob||blob.size<5000)throw new Error('קובץ ה־PDF נוצר ריק. נסי שוב.');
     const how=await deliverFile(blob,fileBase()+'.pdf');
     $('status').textContent=how==='shared'
       ?'ה־PDF מוכן. בחרי בגיליון השיתוף: שמירה בקבצים, וואטסאפ או מייל.'
       :'קובץ ה־PDF הורד. אפשר לשלוח אותו בוואטסאפ או במייל.';
   }catch(e){
-    if(blob&&blob.size&&(e&&(e.name==='NotAllowedError'||e.name==='AbortError'))){
+    if(blob&&blob.size>=5000&&(e&&(e.name==='NotAllowedError'||e.name==='AbortError'))){
       pendingPdf={blob:blob,name:fileBase()+'.pdf'};
       $('savePdfBtn').style.display='block';
       $('status').textContent='ה־PDF מוכן. לחצי על ״שמירת ה־PDF המוכן״ כדי לפתוח את גיליון השיתוף ולשמור בקבצים או לשלוח בוואטסאפ/מייל.';
@@ -301,7 +321,6 @@ $('pdfBtn').onclick=async()=>{
     btn.disabled=false;btn.textContent='הורדה כ־PDF';
   }
 };
-
 
 ['to','subject','program','amount','firstDate','count','programName','payMethod','due']
   .forEach(id=>$(id).addEventListener('input',render));
