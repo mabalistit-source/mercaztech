@@ -4,67 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>דרישת תשלום — המרכז הטכנולוגי אשדוד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--navy:#0b2a4a;--navy2:#123a63;--teal:#0e7c86;--teal2:#14a3ad;--sky:#e8f4f7;--gold:#f2b705;--ink:#16283a;--muted:#5b6b78;--line:#d8e4ea;--radius:20px}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,"Helvetica Neue",sans-serif;background:#f4f1e8;color:#1d2b3a}
-.wrap{max-width:880px;margin:0 auto;padding:16px}
-h1{font-size:22px;text-align:center;margin:8px 0 16px}
-.card{background:#fff;border:1px solid #ddd6c4;border-radius:14px;padding:16px;margin-bottom:16px}
-label{display:block;font-weight:700;margin:12px 0 6px}
-input,textarea{width:100%;padding:12px;border:1px solid #c9c2ae;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}
-.field{width:100%}
-button{cursor:pointer;border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;font-family:inherit}
-.primary{background:#0e7c86;color:#fff;width:100%;margin-top:14px}
-.secondary{background:#eef3f4;color:#14535a;border:1px solid #bcd4d8}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.actions button{flex:1;min-width:150px}
-.hint{color:#5b6b78;font-size:14px;line-height:1.5}
-.meeting{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid #e3ddca;border-radius:10px;margin-top:8px;background:#fbf9f2}
-.meeting button{padding:6px 12px;background:#f3e2e2;color:#8a2b2b}
-#doc{background:#fff;padding:28px 24px;border:1px solid #ddd6c4;border-radius:14px;line-height:1.7}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Assistant,Arial,"Helvetica Neue",sans-serif;background:linear-gradient(180deg,#eaf4f8 0,#f7f3e8 340px,#f4f1e8 100%);color:var(--ink);font-size:18px;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px 48px}
+.hero{background:linear-gradient(135deg,var(--navy) 0,var(--navy2) 55%,var(--teal) 130%);color:#fff;border-radius:26px;padding:26px 22px 22px;text-align:center;box-shadow:0 18px 40px rgba(11,42,74,.28);position:relative;overflow:hidden;margin-bottom:20px}
+.hero::after{content:"";position:absolute;inset:auto -60px -90px auto;width:240px;height:240px;border-radius:50%;background:rgba(20,163,173,.35)}
+.hero .logo-badge{display:inline-block;background:#fff;border-radius:18px;padding:10px 18px;box-shadow:0 8px 22px rgba(0,0,0,.18);position:relative;z-index:1}
+.hero .logo-badge img{max-width:190px;height:auto;display:block}
+.hero h1{font-family:Fredoka,Assistant,sans-serif;font-size:clamp(30px,6vw,44px);font-weight:700;margin:16px 0 4px;position:relative;z-index:1}
+.hero .sub{font-size:19px;font-weight:600;color:#cfe9ee;margin:0;position:relative;z-index:1}
+.hero .slogan{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 18px;font-weight:700;position:relative;z-index:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:0 10px 28px rgba(11,42,74,.08)}
+.step-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.step-num{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;font-family:Fredoka,Assistant,sans-serif;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(14,124,134,.35)}
+.step-head h2{font-family:Fredoka,Assistant,sans-serif;font-size:25px;margin:0;color:var(--navy)}
+.step-desc{color:var(--muted);margin:0 58px 8px;font-size:16px}
+label{display:block;font-weight:700;margin:16px 0 7px;color:var(--navy)}
+input,textarea{display:block;width:100%;max-width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;font-size:18px;font-family:inherit;background:#fbfcfd;color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s}
+input:focus,textarea:focus{outline:none;border-color:var(--teal2);background:#fff;box-shadow:0 0 0 4px rgba(20,163,173,.16)}
+.field{width:100%;min-width:0}
+.grid2{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr;gap:18px}}
+button{cursor:pointer;border:0;border-radius:14px;padding:15px 20px;font-size:18px;font-weight:800;font-family:inherit;transition:transform .12s,box-shadow .12s,filter .12s}
+button:active{transform:scale(.98)}
+.primary{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;width:100%;margin-top:18px;font-size:20px;box-shadow:0 10px 24px rgba(14,124,134,.32)}
+.primary:hover{filter:brightness(1.06)}
+.secondary{background:var(--sky);color:var(--navy);border:2px solid #bcd9e2}
+.secondary:hover{background:#d9edf2}
+.actions{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:640px){.actions{grid-template-columns:1fr 1fr}}
+.hint{color:var(--muted);font-size:16px;line-height:1.55;margin:8px 0 0}
+#preview{background:var(--sky);border:1px dashed #9fc6d1;border-radius:14px;padding:12px 16px;color:var(--navy);font-weight:600}
+#preview:empty{display:none}
+#status{font-weight:700;color:var(--teal)}
+.meeting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:#fbf9f2;font-weight:600}
+.meeting button{flex:0 0 auto;padding:8px 16px;font-size:16px;background:#f7e3e3;color:#8a2b2b;border-radius:10px}
+.doc-title{display:flex;align-items:center;gap:14px;margin:26px 4px 12px}
+.doc-title h2{font-family:Fredoka,Assistant,sans-serif;font-size:25px;margin:0;color:var(--navy)}
+.doc-title .bar{flex:1;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--teal2))}
+#doc{background:#fff;padding:34px 30px;border:1px solid var(--line);border-radius:var(--radius);line-height:1.75;box-shadow:0 14px 34px rgba(11,42,74,.10);font-size:18px}
 .logo{text-align:center}
-.logo img{max-width:170px;height:auto}
+.logo img{max-width:180px;height:auto}
 .center{text-align:center}
-.subject{text-align:center;font-weight:700;text-decoration:underline;font-size:18px;margin:18px 0}
-table{width:100%;border-collapse:collapse;margin:14px 0}
-th,td{border:1px solid #9fb6c4;padding:8px;text-align:right}
-th{background:#dceaf2}
-.total td{background:#fff3a6;font-weight:700}
-.sign{margin-top:28px}
-.footer{text-align:center;color:#444;margin-top:34px;font-size:14px}
+.subject{text-align:center;font-weight:800;text-decoration:underline;font-size:20px;margin:20px 0;color:var(--navy)}
+#doc h3{color:var(--navy);margin:22px 0 8px;font-size:19px}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{border:1px solid #9fb6c4;padding:9px 12px;text-align:right}
+th{background:#dceaf2;color:var(--navy)}
+.total td{background:#fff3a6;font-weight:800}
+.sign{margin-top:30px}
+.footer{text-align:center;color:#444;margin-top:38px;font-size:15px;border-top:2px solid var(--sky);padding-top:14px}
+@media(max-width:520px){body{font-size:17px}.wrap{padding:12px 10px 40px}.card{padding:18px 16px}.step-desc{margin-right:0}#doc{padding:24px 16px}th,td{padding:8px}}
 @media print{
   body{background:#fff}
   .no-print{display:none!important}
   .wrap{max-width:none;padding:0}
-  #doc{border:0;border-radius:0;padding:10mm}
+  #doc{border:0;border-radius:0;box-shadow:none;padding:10mm}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1 class="no-print">דרישות תשלום — המרכז הטכנולוגי</h1>
+  <header class="hero no-print">
+    <span class="logo-badge"><img src="ashdod-logo.png" alt="לוגו עיריית אשדוד"></span>
+    <h1>דרישות תשלום</h1>
+    <p class="sub">המרכז הטכנולוגי אשדוד · מינהל החינוך</p>
+    <span class="slogan">הבית לקידום תלמידי המחר</span>
+  </header>
 
   <section class="card no-print" aria-label="פרטי הדרישה">
+    <div class="step-head"><span class="step-num">1</span><h2>למי שולחים ועל מה</h2></div>
+    <p class="step-desc">ממלאים את פרטי הדרישה, והמסמך הרשמי מתעדכן מיד למטה.</p>
     <label for="to">לכבוד</label>
     <input id="to" type="text" placeholder="למשל: מועצה אזורית שפיר / בית ספר …">
     <label for="subject">נושא / הנדון</label>
     <input id="subject" type="text" placeholder="למשל: דרישת תשלום עבור תוכנית STEM">
-    <label for="program">תוכנית</label>
-    <input id="program" type="text" placeholder="למשל: טכנוקופטר">
-    <label for="amount">סכום כולל (₪)</label>
-    <input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="למשל: 7398">
+    <div class="grid2">
+      <div class="field">
+        <label for="program">תוכנית</label>
+        <input id="program" type="text" placeholder="למשל: טכנוקופטר">
+      </div>
+      <div class="field">
+        <label for="amount">סכום כולל (₪)</label>
+        <input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="למשל: 7398">
+      </div>
+    </div>
   </section>
 
   <section class="card no-print" aria-label="מפגשים">
-    <h2 style="margin:0 0 6px;font-size:18px">הוספה מהירה — סדרה שבועית</h2>
-    <p class="hint">בוחרים את תאריך המפגש הראשון וכמה מפגשים יש, והמערכת מוסיפה מפגש כל שבוע, באותו יום בשבוע.</p>
-    <div class="field">
-      <label for="firstDate">תאריך המפגש הראשון</label>
-      <input id="firstDate" type="date">
-    </div>
-    <div class="field">
-      <label for="count">כמה מפגשים?</label>
-      <input id="count" type="number" min="1" max="60" value="10" inputmode="numeric">
+    <div class="step-head"><span class="step-num">2</span><h2>המפגשים</h2></div>
+    <p class="step-desc">הוספה מהירה של סדרה שבועית: בוחרים את תאריך המפגש הראשון וכמה מפגשים יש, והמערכת מוסיפה מפגש כל שבוע, באותו יום בשבוע.</p>
+    <div class="grid2">
+      <div class="field">
+        <label for="firstDate">תאריך המפגש הראשון</label>
+        <input id="firstDate" type="date">
+      </div>
+      <div class="field">
+        <label for="count">כמה מפגשים?</label>
+        <input id="count" type="number" min="1" max="60" value="10" inputmode="numeric">
+      </div>
     </div>
     <div class="field">
       <label for="programName">שם התוכנית למפגשים (לא חובה)</label>
@@ -77,6 +120,8 @@ th{background:#dceaf2}
   </section>
 
   <section class="card no-print" aria-label="תשלום">
+    <div class="step-head"><span class="step-num">3</span><h2>איך ומתי משלמים</h2></div>
+    <p class="step-desc">הנוסח הרשמי כבר מוכן. אפשר לערוך, ואז להעתיק לשליחה או להוריד כ־PDF.</p>
     <label for="payMethod">אופן התשלום</label>
     <textarea id="payMethod" rows="3">התשלום יתבצע דרך יוזמות חינוכיות לפקודת עיריית אשדוד / תשלומי הורים</textarea>
     <label for="due">מועד תשלום</label>
@@ -88,6 +133,7 @@ th{background:#dceaf2}
     <p id="status" class="hint" aria-live="polite"></p>
   </section>
 
+  <div class="doc-title no-print"><h2>המסמך הרשמי</h2><span class="bar"></span></div>
   <article id="doc" aria-label="מסמך דרישת תשלום">
     <div class="logo"><img src="ashdod-logo.png" alt="לוגו עיריית אשדוד"></div>
     <p class="center" style="margin:4px 0"><strong>מינהל החינוך</strong><br>המרכז הטכנולוגי</p>
