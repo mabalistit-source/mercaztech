@@ -125,6 +125,7 @@ th{background:#dceaf2;color:var(--navy)}
       <button id="pdfBtn" class="secondary" type="button">הורדה כ־PDF</button>
     </div>
     <p id="status" class="hint" aria-live="polite"></p>
+    <button id="savePdfBtn" class="primary" type="button" style="display:none">שמירת ה־PDF המוכן</button>
   </section>
 
   <div class="doc-title"><h2>המסמך הרשמי</h2><span class="bar"></span></div>
@@ -235,12 +236,37 @@ function downloadHtmlFallback(){
   const html='<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>'+fileBase()+'</title><style>'+css+'body{background:#fff}.wrap{max-width:820px;margin:0 auto;padding:20px}</style></head><body><div class="wrap">'+doc.outerHTML+'</div></body></html>';
   downloadBlob(new Blob(['\ufeff'+html],{type:'text/html;charset=utf-8'}),fileBase()+'.html');
 }
+let pendingPdf=null;
+$('savePdfBtn').onclick=async()=>{
+  if(!pendingPdf)return;
+  try{
+    const how=await deliverFile(pendingPdf.blob,pendingPdf.name);
+    $('savePdfBtn').style.display='none';
+    $('status').textContent=how==='shared'
+      ?'ה־PDF מוכן. בחרי בגיליון השיתוף: שמירה בקבצים, וואטסאפ או מייל.'
+      :'קובץ ה־PDF הורד. אפשר לשלוח אותו בוואטסאפ או במייל.';
+  }catch(e){
+    if(e&&e.name==='AbortError'){$('status').textContent='השיתוף בוטל. אפשר ללחוץ שוב על שמירת ה־PDF.';}
+    else{$('status').textContent='שמירת ה־PDF לא הצליחה: '+((e&&e.message)||'שגיאה לא ידועה');}
+  }
+};
+async function deliverFile(blob,name){
+  const file=new File([blob],name,{type:blob.type||'application/pdf'});
+  if(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],title:name});
+    return 'shared';
+  }
+  downloadBlob(blob,name);
+  return 'downloaded';
+}
 $('pdfBtn').onclick=async()=>{
   const btn=$('pdfBtn');
   btn.disabled=true;btn.textContent='מכינה PDF…';
   $('status').textContent='מכינה את קובץ ה־PDF, רגע…';
+  $('savePdfBtn').style.display='none';pendingPdf=null;
+  let blob=null;
   try{
-    if(typeof html2pdf==='undefined')throw new Error('library unavailable');
+    if(typeof html2pdf==='undefined')throw new Error('ספריית יצירת ה־PDF לא נטענה. בדקי חיבור לאינטרנט ונסי שוב.');
     const clone=$('doc').cloneNode(true);
     clone.style.width='760px';clone.style.maxWidth='760px';clone.style.border='0';
     clone.style.borderRadius='0';clone.style.boxShadow='none';clone.style.padding='28px 30px';
@@ -248,18 +274,29 @@ $('pdfBtn').onclick=async()=>{
     holder.style.position='fixed';holder.style.top='0';holder.style.right='-10000px';
     holder.style.background='#fff';holder.appendChild(clone);document.body.appendChild(holder);
     try{
-      await html2pdf().set({
+      blob=await html2pdf().set({
         margin:[10,10,10,10],
         filename:fileBase()+'.pdf',
         image:{type:'jpeg',quality:0.98},
         html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},
         jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
-      }).from(clone).save();
+      }).from(clone).outputPdf('blob');
     }finally{holder.remove();}
-    $('status').textContent='קובץ ה־PDF הורד. אפשר לשלוח אותו בוואטסאפ או במייל.';
+    if(!blob||!blob.size)throw new Error('קובץ ה־PDF נוצר ריק. נסי שוב.');
+    const how=await deliverFile(blob,fileBase()+'.pdf');
+    $('status').textContent=how==='shared'
+      ?'ה־PDF מוכן. בחרי בגיליון השיתוף: שמירה בקבצים, וואטסאפ או מייל.'
+      :'קובץ ה־PDF הורד. אפשר לשלוח אותו בוואטסאפ או במייל.';
   }catch(e){
-    downloadHtmlFallback();
-    $('status').textContent='יצירת ה־PDF לא הצליחה בדפדפן הזה, אז הורדתי במקום זאת קובץ של המסמך שאפשר לפתוח ולשלוח.';
+    if(blob&&blob.size&&(e&&(e.name==='NotAllowedError'||e.name==='AbortError'))){
+      pendingPdf={blob:blob,name:fileBase()+'.pdf'};
+      $('savePdfBtn').style.display='block';
+      $('status').textContent='ה־PDF מוכן. לחצי על ״שמירת ה־PDF המוכן״ כדי לפתוח את גיליון השיתוף ולשמור בקבצים או לשלוח בוואטסאפ/מייל.';
+    }else if(e&&e.name==='AbortError'){
+      $('status').textContent='השיתוף בוטל. ה־PDF לא נשמר, אפשר לנסות שוב.';
+    }else{
+      $('status').textContent='הורדת ה־PDF לא הצליחה: '+((e&&e.message)||'שגיאה לא ידועה')+' נסי שוב, ואם זה חוזר, העתיקי את הטקסט לשליחה.';
+    }
   }finally{
     btn.disabled=false;btn.textContent='הורדה כ־PDF';
   }
