@@ -275,21 +275,50 @@ async function makePdfBlob(){
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     await Promise.all([...clone.querySelectorAll('img')].map(img=>img.complete&&img.naturalWidth?Promise.resolve():new Promise(res=>{img.onload=res;img.onerror=res;})));
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    // נקודות חיתוך מותרות בין עמודים: רק תחתית שורות טבלה ובלוקים שלמים,
+    // כדי ששום שורה לא תיחצה באמצע ולא תופיע כפולה בין עמודים.
+    const cloneTop=clone.getBoundingClientRect().top;
+    const cloneH=clone.offsetHeight;
+    const breakSet=new Set([0,cloneH]);
+    clone.querySelectorAll('tr,h3,p,table,.logo,.subject,.sign,.footer').forEach(el=>{
+      const b=Math.round(el.getBoundingClientRect().bottom-cloneTop);
+      if(b>0&&b<cloneH)breakSet.add(b);
+    });
+    const breaks=[...breakSet].sort((a,b)=>a-b);
     const canvas=await html2canvas(clone,{scale:2,useCORS:true,backgroundColor:'#ffffff',width:794,windowWidth:900,scrollX:0,scrollY:0});
     if(!canvas.width||!canvas.height)throw new Error('צילום המסמך נכשל. נסי שוב.');
     const {jsPDF}=window.jspdf;
     const pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
-    const pageW=210,pageH=297,margin=8,imgW=pageW-margin*2;
+    const pageW=210,pageH=297,margin=8,imgW=pageW-margin*2,contentH=pageH-margin*2;
     const imgH=canvas.height*imgW/canvas.width;
-    const img=canvas.toDataURL('image/jpeg',0.98);
-    let y=margin,remaining=imgH;
-    pdf.addImage(img,'JPEG',margin,y,imgW,imgH);
-    remaining-=pageH-margin*2;
-    while(remaining>0){
-      y-=pageH-margin*2;
-      pdf.addPage();
-      pdf.addImage(img,'JPEG',margin,y,imgW,imgH);
-      remaining-=pageH-margin*2;
+    if(imgH<=contentH*1.15){
+      // נכנס בעמוד אחד, או כמעט: מקטינים מעט כדי לא לפצל בכלל.
+      const fitH=Math.min(imgH,contentH),fitW=imgW*fitH/imgH;
+      pdf.addImage(canvas.toDataURL('image/jpeg',0.98),'JPEG',(pageW-fitW)/2,margin,fitW,fitH);
+      return pdf.output('blob');
+    }
+    // חלוקה לעמודים בחתיכות נפרדות, כל חתיכה נגמרת בגבול שורה/בלוק.
+    const ratio=canvas.height/cloneH;              // פיקסלי קנבס לכל פיקסל CSS
+    const capacityCss=contentH/imgW*794;            // גובה עמוד אחד בפיקסלי CSS של המסמך
+    let start=0,first=true;
+    while(start<cloneH-1){
+      let end=cloneH;
+      if(cloneH-start>capacityCss){
+        const limit=start+capacityCss;
+        const candidates=breaks.filter(b=>b>start+200&&b<=limit);
+        end=candidates.length?candidates[candidates.length-1]:Math.floor(limit);
+      }
+      const srcY=Math.round(start*ratio),srcH=Math.round((end-start)*ratio);
+      const strip=document.createElement('canvas');
+      strip.width=canvas.width;
+      strip.height=Math.max(1,Math.round(capacityCss*ratio));
+      const ctx=strip.getContext('2d');
+      ctx.fillStyle='#ffffff';ctx.fillRect(0,0,strip.width,strip.height);
+      ctx.drawImage(canvas,0,srcY,canvas.width,srcH,0,0,canvas.width,srcH);
+      if(!first)pdf.addPage();
+      first=false;
+      pdf.addImage(strip.toDataURL('image/jpeg',0.98),'JPEG',margin,margin,imgW,contentH);
+      start=end;
     }
     return pdf.output('blob');
   }finally{holder.remove();}
