@@ -86,8 +86,8 @@ th{background:#dceaf2;color:var(--navy)}
   </header>
 
   <section class="card" aria-label="פרטי הדרישה">
-    <div class="step-head"><span class="step-num">1</span><h2>למי שולחים ועל מה</h2></div>
-    <p class="step-desc">ממלאים את פרטי הדרישה, והמסמך הרשמי מתעדכן מיד למטה.</p>
+    <div class="step-head"><span class="step-num">1</span><h2>למי לשלוח ועל מה</h2></div>
+    <p class="step-desc">מלא את פרטי הדרישה, והמסמך הרשמי מתעדכן מיד למטה.</p>
     <label for="to">לכבוד</label>
     <input id="to" type="text" placeholder="למשל: מועצה אזורית שפיר / בית ספר …">
     <label for="subject">נושא / הנדון</label>
@@ -110,7 +110,7 @@ th{background:#dceaf2;color:var(--navy)}
     <div class="field">
       <label for="programName">שם התוכנית למפגשים (לא חובה)</label>
       <input id="programName" type="text" placeholder="למשל: טכנוקופטר">
-      <p class="hint">אם תשאירי ריק, המפגשים ייקראו פשוט ״מפגש 1״, ״מפגש 2״ וכן הלאה.</p>
+      <p class="hint">אם תשאיר ריק, המפגשים ייקראו פשוט ״מפגש 1״, ״מפגש 2״ וכן הלאה.</p>
     </div>
     <div class="mode-tabs" role="tablist" aria-label="אופן הוספת מפגשים">
       <button id="tabManual" type="button" class="active">הוספה ידנית</button>
@@ -122,8 +122,8 @@ th{background:#dceaf2;color:var(--navy)}
         <label for="manualDate">תאריך המפגש</label>
         <input id="manualDate" type="date">
       </div>
-      <button id="addManual" class="primary" type="button">הוסיפי את המפגש</button>
-      <p class="hint">אפשר להוסיף כך כמה מפגשים שרוצים, אחד אחרי השני, בכל תאריך.</p>
+      <button id="addManual" class="primary" type="button">הוסף את המפגש</button>
+      <p class="hint">אפשר להוסיף כך כמה מפגשים שתרצה, אחד אחרי השני, בכל תאריך.</p>
     </div>
 
     <div id="panelAuto" class="mode-panel">
@@ -146,14 +146,14 @@ th{background:#dceaf2;color:var(--navy)}
         </select>
       </div>
       <div id="preview" class="hint" aria-live="polite"></div>
-      <button id="addAuto" class="primary" type="button">הוסיפי את המפגשים</button>
+      <button id="addAuto" class="primary" type="button">הוסף את המפגשים</button>
     </div>
 
     <div id="meetingList"></div>
   </section>
 
   <section class="card" aria-label="תשלום">
-    <div class="step-head"><span class="step-num">3</span><h2>איך ומתי משלמים</h2></div>
+    <div class="step-head"><span class="step-num">3</span><h2>איך ומתי לשלם</h2></div>
     <p class="step-desc">הנוסח הרשמי כבר מוכן. אפשר לערוך, ואז להעתיק לשליחה או להוריד כ־PDF.</p>
     <label for="payMethod">אופן התשלום</label>
     <textarea id="payMethod" rows="3">התשלום יתבצע דרך יוזמות חינוכיות לפקודת עיריית אשדוד / תשלומי הורים</textarea>
@@ -231,11 +231,11 @@ function autoDates(){
 const recLabel={weekly:'כל שבוע',biweekly:'כל שבועיים',monthly:'כל חודש'};
 function preview(){
   const dates=autoDates();
-  if(!dates.length){$('preview').innerHTML='';$('addAuto').textContent='הוסיפי את המפגשים';return;}
+  if(!dates.length){$('preview').innerHTML='';$('addAuto').textContent='הוסף את המפגשים';return;}
   const rec=$('recurrence').value;
   $('preview').innerHTML='ייווצרו '+dates.length+' מפגשים, '+recLabel[rec]+', מ־'+fmtDate(dates[0])+' עד '+fmtDate(dates[dates.length-1])+':'+
     '<div class="date-chips">'+dates.map(d=>'<span>'+fmtDate(d)+'</span>').join('')+'</div>';
-  $('addAuto').textContent='הוסיפי '+dates.length+' מפגשים';
+  $('addAuto').textContent='הוסף '+dates.length+' מפגשים';
 }
 function meetingTitle(m,i){return m.name?m.name+' · מפגש '+(i+1):'מפגש '+(i+1);}
 function addMeetings(dates){
@@ -254,7 +254,7 @@ function render(){
   $('docIntro').textContent=prog?('להלן דרישת תשלום עבור תוכנית '+prog+' במרכז הטכנולוגי אשדוד.'):'להלן דרישת תשלום עבור פעילות במרכז הטכנולוגי אשדוד.';
   $('meetingList').innerHTML=meetings.map((m,i)=>
     '<div class="meeting"><span>'+(i+1)+'. '+meetingTitle(m,i)+' — '+fmtDate(m.date)+', '+fmtDay(m.date)+'</span>'+
-    '<button type="button" data-remove="'+i+'">הסירי</button></div>').join('');
+    '<button type="button" data-remove="'+i+'">הסר</button></div>').join('');
   document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{meetings.splice(+b.dataset.remove,1);render();});
   $('docMeetings').innerHTML=meetings.length?meetings.map((m,i)=>
     '<tr><td>'+(i+1)+'</td><td>'+fmtDate(m.date)+'</td><td>'+fmtDay(m.date)+'</td><td>'+meetingTitle(m,i)+'</td></tr>').join('')
@@ -278,12 +278,12 @@ $('tabManual').onclick=()=>setMode(false);
 $('tabAuto').onclick=()=>setMode(true);
 $('addManual').onclick=()=>{
   const v=$('manualDate').value;
-  if(!v){$('status').textContent='בחרי קודם את תאריך המפגש.';return;}
+  if(!v){$('status').textContent='בחר קודם את תאריך המפגש.';return;}
   addMeetings([new Date(v+'T12:00:00')]);
 };
 $('addAuto').onclick=()=>{
   const dates=autoDates();
-  if(!dates.length){$('status').textContent='בחרי קודם את תאריך המפגש הראשון.';return;}
+  if(!dates.length){$('status').textContent='בחר קודם את תאריך המפגש הראשון.';return;}
   addMeetings(dates);
 };
 
@@ -327,7 +327,7 @@ function applyDemand(demand){
 function renderRecent(){
   const list=loadRecent();
   if(!list.length){
-    $('recentList').innerHTML='<p class="hint">עדיין אין דרישות שמורות. הדרישה הבאה שתורידי כ־PDF או תעתיקי לשליחה תישמר כאן.</p>';
+    $('recentList').innerHTML='<p class="hint">עדיין אין דרישות שמורות. הדרישה הבאה שתוריד כ־PDF או תעתיק לשליחה תישמר כאן.</p>';
     return;
   }
   $('recentList').innerHTML=list.map((r,i)=>{
@@ -349,7 +349,7 @@ function renderRecent(){
   $('recentList').querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{
     const r=loadRecent()[+b.dataset.dup];if(!r)return;
     applyDemand(r.demand);
-    $('status').textContent='הדרישה שוכפלה. ערכי ושלחי, והעותק החדש יישמר ברשימה.';
+    $('status').textContent='הדרישה שוכפלה. ערוך ושלח, והעותק החדש יישמר ברשימה.';
   });
   $('recentList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
     const list2=loadRecent();list2.splice(+b.dataset.del,1);
@@ -390,7 +390,7 @@ $('savePdfBtn').onclick=async()=>{
     saveRecent();
     $('savePdfBtn').style.display='none';
     $('status').textContent=how==='shared'
-      ?'ה־PDF מוכן. בחרי בגיליון השיתוף: שמירה בקבצים, וואטסאפ או מייל.'
+      ?'ה־PDF מוכן. בחר בגיליון השיתוף: שמירה בקבצים, וואטסאפ או מייל.'
       :'קובץ ה־PDF הורד. אפשר לשלוח אותו בוואטסאפ או במייל.';
   }catch(e){
     if(e&&e.name==='AbortError'){$('status').textContent='השיתוף בוטל. אפשר ללחוץ שוב על שמירת ה־PDF.';}
@@ -407,7 +407,7 @@ async function deliverFile(blob,name){
   return 'downloaded';
 }
 async function makePdfBlob(){
-  if(typeof html2canvas==='undefined'||!(window.jspdf&&window.jspdf.jsPDF))throw new Error('ספריית יצירת ה־PDF לא נטענה. בדקי חיבור לאינטרנט ונסי שוב.');
+  if(typeof html2canvas==='undefined'||!(window.jspdf&&window.jspdf.jsPDF))throw new Error('ספריית יצירת ה־PDF לא נטענה. בדוק חיבור לאינטרנט ונסה שוב.');
   render();
   const clone=$('doc').cloneNode(true);
   clone.removeAttribute('id');
@@ -432,7 +432,7 @@ async function makePdfBlob(){
     });
     const breaks=[...breakSet].sort((a,b)=>a-b);
     const canvas=await html2canvas(clone,{scale:2,useCORS:true,backgroundColor:'#ffffff',width:794,windowWidth:900,scrollX:0,scrollY:0});
-    if(!canvas.width||!canvas.height)throw new Error('צילום המסמך נכשל. נסי שוב.');
+    if(!canvas.width||!canvas.height)throw new Error('צילום המסמך נכשל. נסה שוב.');
     const {jsPDF}=window.jspdf;
     const pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
     const pageW=210,pageH=297,margin=8,imgW=pageW-margin*2,contentH=pageH-margin*2;
@@ -471,27 +471,27 @@ async function makePdfBlob(){
 }
 $('pdfBtn').onclick=async()=>{
   const btn=$('pdfBtn');
-  btn.disabled=true;btn.textContent='מכינה PDF…';
-  $('status').textContent='מכינה את קובץ ה־PDF, רגע…';
+  btn.disabled=true;btn.textContent='מכין PDF…';
+  $('status').textContent='מכין את קובץ ה־PDF, רגע…';
   $('savePdfBtn').style.display='none';pendingPdf=null;
   let blob=null;
   try{
     blob=await makePdfBlob();
-    if(!blob||blob.size<5000)throw new Error('קובץ ה־PDF נוצר ריק. נסי שוב.');
+    if(!blob||blob.size<5000)throw new Error('קובץ ה־PDF נוצר ריק. נסה שוב.');
     const how=await deliverFile(blob,fileBase()+'.pdf');
     saveRecent();
     $('status').textContent=how==='shared'
-      ?'ה־PDF מוכן. בחרי בגיליון השיתוף: שמירה בקבצים, וואטסאפ או מייל.'
+      ?'ה־PDF מוכן. בחר בגיליון השיתוף: שמירה בקבצים, וואטסאפ או מייל.'
       :'קובץ ה־PDF הורד. אפשר לשלוח אותו בוואטסאפ או במייל.';
   }catch(e){
     if(blob&&blob.size>=5000&&(e&&(e.name==='NotAllowedError'||e.name==='AbortError'))){
       pendingPdf={blob:blob,name:fileBase()+'.pdf'};
       $('savePdfBtn').style.display='block';
-      $('status').textContent='ה־PDF מוכן. לחצי על ״שמירת ה־PDF המוכן״ כדי לפתוח את גיליון השיתוף ולשמור בקבצים או לשלוח בוואטסאפ/מייל.';
+      $('status').textContent='ה־PDF מוכן. לחץ על ״שמירת ה־PDF המוכן״ כדי לפתוח את גיליון השיתוף ולשמור בקבצים או לשלוח בוואטסאפ/מייל.';
     }else if(e&&e.name==='AbortError'){
       $('status').textContent='השיתוף בוטל. ה־PDF לא נשמר, אפשר לנסות שוב.';
     }else{
-      $('status').textContent='הורדת ה־PDF לא הצליחה: '+((e&&e.message)||'שגיאה לא ידועה')+' נסי שוב, ואם זה חוזר, העתיקי את הטקסט לשליחה.';
+      $('status').textContent='הורדת ה־PDF לא הצליחה: '+((e&&e.message)||'שגיאה לא ידועה')+' נסה שוב, ואם זה חוזר, העתק את הטקסט לשליחה.';
     }
   }finally{
     btn.disabled=false;btn.textContent='הורדה כ־PDF';
