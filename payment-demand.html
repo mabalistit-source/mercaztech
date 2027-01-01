@@ -56,6 +56,19 @@ button:active{transform:scale(.98)}
 @media(min-width:640px){.recent-actions{grid-template-columns:1fr 1fr 1fr}}
 .recent-actions button{padding:10px 12px;font-size:16px}
 .recent-actions .del{background:#f7e3e3;color:#8a2b2b;border:2px solid #eec9c9}
+.stats{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 4px}
+@media(min-width:640px){.stats{grid-template-columns:1fr 1fr 1fr}}
+.stat{background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;border-radius:16px;padding:16px;text-align:center}
+.stat .n{font-family:Fredoka,Assistant,sans-serif;font-size:30px;font-weight:700;line-height:1.1}
+.stat .t{font-size:15px;font-weight:700;color:#cfe9ee}
+.stat.warn{background:linear-gradient(135deg,#8a5a00,#c98a00)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.badge{border-radius:999px;padding:4px 14px;font-size:15px;font-weight:800;border:2px solid var(--line);background:#fff;color:var(--muted)}
+.badge.ok{background:#e2f4e5;border-color:#9fd3a8;color:#1d6b2e}
+.badge.no{background:#f7e3e3;border-color:#eec9c9;color:#8a2b2b}
+.badge.wait{background:#fff3d6;border-color:#ecd28a;color:#7a5600}
+.track{margin-top:14px;border-top:2px dashed var(--line);padding-top:4px}
+.track h3{margin:10px 0 0;color:var(--navy);font-size:18px}
 .meeting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:#fbf9f2;font-weight:600}
 .meeting button{flex:0 0 auto;padding:8px 16px;font-size:16px;background:#f7e3e3;color:#8a2b2b;border-radius:10px}
 .doc-title{display:flex;align-items:center;gap:14px;margin:26px 4px 12px}
@@ -167,9 +180,31 @@ th{background:#dceaf2;color:var(--navy)}
     <button id="savePdfBtn" class="primary" type="button" style="display:none">שמירת ה־PDF המוכן</button>
   </section>
 
+  <section class="card" aria-label="מעקב תשלום וקבלה">
+    <div class="step-head"><span class="step-num">4</span><h2>מעקב תשלום וקבלה</h2></div>
+    <p class="step-desc">סמן כאן אם הדרישה הנוכחית שולמה ואם יצאה קבלה. הסימון נשמר עם הדרישה ברשימת הדרישות האחרונות.</p>
+    <div class="grid2">
+      <div class="field"><label for="curPaid">שולם?</label>
+        <select id="curPaid"><option value="no" selected>לא שולם</option><option value="yes">שולם</option></select></div>
+      <div class="field"><label for="curPaidDate">תאריך תשלום</label>
+        <input id="curPaidDate" type="date"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="curReceipt">יצאה קבלה?</label>
+        <select id="curReceipt"><option value="no" selected>לא יצאה קבלה</option><option value="yes">יצאה קבלה</option></select></div>
+      <div class="field"><label for="curReceiptDate">תאריך קבלה</label>
+        <input id="curReceiptDate" type="date"></div>
+    </div>
+    <div class="field"><label for="curReceiptNo">מספר קבלה</label>
+      <input id="curReceiptNo" type="text" placeholder="למשל: 12345"></div>
+    <div class="field"><label for="curNotes">הערות מעקב</label>
+      <textarea id="curNotes" rows="2" placeholder="למשל: שולם בהעברה בנקאית, מחכה לאישור"></textarea></div>
+  </section>
+
   <section class="card" aria-label="דרישות אחרונות">
     <div class="step-head"><span class="step-num">↺</span><h2>דרישות אחרונות</h2></div>
     <p class="step-desc">10 הדרישות האחרונות שהוצאת נשמרות כאן, בדפדפן הזה. אפשר לפתוח שוב לעריכה, לשכפל או למחוק.</p>
+    <div id="trackSummary"></div>
     <div id="recentList"></div>
   </section>
 
@@ -302,17 +337,30 @@ function loadRecent(){
   try{const arr=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]');return Array.isArray(arr)?arr.slice(0,10):[];}
   catch(e){return[];}
 }
+const emptyTracking=()=>({paid:'no',paidDate:'',receipt:'no',receiptNo:'',receiptDate:'',notes:''});
+function collectTracking(){
+  return {paid:$('curPaid').value,paidDate:$('curPaidDate').value,receipt:$('curReceipt').value,
+    receiptNo:$('curReceiptNo').value.trim(),receiptDate:$('curReceiptDate').value,notes:$('curNotes').value.trim()};
+}
+function applyTracking(t){
+  t=Object.assign(emptyTracking(),t||{});
+  $('curPaid').value=t.paid;$('curPaidDate').value=t.paidDate||'';
+  $('curReceipt').value=t.receipt;$('curReceiptDate').value=t.receiptDate||'';
+  $('curReceiptNo').value=t.receiptNo||'';$('curNotes').value=t.notes||'';
+}
 function saveRecent(){
   try{
     const demand=collectDemand();
     const fingerprint=JSON.stringify(demand);
+    const prev=loadRecent().find(r=>JSON.stringify(r.demand)===fingerprint);
+    const tracking=Object.assign(emptyTracking(),prev?prev.tracking:{},collectTracking());
     const list=loadRecent().filter(r=>JSON.stringify(r.demand)!==fingerprint);
-    list.unshift({id:Date.now(),issuedAt:new Date().toISOString(),demand:demand});
+    list.unshift({id:Date.now(),issuedAt:new Date().toISOString(),demand:demand,tracking:tracking});
     localStorage.setItem(RECENT_KEY,JSON.stringify(list.slice(0,10)));
     renderRecent();
   }catch(e){/* אחסון חסום בדפדפן: הדרישה עצמה לא נפגעת */}
 }
-function applyDemand(demand){
+function applyDemand(demand,tracking){
   $('to').value=demand.to||'';$('subject').value=demand.subject||'';
   $('program').value=demand.program||'';$('amount').value=demand.amount||'';
   $('programName').value=demand.programName||'';
@@ -321,11 +369,23 @@ function applyDemand(demand){
   meetings.length=0;
   (demand.meetings||[]).forEach(m=>{if(m.date)meetings.push({date:new Date(m.date+'T12:00:00'),name:m.name||''});});
   meetings.sort((a,b)=>a.date-b.date);
+  applyTracking(tracking);
   render();
   window.scrollTo({top:0,behavior:'smooth'});
 }
+function renderSummary(list){
+  const open=list.filter(r=>!(r.tracking&&r.tracking.paid==='yes'));
+  const openSum=open.reduce((a,r)=>a+(Number(r.demand&&r.demand.amount)||0),0);
+  const paidNoReceipt=list.filter(r=>r.tracking&&r.tracking.paid==='yes'&&r.tracking.receipt!=='yes').length;
+  $('trackSummary').innerHTML='<div class="stats">'+
+    '<div class="stat"><div class="n">'+open.length+'</div><div class="t">דרישות פתוחות, טרם שולמו</div></div>'+
+    '<div class="stat"><div class="n">'+esc(fmtMoney(openSum))+'</div><div class="t">סכום פתוח לגבייה</div></div>'+
+    '<div class="stat'+(paidNoReceipt?' warn':'')+'"><div class="n">'+paidNoReceipt+'</div><div class="t">שולמו ועדיין בלי קבלה</div></div>'+
+    '</div>';
+}
 function renderRecent(){
   const list=loadRecent();
+  renderSummary(list);
   if(!list.length){
     $('recentList').innerHTML='<p class="hint">עדיין אין דרישות שמורות. הדרישה הבאה שתוריד כ־PDF או תעתיק לשליחה תישמר כאן.</p>';
     return;
@@ -333,8 +393,22 @@ function renderRecent(){
   $('recentList').innerHTML=list.map((r,i)=>{
     const d=r.demand||{};
     const when=r.issuedAt?new Date(r.issuedAt).toLocaleString('he-IL',{day:'numeric',month:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+    const t=Object.assign(emptyTracking(),r.tracking||{});
+    const paidBadge=t.paid==='yes'?'<span class="badge ok">שולם'+(t.paidDate?' ב־'+esc(fmtDate(new Date(t.paidDate+'T12:00:00'))):'')+'</span>':'<span class="badge no">לא שולם</span>';
+    const recBadge=t.receipt==='yes'?'<span class="badge ok">יצאה קבלה'+(t.receiptNo?' מס׳ '+esc(t.receiptNo):'')+(t.receiptDate?' ב־'+esc(fmtDate(new Date(t.receiptDate+'T12:00:00'))):'')+'</span>'
+      :(t.paid==='yes'?'<span class="badge wait">שולם, מחכה לקבלה</span>':'<span class="badge">לא יצאה קבלה</span>');
+    const sel=(field,val,opts)=>'<select data-track="'+field+'" data-idx="'+i+'">'+opts.map(o=>'<option value="'+o[0]+'"'+(val===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
     return '<div class="recent-item"><div class="r-to">'+esc(d.to||'ללא נמען')+'</div>'+
       '<div class="r-meta">'+esc(d.subject||'דרישת תשלום')+' · '+esc(fmtMoney(d.amount))+' · '+(d.meetings?d.meetings.length:0)+' מפגשים'+(when?' · הוצאה ב־'+esc(when):'')+'</div>'+
+      '<div class="badges">'+paidBadge+recBadge+'</div>'+
+      '<div class="track"><h3>מעקב תשלום וקבלה</h3>'+
+      '<div class="grid2"><div class="field"><label>שולם?</label>'+sel('paid',t.paid,[['no','לא שולם'],['yes','שולם']])+'</div>'+
+      '<div class="field"><label>תאריך תשלום</label><input type="date" data-track="paidDate" data-idx="'+i+'" value="'+esc(t.paidDate)+'"></div></div>'+
+      '<div class="grid2"><div class="field"><label>יצאה קבלה?</label>'+sel('receipt',t.receipt,[['no','לא יצאה קבלה'],['yes','יצאה קבלה']])+'</div>'+
+      '<div class="field"><label>תאריך קבלה</label><input type="date" data-track="receiptDate" data-idx="'+i+'" value="'+esc(t.receiptDate)+'"></div></div>'+
+      '<div class="field"><label>מספר קבלה</label><input type="text" data-track="receiptNo" data-idx="'+i+'" value="'+esc(t.receiptNo)+'" placeholder="למשל: 12345"></div>'+
+      '<div class="field"><label>הערות מעקב</label><textarea rows="2" data-track="notes" data-idx="'+i+'" placeholder="הערה חופשית על התשלום או הקבלה">'+esc(t.notes)+'</textarea></div>'+
+      '</div>'+
       '<div class="recent-actions">'+
       '<button type="button" class="secondary" data-open="'+i+'">פתיחה לעריכה</button>'+
       '<button type="button" class="secondary" data-dup="'+i+'">שכפול</button>'+
@@ -343,12 +417,12 @@ function renderRecent(){
   }).join('');
   $('recentList').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
     const r=loadRecent()[+b.dataset.open];if(!r)return;
-    applyDemand(r.demand);
+    applyDemand(r.demand,r.tracking);
     $('status').textContent='הדרישה נפתחה לעריכה עם כל הנתונים.';
   });
   $('recentList').querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{
     const r=loadRecent()[+b.dataset.dup];if(!r)return;
-    applyDemand(r.demand);
+    applyDemand(r.demand,emptyTracking());
     $('status').textContent='הדרישה שוכפלה. ערוך ושלח, והעותק החדש יישמר ברשימה.';
   });
   $('recentList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
@@ -356,6 +430,21 @@ function renderRecent(){
     try{localStorage.setItem(RECENT_KEY,JSON.stringify(list2));}catch(e){}
     renderRecent();
     $('status').textContent='הדרישה נמחקה מהרשימה.';
+  });
+  $('recentList').querySelectorAll('[data-track]').forEach(el=>{
+    el.addEventListener('change',()=>{
+      const list3=loadRecent();const rec=list3[+el.dataset.idx];if(!rec)return;
+      rec.tracking=Object.assign(emptyTracking(),rec.tracking||{});
+      rec.tracking[el.dataset.track]=el.value.trim?el.value.trim():el.value;
+      if(el.dataset.track==='paid'&&el.value==='yes'&&!rec.tracking.paidDate)
+        rec.tracking.paidDate=new Date().toISOString().slice(0,10);
+      if(el.dataset.track==='receipt'&&el.value==='yes'&&!rec.tracking.receiptDate)
+        rec.tracking.receiptDate=new Date().toISOString().slice(0,10);
+      try{localStorage.setItem(RECENT_KEY,JSON.stringify(list3));}catch(e){}
+      if(JSON.stringify(rec.demand)===JSON.stringify(collectDemand()))applyTracking(rec.tracking);
+      setTimeout(renderRecent,0);
+      $('status').textContent='המעקב נשמר.';
+    });
   });
 }
 
@@ -500,6 +589,20 @@ $('pdfBtn').onclick=async()=>{
 
 ['to','subject','program','amount','manualDate','firstDate','count','recurrence','programName','payMethod','due']
   .forEach(id=>$(id).addEventListener('input',render));
+['curPaid','curPaidDate','curReceipt','curReceiptDate','curReceiptNo','curNotes'].forEach(id=>{
+  $(id).addEventListener('change',()=>{
+    if(id==='curPaid'&&$('curPaid').value==='yes'&&!$('curPaidDate').value)
+      $('curPaidDate').value=new Date().toISOString().slice(0,10);
+    if(id==='curReceipt'&&$('curReceipt').value==='yes'&&!$('curReceiptDate').value)
+      $('curReceiptDate').value=new Date().toISOString().slice(0,10);
+    const fp=JSON.stringify(collectDemand());
+    const list=loadRecent();const rec=list.find(r=>JSON.stringify(r.demand)===fp);
+    if(rec){rec.tracking=collectTracking();
+      try{localStorage.setItem(RECENT_KEY,JSON.stringify(list));}catch(e){}
+      renderRecent();}
+    $('status').textContent='סימון המעקב נשמר עם הדרישה.';
+  });
+});
 render();
 renderRecent();
 </script>
