@@ -203,7 +203,7 @@ th{background:#dceaf2;color:var(--navy)}
 
   <section class="card" aria-label="דרישות אחרונות">
     <div class="step-head"><span class="step-num">↺</span><h2>דרישות אחרונות</h2></div>
-    <p class="step-desc">10 הדרישות האחרונות שהוצאת נשמרות כאן, בדפדפן הזה. אפשר לפתוח שוב לעריכה, לשכפל או למחוק.</p>
+    <p class="step-desc">50 הדרישות האחרונות שהוצאת נשמרות כאן, בדפדפן הזה. אפשר לפתוח שוב לעריכה, לשכפל או למחוק.</p>
     <div id="trackSummary"></div>
     <div id="recentList"></div>
   </section>
@@ -322,7 +322,7 @@ $('addAuto').onclick=()=>{
   addMeetings(dates);
 };
 
-// שמירת 10 הדרישות האחרונות שהוצאו, מקומית בדפדפן הזה בלבד.
+// שמירת 50 הדרישות האחרונות שהוצאו, מקומית בדפדפן הזה בלבד.
 const RECENT_KEY='mercaztech-payment-demands-v1';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function collectDemand(){
@@ -334,7 +334,7 @@ function collectDemand(){
   };
 }
 function loadRecent(){
-  try{const arr=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]');return Array.isArray(arr)?arr.slice(0,10):[];}
+  try{const arr=JSON.parse(localStorage.getItem(RECENT_KEY)||'[]');return Array.isArray(arr)?arr.slice(0,50):[];}
   catch(e){return[];}
 }
 const emptyTracking=()=>({paid:'no',paidDate:'',receipt:'no',receiptNo:'',receiptDate:'',notes:''});
@@ -356,7 +356,7 @@ function saveRecent(){
     const tracking=Object.assign(emptyTracking(),prev?prev.tracking:{},collectTracking());
     const list=loadRecent().filter(r=>JSON.stringify(r.demand)!==fingerprint);
     list.unshift({id:Date.now(),issuedAt:new Date().toISOString(),demand:demand,tracking:tracking});
-    localStorage.setItem(RECENT_KEY,JSON.stringify(list.slice(0,10)));
+    localStorage.setItem(RECENT_KEY,JSON.stringify(list.slice(0,50)));
     renderRecent();
   }catch(e){/* אחסון חסום בדפדפן: הדרישה עצמה לא נפגעת */}
 }
